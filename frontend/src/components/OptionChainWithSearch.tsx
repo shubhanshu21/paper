@@ -33,6 +33,7 @@ interface Instrument {
   option_chain_type?: string;
   display_badge?: string;
   search_display_name?: string;
+  lot_size?: number;  // Contract lot size from backend
 }
 
 interface OptionData {
@@ -909,19 +910,7 @@ const OptionChainWithSearch: React.FC = () => {
                 // Change the global expiry which will trigger data refetch
                 setSelectedExpiry(newExpiry);
               }}
-              lotSize={(() => {
-                // Lot size lookup based on symbol
-                const symbol = selectedInstrument?.symbol_name?.toUpperCase() || '';
-                const lotSizeMap: Record<string, number> = {
-                  'NIFTY': 25,
-                  'BANKNIFTY': 15,
-                  'FINNIFTY': 25,
-                  'MIDCPNIFTY': 50,
-                  'SENSEX': 10,
-                  'BANKEX': 15
-                };
-                return lotSizeMap[symbol] || 1; // Default to 1 for stocks/unknown
-              })()}
+              lotSize={(optionData as any)?.lot_size || selectedInstrument?.lot_size || 75}
             />
           </>
         )}

@@ -15,6 +15,7 @@ export interface PayoffResponse {
   prices: number[];
   pnl: number[];
   pnl_today?: number[]; // Theoretical PnL at T=Now
+  sd_levels?: Record<string, number>; // SD price levels: {'-2σ': price, '-1σ': price, ...}
   max_profit: number | string; // Can be "Unlimited"
   max_loss: number | string; // Can be "Unlimited"
   breakeven_points: number[];
@@ -25,6 +26,7 @@ export interface PayoffResponse {
     overall_margin: number;
     hedge_benefit: number;
   };
+  pop?: number;
 }
 
 export interface LegGreeks {
@@ -61,7 +63,7 @@ export const strategyCalculatorAPI = {
     lotSize: number = 1
   ): Promise<{
     legs: StrategyLeg[];
-    payoff: { prices: number[]; pnl: number[]; pnl_today?: number[] };
+    payoff: { prices: number[]; pnl: number[]; pnl_today?: number[]; sd_levels?: Record<string, number> };
     summary: {
       max_profit: number | string;
       max_loss: number | string;
@@ -106,14 +108,16 @@ export const strategyCalculatorAPI = {
     spot: number,
     timeToExpiry: number, // in years (30 days = 30/365 = 0.0833)
     impliedVolatility: number, // as decimal (15% = 0.15)
-    riskFreeRate: number = 0.05
+    riskFreeRate: number = 0.05,
+    lotSize: number = 1
   ): Promise<GreeksResponse> => {
     const response = await api.post('/strategy/calculate-greeks', {
       legs,
       spot,
       time_to_expiry: timeToExpiry,
       implied_volatility: impliedVolatility,
-      risk_free_rate: riskFreeRate
+      risk_free_rate: riskFreeRate,
+      lot_size: lotSize
     });
     return response.data as GreeksResponse;
   },

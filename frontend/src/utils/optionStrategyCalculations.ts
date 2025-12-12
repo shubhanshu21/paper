@@ -35,6 +35,7 @@ export interface StrategySummary {
     overall_margin: number;
     hedge_benefit: number;
   };
+  pop?: number;
 }
 
 export interface StrategyDefinition {
@@ -583,45 +584,15 @@ export const AVAILABLE_STRATEGIES = [
     outlook: 'neutral'
   },
   {
-    id: 'long-straddle',
-    name: 'Long Straddle',
-    description: 'Buy ATM call and put. Profits from volatility.',
-    outlook: 'volatile'
-  },
-  {
-    id: 'short-straddle',
-    name: 'Short Straddle',
-    description: 'Sell ATM call and put. Profits from stability.',
-    outlook: 'neutral'
-  },
-  {
-    id: 'long-strangle',
-    name: 'Long Strangle',
-    description: 'Buy OTM call and put. Cheaper volatility play.',
-    outlook: 'volatile'
-  },
-  {
     id: 'short-strangle',
     name: 'Short Strangle',
     description: 'Sell OTM call and put. Wider profit range than straddle.',
     outlook: 'neutral'
   },
   {
-    id: 'short-guts',
-    name: 'Short Guts',
-    description: 'Sell ITM Call and Put. High premium collection.',
-    outlook: 'neutral'
-  },
-  {
-    id: 'long-call-butterfly',
-    name: 'Long Call Butterfly',
-    description: 'Limited risk/return strategy using Calls.',
-    outlook: 'neutral'
-  },
-  {
-    id: 'long-put-butterfly',
-    name: 'Long Put Butterfly',
-    description: 'Limited risk/return strategy using Puts.',
+    id: 'short-straddle',
+    name: 'Short Straddle',
+    description: 'Sell ATM call and put. Profits from stability.',
     outlook: 'neutral'
   },
   {
@@ -631,15 +602,9 @@ export const AVAILABLE_STRATEGIES = [
     outlook: 'neutral'
   },
   {
-    id: 'long-call-condor',
-    name: 'Long Call Condor',
-    description: 'Condor strategy using only Calls.',
-    outlook: 'neutral'
-  },
-  {
-    id: 'long-put-condor',
-    name: 'Long Put Condor',
-    description: 'Condor strategy using only Puts.',
+    id: 'iron-butterfly',
+    name: 'Iron Butterfly',
+    description: 'Sell Straddle + Buy Wings. Lower risk neutral strategy.',
     outlook: 'neutral'
   },
   {
@@ -649,16 +614,34 @@ export const AVAILABLE_STRATEGIES = [
     outlook: 'bullish'
   },
   {
+    id: 'bull-put-spread',
+    name: 'Bull Put Spread',
+    description: 'Bullish credit spread using Puts.',
+    outlook: 'bullish'
+  },
+  {
     id: 'bear-put-spread',
     name: 'Bear Put Spread',
     description: 'Moderately bearish with limited risk.',
     outlook: 'bearish'
   },
   {
-    id: 'iron-butterfly',
-    name: 'Iron Butterfly',
-    description: 'Sell Straddle + Buy Wings. Lower risk neutral strategy.',
-    outlook: 'neutral'
+    id: 'bear-call-spread',
+    name: 'Bear Call Spread',
+    description: 'Bearish credit spread using Calls.',
+    outlook: 'bearish'
+  },
+  {
+    id: 'long-straddle',
+    name: 'Long Straddle',
+    description: 'Buy ATM call and put. Profits from volatility.',
+    outlook: 'volatile'
+  },
+  {
+    id: 'long-strangle',
+    name: 'Long Strangle',
+    description: 'Buy OTM call and put. Cheaper volatility play.',
+    outlook: 'volatile'
   },
   {
     id: 'call-ratio-spread',
@@ -673,6 +656,18 @@ export const AVAILABLE_STRATEGIES = [
     outlook: 'bearish'
   },
   {
+    id: 'long-call-butterfly',
+    name: 'Long Call Butterfly',
+    description: 'Limited risk/return strategy using Calls.',
+    outlook: 'neutral'
+  },
+  {
+    id: 'calendar-spread',
+    name: 'Calendar Spread',
+    description: 'Time spread (Sell Near / Buy Far).',
+    outlook: 'neutral'
+  },
+  {
     id: 'naked-call',
     name: 'Naked Call',
     description: 'Sell a Call option (uncovered).',
@@ -683,36 +678,6 @@ export const AVAILABLE_STRATEGIES = [
     name: 'Naked Put',
     description: 'Sell a Put option (uncovered).',
     outlook: 'bullish'
-  },
-  {
-    id: 'bull-put-spread',
-    name: 'Bull Put Spread',
-    description: 'Bullish credit spread using Puts.',
-    outlook: 'bullish'
-  },
-  {
-    id: 'bear-call-spread',
-    name: 'Bear Call Spread',
-    description: 'Bearish credit spread using Calls.',
-    outlook: 'bearish'
-  },
-  {
-    id: 'strip',
-    name: 'Strip',
-    description: 'Bearish volatility (1 Call + 2 Puts).',
-    outlook: 'bearish'
-  },
-  {
-    id: 'strap',
-    name: 'Strap',
-    description: 'Bullish volatility (2 Calls + 1 Put).',
-    outlook: 'bullish'
-  },
-  {
-    id: 'calendar-spread',
-    name: 'Calendar Spread',
-    description: 'Time spread (Sell Near / Buy Far).',
-    outlook: 'neutral'
   },
 ] as const;
 

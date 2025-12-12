@@ -13,6 +13,7 @@ class StockMaster(Base):
     instrument_type = db.Column(db.String(50), nullable=True)
     security_id = db.Column(db.BigInteger, nullable=True, index=True)
     exchange_segment = db.Column('segment', db.String(20), nullable=True)
+    lot_size = db.Column(db.Integer, nullable=True, default=1)  # Contract lot size for options/futures
     is_active = db.Column(db.Boolean, default=True)
 
     def to_dict(self):
@@ -25,5 +26,6 @@ class StockMaster(Base):
             'instrument_type': self.instrument_type,
             'security_id': self.security_id,
             'exchange_segment': self.exchange_segment,
+            'lot_size': self.lot_size or 1,
             'is_active': self.is_active,
         }

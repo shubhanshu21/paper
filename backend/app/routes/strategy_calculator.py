@@ -6,14 +6,16 @@ from flask import request
 from flask_jwt_extended import jwt_required, get_jwt_identity
 from app.utils.rate_limit import rate_limit_per_user
 
-from app.utils.options_pnl import generate_payoff_chart_data, calculate_max_profit, calculate_max_loss, calculate_breakeven_points, calculate_margin
+from app.utils.options_pnl import generate_payoff_chart_data, calculate_max_profit, calculate_max_loss, calculate_breakeven_points, calculate_margin, calculate_pop
 
 from app.utils.options_calculator import (
     calculate_delta, calculate_gamma, calculate_theta, calculate_vega,
     calculate_option_fair_value, calculate_implied_volatility
 )
 from app.utils.strategy_builder import build_strategy
+from app.analytics import OptionPricing  # Advanced analytics module
 import logging
+from datetime import datetime, timedelta
 
 logger = logging.getLogger(__name__)
 
@@ -37,11 +39,14 @@ payoff_response_model = api.model('PayoffResponse', {
     'prices': fields.List(fields.Float),
     'pnl': fields.List(fields.Float),
     'pnl_today': fields.List(fields.Float),
+    'sd_levels': fields.Raw,  # Dict of SD price levels {'-2σ': price, '-1σ': price, ...}
     'max_profit': fields.Raw,  # Can be float or "Unlimited"
     'max_loss': fields.Raw,  # Can be float or "Unlimited"
     'breakeven_points': fields.List(fields.Float),
     'net_cost': fields.Float,
-    'required_margin': fields.Float
+    'required_margin': fields.Float,
+    'pop': fields.Float,
+    'margin_breakdown': fields.Raw
 })
 
 greeks_request_model = api.model('GreeksRequest', {
@@ -49,7 +54,8 @@ greeks_request_model = api.model('GreeksRequest', {
     'spot': fields.Float(required=True),
     'time_to_expiry': fields.Float(required=True, description='Time to expiry in years'),
     'implied_volatility': fields.Float(required=True, description='IV as decimal (0.15 = 15%)'),
-    'risk_free_rate': fields.Float(default=0.05, description='Risk-free rate')
+    'risk_free_rate': fields.Float(default=0.05, description='Risk-free rate'),
+    'lot_size': fields.Integer(default=50, description='Lot Size (e.g. 75 or 50)')
 })
 
 leg_greeks_model = api.model('LegGreeks', {
@@ -96,6 +102,11 @@ class CalculatePayoff(Resource):
             holdings = []
             net_cost = 0.0
             
+            # Extract common params
+            iv = float(data.get('iv', 0.15))
+            days_to_expiry = float(data.get('days_to_expiry', 1))
+            lot_size = int(data.get('lot_size', 50))  # Default to Nifty lot size
+            
             for leg in legs:
                 logger.info(f"Incoming Leg: {leg}")
                 
@@ -134,33 +145,48 @@ class CalculatePayoff(Resource):
                 
                 # Calculate net cost (positive = debit/paid, negative = credit/received)
                 if position_type == 'LONG':
-                    net_cost += premium * lots
+                    net_cost += premium * lots * lot_size
                 else:
-                    net_cost -= premium * lots
+                    net_cost -= premium * lots * lot_size
             
-            logger.info(f"Calculated Net Cost: {net_cost} for {len(holdings)} legs")
+            logger.info(f"Calculated Net Cost: {net_cost} for {len(holdings)} legs (Lot Size: {lot_size})")
             
-            # Generate payoff data using Python backend
-            # Use default IV=15% and Days=7 if not provided. Ideally these should come from frontend request.
-            iv = float(data.get('iv', 0.15))
-            days_to_expiry = float(data.get('days_to_expiry', 1))
-            lot_size = float(data.get('lot_size', 1))
+            # Calculate expiry date
+            expiry_date = (datetime.now() + timedelta(days=days_to_expiry)).isoformat()
             
-            payoff_data = generate_payoff_chart_data(holdings, current_iv=iv, days_to_expiry=days_to_expiry, lot_size=lot_size)
+            # Use new analytics module for accurate Black-Scholes calculations
+            analytics = OptionPricing()
+            chart_data = analytics.generate_chart_data(
+                spot_price=spot,
+                iv=iv,
+                expiry_date=expiry_date,
+                strategy_legs=holdings,
+                lot_size=lot_size
+            )
             
-            # Calculate summary metrics
+            # Calculate summary metrics using legacy functions
             max_profit = calculate_max_profit(holdings, lot_size=lot_size)
             max_loss = calculate_max_loss(holdings, lot_size=lot_size)
             breakeven = calculate_breakeven_points(holdings)
             
+            # Calculate Probability of Profit (POP)
+            pop = calculate_pop(holdings, spot, iv, days_to_expiry, breakeven, lot_size)
+            
+            # Calculate margin
+            payoff_data = generate_payoff_chart_data(holdings, current_iv=iv, days_to_expiry=days_to_expiry, lot_size=lot_size)
+            
+            logger.info(f"Margin Data: {payoff_data.get('margin_breakdown')}")
+
             return {
-                'prices': payoff_data['prices'],
-                'pnl': payoff_data['pnl'],
-                'pnl_today': payoff_data.get('pnl_today', []),
+                'prices': chart_data['prices'],
+                'pnl': chart_data['pnl_expiry'],
+                'pnl_today': chart_data['today_pnl'],
+                'sd_levels': chart_data['sd_levels'],
                 'max_profit': max_profit,
                 'max_loss': max_loss,
                 'breakeven_points': breakeven,
-                'net_cost': net_cost,
+                'pop': pop,
+                'net_cost': payoff_data.get('net_cost', net_cost), # Prefer centralized calculation
                 'required_margin': float(payoff_data.get('required_margin', 0.0)),
                 'margin_breakdown': payoff_data.get('margin_breakdown', {})
             }, 200
@@ -168,7 +194,6 @@ class CalculatePayoff(Resource):
         except Exception as e:
             logger.error(f"Error calculating strategy payoff: {str(e)}")
             return {'message': str(e)}, 500
-
 
 @api.route('/calculate-greeks')
 class CalculateGreeks(Resource):
@@ -190,6 +215,7 @@ class CalculateGreeks(Resource):
             time_to_expiry = float(data.get('time_to_expiry', 0.0833))
             iv = float(data.get('implied_volatility', 0.15))
             r = float(data.get('risk_free_rate', 0.05))
+            lot_size = int(data.get('lot_size', 50))
             
             if not legs:
                 return {'message': 'No legs provided'}, 400
@@ -213,8 +239,8 @@ class CalculateGreeks(Resource):
                 theta = calculate_theta(spot, strike, time_to_expiry, iv, option_type, r)
                 vega = calculate_vega(spot, strike, time_to_expiry, iv, r)
                 
-                # Adjust for position (long/short) and quantity
-                multiplier = quantity if action == 'BUY' else -quantity
+                # Adjust for position (long/short) and quantity AND LOT SIZE
+                multiplier = (quantity * lot_size) if action == 'BUY' else -(quantity * lot_size)
                 
                 total_delta += delta * multiplier
                 total_gamma += gamma * multiplier
@@ -312,6 +338,11 @@ class BuildStrategy(Resource):
             
             legs = strategy_data['legs']
             
+            # Extract IV, Days, and Lot Size
+            iv = float(data.get('iv', 0.15))
+            days_to_expiry = float(data.get('days_to_expiry', 1))
+            lot_size = int(data.get('lot_size', 50))  # Default to Nifty lot size
+            
             # Transform legs for payoff calculation
             holdings = []
             net_cost = 0.0
@@ -334,17 +365,23 @@ class BuildStrategy(Resource):
                 })
                 
                 if position_type == 'LONG':
-                    net_cost += premium * lots
+                    net_cost += premium * lots * lot_size
                 else:
-                    net_cost -= premium * lots
+                    net_cost -= premium * lots * lot_size
             
-            # Extract IV, Days, and Lot Size
-            iv = float(data.get('iv', 0.15))
-            days_to_expiry = float(data.get('days_to_expiry', 1))
-            lot_size = float(data.get('lot_size', 1))
-
-            # Calculate payoff
-            payoff_data = generate_payoff_chart_data(holdings, current_iv=iv, days_to_expiry=days_to_expiry, lot_size=lot_size)
+            # Calculate expiry date
+            expiry_date = (datetime.now() + timedelta(days=days_to_expiry)).isoformat()
+            
+            # Use new analytics module for accurate Black-Scholes calculations
+            analytics = OptionPricing()
+            chart_data = analytics.generate_chart_data(
+                spot_price=spot,
+                iv=iv,
+                expiry_date=expiry_date,
+                strategy_legs=holdings,
+                lot_size=lot_size
+            )
+            
             max_profit = calculate_max_profit(holdings, lot_size=lot_size)
             max_loss = calculate_max_loss(holdings, lot_size=lot_size)
             breakeven = calculate_breakeven_points(holdings)
@@ -355,9 +392,10 @@ class BuildStrategy(Resource):
             return {
                 'legs': legs,
                 'payoff': {
-                    'prices': payoff_data['prices'],
-                    'pnl': payoff_data['pnl'],
-                    'pnl_today': payoff_data['pnl_today']
+                    'prices': chart_data['prices'],
+                    'pnl': chart_data['pnl_expiry'],
+                    'pnl_today': chart_data['today_pnl'],
+                    'sd_levels': chart_data['sd_levels']
                 },
                 'summary': {
                     'max_profit': max_profit,

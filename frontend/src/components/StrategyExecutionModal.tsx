@@ -110,7 +110,7 @@ const StrategyExecutionModal: React.FC<StrategyExecutionModalProps> = ({
         symbol: selectedInstrument.symbol_name,
         order_type: 'LIMIT', // Changed to LIMIT to ensure price is respected
         order_mode: leg.action.toUpperCase(),
-        quantity: leg.quantity,
+        quantity: leg.quantity * (selectedInstrument?.lot_size || 75), // Convert lots to units (default 75 if missing)
         price: leg.premium, // Send premium as limit price
         product_type: 'INTRADAY',
         validity: 'DAY',

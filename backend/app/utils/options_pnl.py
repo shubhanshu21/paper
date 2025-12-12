@@ -201,7 +201,7 @@ def generate_payoff_chart_data(holdings, current_iv=0.15, days_to_expiry=1, lot_
         else:
             net_cost += premium * multiplier # Premium received is a credit
     
-    margin_data = calculate_margin(holdings, lot_size)
+    margin_data = calculate_margin(holdings, lot_size, current_iv, days_to_expiry)
     
     return {
         'prices': [float(x) for x in full_prices],
@@ -246,31 +246,37 @@ def calculate_max_profit(strategy_holdings, lot_size=1):
     if net_calls > 0:
         return 'Unlimited'
     
-    # If net puts > 0, profit capped by stock going to 0, effectively unlimited for display
-    # (Technically strike - premium, but usually shown as Max Profit for Long Put)
-    # Actually for Long Put max profit is Strike - Premium. It is FINITE.
-    # But checking if profit can be infinite? Only Long Calls have truly infinite profit.
-    # However, for strategies like Long Straddle (Long Call + Long Put), profit is unlimited on upside.
-    
-    # If net calls are negative, upside profit is capped (Short Call).
-    # If net puts are negative, downside profit is capped (Short Put).
-
-    # If NO uncapped side, max profit is the peak of the graph
-    # We need to scan the graph peaks
-    
-    # BUT, we must ensure graph covers the peaks.
-    # Strategy PnL is piecewise linear. Max profit is either at one of the strikes or at infinity.
-    
-    # Check graph peaks at strikes
+    # Check graph peaks at strikes and other critical points
     strikes = sorted(list(set([float(h.get('strike', 0)) for h in strategy_holdings])))
     if not strikes: return 0.0
     
-    # Add a point between strikes and far out
-    check_prices = strikes + [s + 0.1 for s in strikes] + [s - 0.1 for s in strikes]
-    
-    # Add Spot
+    # Add spot
     spot = float(strategy_holdings[0].get('spot') or strikes[0])
-    check_prices.append(spot)
+    
+    # For short strategies (strangle, straddle), max profit is usually at ATM/spot
+    # Check: strikes, spot, between strikes, near strikes
+    check_prices = []
+    check_prices.extend(strikes)  # All strikes
+    check_prices.append(spot)  # Spot price
+    
+    # Add points between strikes (important for short strategies)
+    for i in range(len(strikes) - 1):
+        mid = (strikes[i] + strikes[i+1]) / 2.0
+        check_prices.append(mid)
+    
+    # Add near-strike points
+    for s in strikes:
+        check_prices.append(s - 0.1)
+        check_prices.append(s + 0.1)
+    
+    # Add wider range for long strategies
+    if net_calls < 0 or net_puts < 0:  # Short strategy
+        # Add more points around spot
+        check_prices.append(spot - 100)
+        check_prices.append(spot + 100)
+    else:  # Long strategy
+        check_prices.append(strikes[0] * 0.5)  # Far OTM
+        check_prices.append(strikes[-1] * 1.5)  # Far ITM
     
     # Calculate PnL at these points
     pnl_values = _combine_payoffs(strategy_holdings, check_prices, lot_size=lot_size)
@@ -348,108 +354,249 @@ def calculate_breakeven_points_from_series(prices, pnl):
     return out
 
 
-def calculate_margin(holdings, lot_size=1):
+def calculate_margin(holdings, lot_size=1, iv=0.15, days_to_expiry=1):
     """
-    Estimate strategy margin requirements (Approximate for NSE).
+    NSE-style SPAN Margin Logic (Scenario Analysis).
     """
-    
-    total_margin = 0.0
-    
     if not holdings:
-        return {'final_margin': 0.0, 'overall_margin': 0.0, 'hedge_benefit': 0.0}
+        return {
+            'final_margin': 0.0,
+            'overall_margin': 0.0,
+            'hedge_benefit': 0.0,
+            'margin_breakdown': {'overall_margin': 0.0, 'hedge_benefit': 0.0, 'final_margin': 0.0}
+        }
 
-    # Group by Type
-    calls = []
-    puts = []
+    spot = float(holdings[0].get('spot') or 0)
     
-    spot = float(holdings[0].get('spot', 0)) or 100.0 # Fallback
-    
+    # Standardize legs
+    legs = []
     for h in holdings:
-        pos = h.get('position_type', '').upper()
-        if not pos and h.get('action'):
-             pos = 'LONG' if h.get('action').lower() == 'buy' else 'SHORT'
-        # Fallbacks
-        if 'BUY' in str(h.get('action')).upper(): pos = 'LONG'
-        if 'SELL' in str(h.get('action')).upper(): pos = 'SHORT'
-
-        opt = h.get('option_type', '').upper()
-        if 'CALL' in opt or 'CE' in opt: opt = 'CE'
-        elif 'PUT' in opt or 'PE' in opt: opt = 'PE'
+        l_type = 'CE' if str(h.get('option_type')).upper() in ['CE', 'CALL'] else 'PE'
+        pos = str(h.get('position_type', '')).upper().strip()
+        if not pos:
+             # Fallback
+             act = str(h.get('action', '')).upper()
+             pos = 'SHORT' if 'SELL' in act else 'LONG'
         
         qty = int(h.get('lots') or h.get('quantity') or 1)
-        strike = float(h.get('strike', 0))
-        premium = float(h.get('premium', 0))
-        
-        item = {'strike': strike, 'qty': qty, 'pos': pos, 'premium': premium}
-        
-        if opt == 'CE':
-            calls.append(item)
-        elif opt == 'PE':
-            puts.append(item)
+        legs.append({
+            'type': l_type,
+            'pos': pos,
+            'strike': float(h.get('strike') or 0),
+            'qty': qty
+        })
 
-    # Helper to calc spread margin
-    def calc_side_margin(legs):
-        # Separate Longs and Shorts
-        shorts = sorted([l for l in legs if l['pos'] == 'SHORT'], key=lambda x: x['strike'])
-        longs = sorted([l for l in legs if l['pos'] == 'LONG'], key=lambda x: x['strike'])
-        
-        side_margin = 0.0
-        
-        # 1. Match Shorts with Longs (Spreads)
-        
-        # Working copies with mutable qty
-        active_longs = [{'strike': l['strike'], 'qty': l['qty']} for l in longs]
-        
-        for s in shorts:
-            sqty = s['qty']
-            
-            # Try to find a long to pair
-            while sqty > 0:
-                # Find available long
-                found_long = None
-                for l in active_longs:
-                    if l['qty'] > 0:
-                        found_long = l
-                        break
-                
-                if found_long:
-                    # Hedge found
-                    match_qty = min(sqty, found_long['qty'])
-                    
-                    # Calculate Spread Risk (Strike Diff)
-                    strike_diff = abs(s['strike'] - found_long['strike'])
-                    
-                    spread_margin = strike_diff * match_qty * lot_size
-                    
-                    # Cap margin at Naked margin (if strike diff is huge, defined risk might be > span)
-                    naked_est = (spot * 0.15 * match_qty * lot_size) 
-                    side_margin += min(spread_margin, naked_est)
-                    
-                    sqty -= match_qty
-                    found_long['qty'] -= match_qty
-                else:
-                    break
-                    
-            if sqty > 0:
-                # Naked Short Margin (Span + Exp) ~ 20% of Spot (Conservative)
-                
-                contract_value = spot * lot_size * sqty
-                naked_margin = contract_value * 0.18 # 18% estimate
-                
-                # Minimum floor per lot (e.g. 80k)
-                floor = 80000.0 * sqty
-                
-                side_margin += max(naked_margin, floor)
-            
-        return side_margin
+    # --- 1. EXPOSURE MARGIN (Fixed 2% of Contract Value per Short Leg) ---
+    exposure_margin = 0.0
+    for leg in legs:
+        if leg['pos'] == 'SHORT':
+            contract_val = spot * float(lot_size) * leg['qty']
+            exposure_margin += contract_val * 0.02
 
-    # Calculate for Calls and Puts
-    total_margin += calc_side_margin(calls)
-    total_margin += calc_side_margin(puts)
+    # --- 2. SPAN MARGIN (Scenario Analysis) ---
+    # We simulate 16 scenarios (Price vs Volatility) to find worst case loss
     
+    # --- 2. SPAN MARGIN (Scenario Analysis) ---
+    # We simulate 16 scenarios (Price vs Volatility) to find worst case loss
+    
+    # Professional Dynamic Parameters (Adaptive to VIX/IV)
+    # 1. Price Scan Range (PSR): Covers 99% VaR over 2-day liquidation period (MPOR)
+    #    Formula: max(Regulatory_Floor, Sigma_Factor * 2_Day_Volatility)
+    daily_vol = max(iv, 0.10) / 16.0  # Floor IV at 10%
+    two_day_vol = daily_vol * 1.414   # sqrt(2)
+    
+    # NSE typically covers ~6 Sigma of 2-day vol or a fixed floor
+    calculated_psr = two_day_vol * 6.0
+    psr_pct = max(0.085, calculated_psr) # Floor at 8.5% (Current Nifty Standard)
+    
+    # 2. Volatility Scan Range (VSR): Risk of IV expansion
+    #    Typically ~4-5% absolute or scaled by IV
+    vsr_pct = max(0.05, iv * 0.25) # Min 5%, or 25% of current IV
+    
+    scenarios = []
+    # Price steps: -1, -0.67, -0.33, 0, 0.33, 0.67, 1 (of PSR)
+    price_steps = [-1.0, -0.67, -0.33, 0.0, 0.33, 0.67, 1.0]
+    # Vol steps: Up, Down
+    vol_steps = [1.0, -1.0] # +VSR, -VSR to IV (Standard SPAN tests both)
+    
+    # Helper for Theoretical Price
+    t = max(days_to_expiry / 365.0, 0.0001)
+    
+    def get_leg_val(lg, s_spot, s_iv):
+        # Corrected Argument Order: spot, strike, time, iv, option_type, r
+        return calculate_option_fair_value(s_spot, lg['strike'], t, s_iv, lg['type'], 0.0)
+
+    # Base Portfolio Value (Mark-to-Market baseline)
+    base_portfolio_val = 0.0
+    for leg in legs:
+        val = get_leg_val(leg, spot, iv) * float(lot_size) * leg['qty']
+        if leg['pos'] == 'LONG':
+            base_portfolio_val += val
+        else:
+            base_portfolio_val -= val
+
+    worst_loss = 0.0
+
+    for p_step in price_steps:
+        for v_step in vol_steps:
+            sim_spot = spot * (1 + (psr_pct * p_step))
+            sim_iv = iv * (1 + (vsr_pct * v_step))
+            
+            sim_val = 0.0
+            for leg in legs:
+                 # Recalculate Option Price
+                 price = get_leg_val(leg, sim_spot, sim_iv)
+                 notional = price * float(lot_size) * leg['qty']
+                 
+                 if leg['pos'] == 'LONG':
+                     sim_val += notional
+                 else:
+                     sim_val -= notional
+            
+            # PnL = New - Old
+            pnl = sim_val - base_portfolio_val
+            
+            if pnl < worst_loss:
+                worst_loss = pnl
+
+    span_margin = abs(worst_loss)
+    
+    # Minimum SPAN Floor (Short Option Minimum)
+    short_qty = sum(l['qty'] for l in legs if l['pos'] == 'SHORT')
+    if short_qty > 0:
+        span_margin = max(span_margin, short_qty * 10000.0) # 10k floor per lot
+
+    final_margin = span_margin + exposure_margin
+    
+    # Overall Margin (Gross Estimation for UI)
+    naked_span_sum = 0.0
+    for leg in legs:
+        if leg['pos'] == 'SHORT':
+             notional = spot * float(lot_size) * leg['qty']
+             # Naked loss estimate
+             naked_span_sum += (notional * 0.14)
+    
+    overall_gross = naked_span_sum
+    
+    # Logic Update: If strategy is Purely Short (no Longs to hedge), Overall should match Final
+    # (Brokers consider Correlation as base risk, not 'Hedge Benefit')
+    has_long = any(l['pos'] == 'LONG' for l in legs)
+    if not has_long:
+        overall_gross = final_margin
+    elif overall_gross < final_margin:
+        overall_gross = final_margin
+
+    hedge_benefit = max(0.0, overall_gross - final_margin)
+
     # Store result
     return {
-        'final_margin': float(total_margin),
-        'overall_margin': float(total_margin * 1.5), # Fake 'naked' comparison
-        'hedge_benefit': 0.0
+        'final_margin': float(final_margin),
+        'overall_margin': float(overall_gross),
+        'hedge_benefit': float(hedge_benefit),
+        'margin_breakdown': {
+            'overall_margin': float(overall_gross),
+            'hedge_benefit': float(hedge_benefit),
+            'final_margin': float(final_margin)
+        }
     }
+
+def get_strategy_pnl_at_price(legs, price, lot_size=1):
+    """Calculate total PnL of strategy at a specific price at expiry"""
+    total_pnl = 0.0
+    for leg in legs:
+        action = str(leg.get('action', '')).upper()
+        pos = 'LONG' if 'BUY' in action or 'LONG' in action else 'SHORT'
+        
+        opt = str(leg.get('option_type', '')).upper() # CE or PE
+        if 'CALL' in opt or 'CE' in opt: opt = 'CE'
+        else: opt = 'PE'
+            
+        strike = float(leg.get('strike', 0))
+        premium = float(leg.get('premium', 0))
+        lots = int(leg.get('lots') or leg.get('quantity') or 1)
+        multiplier = lots * int(lot_size)
+        
+        intrinsic = 0.0
+        if opt == 'CE':
+            intrinsic = max(0.0, price - strike)
+        else:
+            intrinsic = max(0.0, strike - price)
+            
+        if pos == 'LONG':
+            total_pnl += (intrinsic - premium) * multiplier
+        else:
+            total_pnl += (premium - intrinsic) * multiplier
+            
+    return total_pnl
+
+def calculate_pop(legs, spot_price, iv, days_to_expiry, breakeven_points, lot_size=1):
+    """
+    Calculate Probability of Profit (POP) using Black-Scholes distribution.
+    Assumes log-normal distribution of prices.
+    """
+    try:
+        from scipy.stats import norm
+        import math
+        
+        if not breakeven_points or days_to_expiry <= 0 or spot_price <= 0:
+            return 0.0
+            
+        # Time to expiry in years
+        t = days_to_expiry / 365.0
+        
+        # Calculate volatility-adjusted drift
+        # Risk-free rate assumption (NSE typically 6-7%, but often omitted for short term)
+        r = 0.0 # simplified
+        
+        # Sigma * sqrt(t)
+        vol = iv * math.sqrt(t)
+        if vol == 0: return 0.0
+        
+        # Function to get probability of price being below X
+        # P(S_t < X) = N(d2)
+        # d2 = (ln(X/S) - (r - 0.5*sigma^2)t) / (sigma*sqrt(t))
+        # Note: Standard BS uses ln(S/X), so we flip for X/S
+        def prob_below(price_target):
+            # d2 = (math.log(spot_price / price_target) + (r - 0.5 * iv**2) * t) / vol
+            # Prob(Spot > Target) = N(d2)
+            # Prob(Spot < Target) = 1 - N(d2) = N(-d2)
+            d2 = (math.log(spot_price / price_target) + (r - 0.5 * iv**2) * t) / vol
+            return norm.cdf(-d2)
+
+        # Sort BPs
+        bps = sorted(list(set(breakeven_points)))
+        
+        # Create intervals: (-inf, bp1), (bp1, bp2), ..., (bpn, +inf)
+        intervals = []
+        intervals.append((-float('inf'), bps[0]))
+        for i in range(len(bps)-1):
+            intervals.append((bps[i], bps[i+1]))
+        intervals.append((bps[-1], float('inf')))
+        
+        total_prob = 0.0
+        
+        for low, high in intervals:
+            # Check if this interval is profitable
+            test_price = 0
+            if low == -float('inf'):
+                test_price = bps[0] - 0.1 # Just below lowest BP
+                if test_price < 0: test_price = 0
+            elif high == float('inf'):
+                test_price = bps[-1] + 0.1 # Just above highest BP
+            else:
+                test_price = (low + high) / 2.0
+                
+            pnl = get_strategy_pnl_at_price(legs, test_price, lot_size)
+            
+            if pnl > 0:
+                # Add probability mass of this interval
+                prob_high = 1.0 if high == float('inf') else prob_below(high)
+                prob_low = 0.0 if low == -float('inf') else prob_below(low)
+                
+                total_prob += max(0.0, prob_high - prob_low)
+                
+        return min(max(total_prob * 100.0, 0.0), 100.0) # percentage
+        
+    except Exception as e:
+        print(f"Error calculating POP: {e}")
+        return 0.0

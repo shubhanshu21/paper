@@ -602,5 +602,18 @@ def create_app(config_name='development'):
             pass
         click.echo("Seed complete.")
 
+    # Register lot sizes CLI commands
+    from app.cli import lot_sizes as lot_sizes_cli
+    lot_sizes_cli.init_app(app)
+
+    # Initialize Background Scheduler
+    # This ensures lot sizes are updated daily automatically
+    try:
+        from app.scheduler import init_scheduler
+        init_scheduler(app)
+    except ImportError:
+        pass # apscheduler might not be installed
+    except Exception as e:
+        app.logger.error(f"Error initializing scheduler: {e}")
 
     return app

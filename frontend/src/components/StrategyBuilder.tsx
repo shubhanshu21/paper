@@ -1,31 +1,12 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
-import { ChevronDown, TrendingUp, TrendingDown, Minus, Trash2 } from 'lucide-react';
+import { ChevronDown, Minus, Trash2, ChevronsRight } from 'lucide-react';
 import PayoffChart from './PayoffChart';
 import { strategyCalculatorAPI } from '../api/strategyCalculatorAPI';
 import { portfolioAPI } from '../api/portfolioAPI';
 import {
   AVAILABLE_STRATEGIES,
   StrategyType,
-  createLongStraddle,
-  createShortStraddle,
-  createLongStrangle,
-  createShortStrangle,
-  createLongCallButterfly,
-  createIronCondor,
-  createBullCallSpread,
-  createBearPutSpread,
-  createIronButterfly,
-  createCallRatioSpread,
-  createPutRatioSpread,
-  createShortGuts,
-  createLongPutButterfly,
-  createNakedCall,
-  createNakedPut,
-  createBullPutSpread,
-  createBearCallSpread,
-  createStrip,
-  createStrap,
-  createCalendarSpread,
+
   OptionLeg,
   StrategyPayoffPoint,
   StrategySummary
@@ -56,7 +37,7 @@ const StrategyBuilder: React.FC<StrategyBuilderProps> = (props) => {
     onStrategySummaryChange,
     onExpiryChange,
     initialDaysToExpiry = 1,
-    lotSize = 1
+    lotSize = 75  // Updated to match NIFTY's lot size (changed Nov 20, 2024)
   } = props;
 
 
@@ -65,8 +46,9 @@ const StrategyBuilder: React.FC<StrategyBuilderProps> = (props) => {
   const [payoffData, setPayoffData] = useState<StrategyPayoffPoint[]>([]);
   const [strategySummary, setStrategySummary] = useState<StrategySummary | null>(null);
   const [daysToExpiry, setDaysToExpiry] = useState<number>(initialDaysToExpiry);
-  const [iv, setIv] = useState<number>(0.15); // Default IV 15%
+  const [iv] = useState<number>(0.15); // Default IV 15%
   const [isConfiguring, setIsConfiguring] = useState(false);
+  const [sdLevels, setSdLevels] = useState<Record<string, number> | undefined>(undefined);
 
   // New State for Funds
   const [fundsAvailable, setFundsAvailable] = useState<number | null>(null);
@@ -132,203 +114,9 @@ const StrategyBuilder: React.FC<StrategyBuilderProps> = (props) => {
     return 0;
   };
 
-  // Get Greeks from option data
-  const getGreeks = (strike: number, type: 'call' | 'put') => {
-    if (props.optionData?.strikes) {
-      const strikeData = props.optionData.strikes.find((s: any) => s.strike === strike);
-      if (strikeData) {
-        const opt = type === 'call' ? strikeData.call : strikeData.put;
-        if (opt) {
-          return {
-            delta: opt.delta,
-            gamma: opt.gamma,
-            theta: opt.theta,
-            vega: opt.vega,
-            rho: opt.rho
-          };
-        }
-      }
-    }
-    return undefined;
-  };
 
-  // Strategy configuration templates
-  const configureStrategy = (strategyType: StrategyType): OptionLeg[] => {
-    // Safety check: ensure we have valid data
-    if (!currentPrice || currentPrice <= 0 || defaultStrikes.length === 0) {
-      console.warn('[StrategyBuilder] Invalid data:', { currentPrice, defaultStrikesLength: defaultStrikes.length });
-      return [];
-    }
 
-    // Helper to find nearest strike
-    const findStrike = (target: number) => {
-      if (!defaultStrikes || defaultStrikes.length === 0) return Math.round(target);
-      return defaultStrikes.reduce((prev, curr) =>
-        Math.abs(curr - target) < Math.abs(prev - target) ? curr : prev
-      );
-    };
 
-    // Derived strikes
-    const atmStrike = findStrike(currentPrice);
-
-    // Determine step robustly (use strikeStep)
-    const step = strikeStep || 50;
-
-    // Standard OTM Distance: 3 steps (~150pts for Nifty) as requested to match Dhan
-    const distance = 3;
-
-    // Helper to get index
-    const getStrikeIndex = (strike: number) => defaultStrikes.indexOf(strike);
-    const atmIndex = getStrikeIndex(atmStrike);
-
-    // SAFE Strike Finder: using index math if possible to guarantee distinctness
-    const findStrikeByIndexOffset = (offset: number) => {
-      if (atmIndex === -1) {
-        // fallback to price-based
-        return findStrike(atmStrike + Math.round(offset) * step);
-      }
-
-      let targetIndex = Math.round(atmIndex + offset);
-      // Clamp to bounds
-      if (targetIndex < 0) targetIndex = 0;
-      if (targetIndex >= defaultStrikes.length) targetIndex = defaultStrikes.length - 1;
-
-      return defaultStrikes[targetIndex];
-    };
-
-    // Use Index-based logic for spreads to ensure separation
-    let lowerStrike = findStrikeByIndexOffset(-distance);
-    let higherStrike = findStrikeByIndexOffset(distance);
-    let deepLowerStrike = findStrikeByIndexOffset(-distance * 2);
-    let deepHigherStrike = findStrikeByIndexOffset(distance * 2);
-
-    // Safety Force Diff: If lower == higher, push them apart (price-based)
-    if (lowerStrike === higherStrike) {
-      lowerStrike = findStrike(atmStrike - (step * distance));
-      higherStrike = findStrike(atmStrike + (step * distance));
-    }
-
-    // Ensure deep strikes are also distinct from main strikes
-    if (deepLowerStrike >= lowerStrike) deepLowerStrike = findStrike(lowerStrike - (step * distance));
-    if (deepHigherStrike <= higherStrike) deepHigherStrike = findStrike(higherStrike + (step * distance));
-
-    try {
-      switch (strategyType) {
-        // 1. Long Straddle
-        case 'long-straddle':
-          return createLongStraddle(atmStrike, getRealPremium(atmStrike, 'call'), getRealPremium(atmStrike, 'put')).legs;
-
-        // 2. Short Straddle
-        case 'short-straddle':
-          return createShortStraddle(atmStrike, getRealPremium(atmStrike, 'call'), getRealPremium(atmStrike, 'put')).legs;
-
-        // 3. Short Strangle
-        case 'short-strangle': {
-          const strangleDistance = Math.round(step * distance);
-          const callStrike = findStrike(atmStrike + strangleDistance);
-          const putStrike = findStrike(atmStrike - strangleDistance);
-          return createShortStrangle(callStrike, putStrike, getRealPremium(callStrike, 'call'), getRealPremium(putStrike, 'put')).legs;
-        }
-
-        // 4. Long Strangle
-        case 'long-strangle': {
-          const longStrangleDistance = Math.round(step * distance);
-          const longCallStrike = findStrike(atmStrike + longStrangleDistance);
-          const longPutStrike = findStrike(atmStrike - longStrangleDistance);
-          return createLongStrangle(longCallStrike, longPutStrike, getRealPremium(longCallStrike, 'call'), getRealPremium(longPutStrike, 'put')).legs;
-        }
-
-        // 5. Bull Call Spread (Buy Call Lower, Sell Call Higher)
-        case 'bull-call-spread':
-          return createBullCallSpread(lowerStrike, higherStrike,
-            getRealPremium(lowerStrike, 'call'), getRealPremium(higherStrike, 'call')).legs;
-
-        // 6. Bear Put Spread (Buy Put Higher, Sell Put Lower)
-        case 'bear-put-spread':
-          return createBearPutSpread(higherStrike, lowerStrike,
-            getRealPremium(higherStrike, 'put'), getRealPremium(lowerStrike, 'put')).legs;
-
-        // 7. Iron Condor
-        case 'iron-condor':
-          return createIronCondor(lowerStrike, deepLowerStrike, higherStrike, deepHigherStrike,
-            getRealPremium(lowerStrike, 'put'), getRealPremium(deepLowerStrike, 'put'),
-            getRealPremium(higherStrike, 'call'), getRealPremium(deepHigherStrike, 'call')).legs;
-
-        // 8. Long Call Butterfly
-        case 'long-call-butterfly':
-          return createLongCallButterfly(lowerStrike, atmStrike, higherStrike,
-            getRealPremium(lowerStrike, 'call'), getRealPremium(atmStrike, 'call'), getRealPremium(higherStrike, 'call')).legs;
-
-        // 9. Long Put Butterfly
-        case 'long-put-butterfly':
-          return createLongPutButterfly(lowerStrike, atmStrike, higherStrike,
-            getRealPremium(lowerStrike, 'put'), getRealPremium(atmStrike, 'put'), getRealPremium(higherStrike, 'put')).legs;
-
-        // 10. Bull Put Spread (Sell Closer OTM (higher), Buy Further OTM (deepLowerStrike?))
-        case 'bull-put-spread':
-          // Convention: sell the nearer put (closer to spot) and buy the further put (further OTM)
-          // We'll treat 'lowerStrike' as nearer OTM put (closer to spot), and 'deepLowerStrike' as the further put (more OTM).
-          return createBullPutSpread(lowerStrike, deepLowerStrike,
-            getRealPremium(lowerStrike, 'put'), getRealPremium(deepLowerStrike, 'put')).legs;
-
-        // 11. Bear Call Spread (Sell Lower Call, Buy Higher Call) -> Credit
-        case 'bear-call-spread':
-          return createBearCallSpread(higherStrike, deepHigherStrike,
-            getRealPremium(higherStrike, 'call'), getRealPremium(deepHigherStrike, 'call')).legs;
-
-        // 12. Calendar Spread (placeholder - same strike, different expiries ideally)
-        case 'calendar-spread':
-          return createCalendarSpread(atmStrike, getRealPremium(atmStrike, 'call'), getRealPremium(atmStrike, 'call')).legs;
-
-        // 13. Call Ratio Spread
-        case 'call-ratio-spread':
-          return createCallRatioSpread(findStrike(atmStrike - 2 * step), findStrike(atmStrike + 4 * step),
-            getRealPremium(findStrike(atmStrike - 2 * step), 'call'), getRealPremium(findStrike(atmStrike + 4 * step), 'call')).legs;
-
-        // 14. Put Ratio Spread
-        case 'put-ratio-spread':
-          // Fixed ordering: put ratio should use strikes on the PUT side (lower strikes)
-          // Buy 1 put (closer to ATM/ITM), Sell 2 further OTM puts (lower strikes)
-          const putBuy = findStrike(atmStrike - 2 * step);   // closer to ATM/ITM
-          const putSell = findStrike(atmStrike - 4 * step);  // further OTM (lower)
-          return createPutRatioSpread(putBuy, putSell,
-            getRealPremium(putBuy, 'put'), getRealPremium(putSell, 'put')).legs;
-
-        // 15. Strip (1 Call + 2 Puts) - ATM
-        case 'strip':
-          return createStrip(atmStrike, getRealPremium(atmStrike, 'call'), getRealPremium(atmStrike, 'put')).legs;
-
-        // 16. Strap (2 Calls + 1 Put) - ATM
-        case 'strap':
-          return createStrap(atmStrike, getRealPremium(atmStrike, 'call'), getRealPremium(atmStrike, 'put')).legs;
-
-        case 'short-guts':
-          return createShortGuts(findStrike(atmStrike - 2 * step), findStrike(atmStrike + 2 * step),
-            getRealPremium(findStrike(atmStrike - 2 * step), 'call'), getRealPremium(findStrike(atmStrike + 2 * step), 'put')).legs;
-
-        case 'naked-call':
-          return createNakedCall(higherStrike, getRealPremium(higherStrike, 'call')).legs;
-        case 'naked-put':
-          return createNakedPut(lowerStrike, getRealPremium(lowerStrike, 'put')).legs;
-
-        // Iron Butterfly (sell ATM straddle, buy wings)
-        case 'iron-butterfly':
-          return createIronButterfly(findStrike(atmStrike - 4 * step), atmStrike, findStrike(atmStrike + 4 * step),
-            getRealPremium(findStrike(atmStrike - 4 * step), 'put'), getRealPremium(atmStrike, 'call'), getRealPremium(atmStrike, 'put'), getRealPremium(findStrike(atmStrike + 4 * step), 'call')).legs;
-
-        case 'long-call-condor':
-        case 'long-put-condor':
-          // not implemented
-          return [];
-
-        default:
-          return [];
-      }
-    } catch (e) {
-      console.error('Error configuring strategy:', e);
-      return [];
-    }
-  };
 
   // Update strategy when selection changes - NOW USING PYTHON BACKEND
   useEffect(() => {
@@ -366,6 +154,9 @@ const StrategyBuilder: React.FC<StrategyBuilderProps> = (props) => {
             payoff: result.payoff.pnl[i],
             payoffToday: result.payoff.pnl_today ? result.payoff.pnl_today[i] : undefined
           })));
+
+          // Store SD levels from backend
+          setSdLevels(result.payoff.sd_levels || undefined);
         }
 
         // Set summary
@@ -502,11 +293,13 @@ const StrategyBuilder: React.FC<StrategyBuilderProps> = (props) => {
             netCost: payoffResponse.net_cost,
             requiredMargin: payoffResponse.required_margin || 0,
             strategy: selectedStrategy,
-            marginBreakdown: payoffResponse.margin_breakdown
+            marginBreakdown: payoffResponse.margin_breakdown,
+            pop: payoffResponse.pop // Use backend calculated POP
           };
 
           setPayoffData(payoff);
           setStrategySummary(summary);
+          setSdLevels(payoffResponse.sd_levels || undefined);  // Store SD levels from backend
           if (onStrategySummaryChange) onStrategySummaryChange(summary);
 
           // Mark this configuration as fetched
@@ -535,39 +328,7 @@ const StrategyBuilder: React.FC<StrategyBuilderProps> = (props) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [strategyLegs, currentPrice, daysToExpiry, iv]); // Added iv dependency
 
-  const getStrategyInfo = (strategyType: StrategyType) => {
-    return AVAILABLE_STRATEGIES.find(s => s.id === strategyType);
-  };
 
-  const getOutlookIcon = (outlook: string) => {
-    switch (outlook) {
-      case 'bullish':
-        return <TrendingUp className="w-5 h-5 text-emerald-600" />;
-      case 'bearish':
-        return <TrendingDown className="w-5 h-5 text-rose-600" />;
-      case 'neutral':
-        return <Minus className="w-5 h-5 text-slate-600" />;
-      case 'volatile':
-        return <div className="w-5 h-5 bg-violet-600 rounded-full" />;
-      default:
-        return null;
-    }
-  };
-
-  const getOutlookColor = (outlook: string) => {
-    switch (outlook) {
-      case 'bullish':
-        return 'text-emerald-700 bg-emerald-50 border-emerald-200';
-      case 'bearish':
-        return 'text-rose-700 bg-rose-50 border-rose-200';
-      case 'neutral':
-        return 'text-slate-700 bg-slate-50 border-slate-200';
-      case 'volatile':
-        return 'text-violet-700 bg-violet-50 border-violet-200';
-      default:
-        return 'text-slate-700 bg-slate-50 border-slate-200';
-    }
-  };
 
   return (
     <div className="w-full h-[calc(100vh-8rem)] flex flex-col gap-4">
@@ -598,14 +359,44 @@ const StrategyBuilder: React.FC<StrategyBuilderProps> = (props) => {
             <div className="text-right">
               <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Max Profit</div>
               <div className={`text-lg font-bold ${strategySummary.maxProfit >= 0 ? 'text-emerald-600' : 'text-slate-900'}`}>
-                {strategySummary.maxProfit === Infinity ? 'Unlimited' : `₹${Math.abs(strategySummary.maxProfit).toFixed(2)}`}
+                {strategySummary.maxProfit === Infinity
+                  ? 'Unlimited'
+                  : (
+                    <span className="flex flex-col items-end leading-none">
+                      <span>₹{Math.abs(strategySummary.maxProfit).toFixed(2)}</span>
+                      <span className="text-xs font-medium opacity-80 mt-0.5">
+                        {(() => {
+                          const capital = (strategySummary.requiredMargin || 0) + (strategySummary.netCost > 0 ? strategySummary.netCost : 0);
+                          if (capital <= 0) return '';
+                          const pct = (Math.abs(strategySummary.maxProfit) / capital) * 100;
+                          return `(${pct.toFixed(2)}%)`;
+                        })()}
+                      </span>
+                    </span>
+                  )
+                }
               </div>
             </div>
             <div className="h-8 w-px bg-slate-200"></div>
             <div className="text-right">
               <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Max Loss</div>
               <div className={`text-lg font-bold ${strategySummary.maxLoss <= 0 ? 'text-rose-600' : 'text-slate-900'}`}>
-                {strategySummary.maxLoss === -Infinity ? 'Unlimited' : `₹${Math.abs(strategySummary.maxLoss).toFixed(2)}`}
+                {strategySummary.maxLoss === -Infinity
+                  ? 'Unlimited'
+                  : (
+                    <span className="flex flex-col items-end leading-none">
+                      <span>₹{Math.abs(strategySummary.maxLoss).toFixed(2)}</span>
+                      <span className="text-xs font-medium opacity-80 mt-0.5">
+                        {(() => {
+                          const capital = (strategySummary.requiredMargin || 0) + (strategySummary.netCost > 0 ? strategySummary.netCost : 0);
+                          if (capital <= 0) return '';
+                          const pct = (Math.abs(strategySummary.maxLoss) / capital) * 100;
+                          return `(${pct.toFixed(2)}%)`;
+                        })()}
+                      </span>
+                    </span>
+                  )
+                }
               </div>
             </div>
             <div className="h-8 w-px bg-slate-200"></div>
@@ -622,17 +413,27 @@ const StrategyBuilder: React.FC<StrategyBuilderProps> = (props) => {
             </div>
             <div className="h-8 w-px bg-slate-200"></div>
             <div className="text-right">
-              <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Net Premium</div>
-              <div className={`text-lg font-bold ${strategySummary.netCost <= 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
-                {strategySummary.netCost <= 0 ? '+' : '-'}₹{Math.abs(strategySummary.netCost).toFixed(2)}
-              </div>
-            </div>
-            <div className="h-8 w-px bg-slate-200"></div>
-            <div className="text-right">
-              <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Break Even</div>
-              <div className="text-sm font-bold text-indigo-600">
+              <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">Breakeven at</div>
+              <div className="text-sm font-bold text-slate-800">
                 {strategySummary.breakEvenPoints.length > 0
-                  ? strategySummary.breakEvenPoints.map(p => p.toFixed(2)).join(', ')
+                  ? (
+                    <div className="flex flex-col items-end leading-tight">
+                      {strategySummary.breakEvenPoints.sort((a, b) => a - b).map((point, idx) => {
+                        const percentChange = ((point - currentPrice) / currentPrice) * 100;
+                        const sign = percentChange > 0 ? '+' : '';
+                        return (
+                          <div key={idx} className="whitespace-nowrap">
+                            <span className="text-slate-700 mr-1">
+                              {point.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                            </span>
+                            <span className="text-slate-500 font-medium text-xs">
+                              ({sign}{percentChange.toFixed(2)}%)
+                            </span>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )
                   : 'N/A'
                 }
               </div>
@@ -641,22 +442,10 @@ const StrategyBuilder: React.FC<StrategyBuilderProps> = (props) => {
             <div className="text-right">
               <div className="text-[10px] font-semibold text-slate-400 uppercase tracking-wider">POP</div>
               <div className="text-lg font-bold text-indigo-600">
-                {(() => {
-                  // Simple POP estimation based on breakeven points and current price
-                  if (strategySummary.breakEvenPoints.length === 0) return 'N/A';
-                  if (strategySummary.breakEvenPoints.length === 2) {
-                    const [lower, upper] = strategySummary.breakEvenPoints.sort((a, b) => a - b);
-                    const range = upper - lower;
-                    const spotInRange = currentPrice >= lower && currentPrice <= upper;
-                    // Credit spread (profit inside range)
-                    if (strategySummary.netCost < 0) {
-                      return spotInRange ? `${((range / currentPrice) * 100 * 0.68).toFixed(1)}%` : `52.0%`;
-                    }
-                    // Debit spread (profit outside range)
-                    return spotInRange ? `48.0%` : `${(100 - (range / currentPrice) * 100 * 0.68).toFixed(1)}%`;
-                  }
-                  return '52.0%';
-                })()}
+                {strategySummary.pop !== undefined
+                  ? `${strategySummary.pop.toFixed(1)}%`
+                  : 'N/A'
+                }
               </div>
             </div>
           </div>
@@ -690,10 +479,8 @@ const StrategyBuilder: React.FC<StrategyBuilderProps> = (props) => {
               <table className="w-full text-sm">
                 <thead className="bg-slate-50 border-b border-slate-200 sticky top-0 z-10">
                   <tr>
-                    <th className="px-2 py-3 text-center font-bold text-slate-500 text-[11px] uppercase tracking-wider">B/S</th>
-                    <th className="px-3 py-3 text-left font-bold text-slate-500 text-[11px] uppercase tracking-wider">Expiry</th>
-                    <th className="px-2 py-3 text-center font-bold text-slate-500 text-[11px] uppercase tracking-wider">Strike</th>
-                    <th className="px-2 py-3 text-center font-bold text-slate-500 text-[11px] uppercase tracking-wider">Type</th>
+                    <th className="px-4 py-3 text-left font-bold text-slate-500 text-[11px] uppercase tracking-wider">Instrument</th>
+                    <th className="px-2 py-3 text-center font-bold text-slate-500 text-[11px] uppercase tracking-wider">Side</th>
                     <th className="px-2 py-3 text-center font-bold text-slate-500 text-[11px] uppercase tracking-wider">Lot</th>
                     <th className="px-3 py-3 text-right font-bold text-slate-500 text-[11px] uppercase tracking-wider">Price</th>
                     <th className="px-2 py-3 w-10"></th>
@@ -703,9 +490,84 @@ const StrategyBuilder: React.FC<StrategyBuilderProps> = (props) => {
                   {strategyLegs.map((leg, index) => (
                     <tr key={index} className="hover:bg-slate-50 transition-colors group">
 
+                      {/* Unified Instrument Column */}
+                      <td className="px-4 py-3">
+                        <div className="flex flex-col gap-1">
+                          {/* Instrument Name (Simulated) */}
+                          <div className="flex items-center gap-2">
+                            <span className="font-bold text-slate-800 text-sm">
+                              NIFTY {leg.expiry ? new Date(leg.expiry).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }).toUpperCase() : 'Wk'} {leg.strike} {leg.type === 'call' ? 'CE' : 'PE'}
+                            </span>
+                            <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${leg.type === 'call'
+                              ? 'bg-orange-50 text-orange-600 border-orange-100'
+                              : 'bg-purple-50 text-purple-600 border-purple-100'}`}>
+                              {leg.type === 'call' ? 'CE' : 'PE'}
+                            </span>
+                          </div>
+
+                          {/* Edit Controls (Expiry & Strike) */}
+                          <div className="flex items-center gap-3 mt-0.5">
+                            {/* Expiry Select */}
+                            <div className="relative inline-block">
+                              <select
+                                value={leg.expiry || 'current'}
+                                onChange={(e) => {
+                                  const newExpiry = e.target.value;
+                                  if (onExpiryChange) onExpiryChange(newExpiry);
+                                  const newLegs = [...strategyLegs];
+                                  newLegs[index] = { ...newLegs[index], expiry: newExpiry };
+                                  setStrategyLegs(newLegs);
+                                }}
+                                className="appearance-none bg-slate-100 border-none rounded px-1.5 py-0.5 pr-5 text-[10px] font-medium text-slate-600 hover:bg-slate-200 focus:outline-none cursor-pointer"
+                              >
+                                {props.optionData?.expiries?.length > 0 ? (
+                                  props.optionData.expiries.map((exp: string) => (
+                                    <option key={exp} value={exp}>
+                                      {new Date(exp).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}
+                                    </option>
+                                  ))
+                                ) : (
+                                  <option value="current">Current Exp</option>
+                                )}
+                              </select>
+                              <ChevronDown className="absolute right-1 top-1/2 transform -translate-y-1/2 w-2.5 h-2.5 text-slate-400 pointer-events-none" />
+                            </div>
+
+                            {/* Strike Controls */}
+                            <div className="flex items-center gap-1 bg-slate-100 rounded px-1 py-0.5">
+                              <button
+                                onClick={() => {
+                                  const newLegs = [...strategyLegs];
+                                  const newStrike = newLegs[index].strike - strikeStep;
+                                  const newPremium = getRealPremium(newStrike, newLegs[index].type);
+                                  newLegs[index] = { ...newLegs[index], strike: newStrike, premium: newPremium };
+                                  setStrategyLegs(newLegs);
+                                }}
+                                className="w-4 h-4 flex items-center justify-center text-slate-400 hover:text-slate-700 transition-colors"
+                              >
+                                <Minus className="w-2 h-2" />
+                              </button>
+                              <span className="text-[10px] font-semibold text-slate-700 min-w-[32px] text-center">{leg.strike}</span>
+                              <button
+                                onClick={() => {
+                                  const newLegs = [...strategyLegs];
+                                  const newStrike = newLegs[index].strike + strikeStep;
+                                  const newPremium = getRealPremium(newStrike, newLegs[index].type);
+                                  newLegs[index] = { ...newLegs[index], strike: newStrike, premium: newPremium };
+                                  setStrategyLegs(newLegs);
+                                }}
+                                className="w-4 h-4 flex items-center justify-center text-slate-400 hover:text-slate-700 transition-colors"
+                              >
+                                <ChevronDown className="w-2 h-2 transform rotate-180" />
+                              </button>
+                            </div>
+                          </div>
+                        </div>
+                      </td>
+
                       {/* B/S Badge */}
-                      <td className="px-2 py-2 text-center">
-                        <div className={`inline-flex items-center justify-center w-6 h-6 rounded shadow-sm font-bold text-[10px] transition-transform group-hover:scale-105 ${leg.action === 'buy'
+                      <td className="px-2 py-3 text-center align-top">
+                        <div className={`mt-1 inline-flex items-center justify-center w-6 h-6 rounded shadow-sm font-bold text-[10px] transition-transform group-hover:scale-105 ${leg.action === 'buy'
                           ? 'bg-emerald-500 text-white shadow-emerald-200'
                           : 'bg-rose-500 text-white shadow-rose-200'
                           }`}>
@@ -713,87 +575,9 @@ const StrategyBuilder: React.FC<StrategyBuilderProps> = (props) => {
                         </div>
                       </td>
 
-                      {/* Expiry Dropdown */}
-                      <td className="px-3 py-2.5">
-                        <div className="relative inline-block">
-                          <select
-                            value={leg.expiry || 'current'}
-                            onChange={(e) => {
-                              const newExpiry = e.target.value;
-                              if (onExpiryChange) {
-                                onExpiryChange(newExpiry);
-                              }
-                              const newLegs = [...strategyLegs];
-                              newLegs[index] = {
-                                ...newLegs[index],
-                                expiry: newExpiry
-                              };
-                              setStrategyLegs(newLegs); // This should trigger the effect
-                            }}
-                            className="appearance-none bg-white border border-slate-200 rounded px-2 py-1 pr-6 text-[11px] font-medium text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer transition-colors"
-                          >
-                            {props.optionData?.expiries && props.optionData.expiries.length > 0 ? (
-                              props.optionData.expiries.map((exp: string) => (
-                                <option key={exp} value={exp}>
-                                  {new Date(exp).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: '2-digit' })}
-                                </option>
-                              ))
-                            ) : (
-                              <option value="current">
-                                {new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: '2-digit' })}
-                              </option>
-                            )}
-                          </select>
-                          <ChevronDown className="absolute right-2 top-1/2 transform -translate-y-1/2 w-3 h-3 text-slate-400 pointer-events-none" />
-                        </div>
-                      </td>
-
-                      {/* Strike with +/- buttons */}
-                      <td className="px-3 py-2.5">
-                        <div className="flex items-center justify-center gap-0.5">
-                          <button
-                            onClick={() => {
-                              const newLegs = [...strategyLegs];
-                              const newStrike = newLegs[index].strike - strikeStep;
-                              const newPremium = getRealPremium(newStrike, newLegs[index].type);
-                              newLegs[index] = { ...newLegs[index], strike: newStrike, premium: newPremium };
-                              setStrategyLegs(newLegs);
-                            }}
-                            className="w-5 h-5 flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded transition-colors"
-                            title="Decrease Strike"
-                          >
-                            <Minus className="w-2.5 h-2.5" />
-                          </button>
-                          <span className="font-bold text-slate-900 min-w-[50px] text-center text-sm">{leg.strike}</span>
-                          <button
-                            onClick={() => {
-                              const newLegs = [...strategyLegs];
-                              const newStrike = newLegs[index].strike + strikeStep;
-                              const newPremium = getRealPremium(newStrike, newLegs[index].type);
-                              newLegs[index] = { ...newLegs[index], strike: newStrike, premium: newPremium };
-                              setStrategyLegs(newLegs);
-                            }}
-                            className="w-5 h-5 flex items-center justify-center text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded transition-colors"
-                            title="Increase Strike"
-                          >
-                            <ChevronDown className="w-2.5 h-2.5 transform rotate-180" />
-                          </button>
-                        </div>
-                      </td>
-
-                      {/* CE/PE Badge */}
-                      <td className="px-3 py-2.5 text-center">
-                        <span className={`inline-flex items-center justify-center px-2 py-0.5 rounded-md font-bold text-[10px] border ${leg.type === 'call'
-                          ? 'border-transparent bg-orange-100 text-orange-700'
-                          : 'border-transparent bg-purple-100 text-purple-700'
-                          }`}>
-                          {leg.type === 'call' ? 'CE' : 'PE'}
-                        </span>
-                      </td>
-
-                      {/* Lot Quantity (Editable Dropdown) */}
-                      <td className="px-3 py-2.5 text-center">
-                        <div className="relative inline-block w-14 mx-auto">
+                      {/* Log (Qty) */}
+                      <td className="px-2 py-3 text-center align-top">
+                        <div className="mt-1 relative inline-block w-12 mx-auto">
                           <select
                             value={leg.quantity}
                             onChange={(e) => {
@@ -801,7 +585,7 @@ const StrategyBuilder: React.FC<StrategyBuilderProps> = (props) => {
                               newLegs[index] = { ...newLegs[index], quantity: parseInt(e.target.value) };
                               setStrategyLegs(newLegs);
                             }}
-                            className="appearance-none w-full bg-white border border-slate-200 rounded-md px-1.5 py-0.5 text-xs font-semibold text-slate-700 hover:border-indigo-300 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 cursor-pointer transition-all text-center"
+                            className="appearance-none w-full bg-white border border-slate-200 rounded px-1 py-0.5 text-xs font-semibold text-slate-700 hover:border-indigo-300 focus:outline-none cursor-pointer text-center"
                           >
                             {[1, 2, 3, 4, 5, 10, 15, 20, 25, 50].map(qty => (
                               <option key={qty} value={qty}>{qty}</option>
@@ -859,6 +643,60 @@ const StrategyBuilder: React.FC<StrategyBuilderProps> = (props) => {
               </div>
             </div>
           )}
+
+          {/* Funds & Margins Footer inside Strategy Legs Card */}
+          {strategySummary && (
+            <div className="flex-shrink-0 px-4 py-3 border-t border-slate-100 bg-slate-50/30">
+              <h3 className="text-xs font-bold text-slate-800 mb-2">Funds & Margins:</h3>
+
+              {/* Margin Grid */}
+              <div className="grid grid-cols-3 gap-4 mb-2">
+                <div>
+                  <div className="text-[10px] text-slate-500 mb-0.5 uppercase tracking-wide">Overall Margin</div>
+                  <div className="text-sm font-bold text-slate-900">
+                    ₹{strategySummary.marginBreakdown?.overall_margin.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) || '0.00'}
+                  </div>
+                </div>
+                <div>
+                  <div className="text-[10px] text-slate-500 mb-0.5 uppercase tracking-wide">Final Margin</div>
+                  <div className="text-sm font-bold text-slate-900">
+                    ₹{strategySummary.marginBreakdown?.final_margin.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) || '0.00'}
+                  </div>
+                </div>
+                <div>
+                  <div className="text-[10px] text-slate-500 mb-0.5 uppercase tracking-wide">Net Premium</div>
+                  <div className={`text-sm font-bold ${strategySummary.netCost < 0 ? 'text-emerald-600' : 'text-slate-900'}`}>
+                    {strategySummary.netCost < 0 ? '+' : ''}₹{Math.abs(strategySummary.netCost).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                  </div>
+                </div>
+              </div>
+
+              {/* Funds Available Row */}
+              <div className="flex items-center justify-between pt-2 border-t border-slate-200">
+                <div className="flex items-center gap-2">
+                  <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wide">Funds Available:</span>
+                  <span className="text-sm font-bold text-slate-900">
+                    ₹{fundsAvailable !== null ? fundsAvailable.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '0.00'}
+                  </span>
+                </div>
+
+                <button
+                  onClick={onExecute}
+                  disabled={isExecuting}
+                  className={`px-4 py-1.5 font-bold rounded shadow-sm transition-all text-white text-xs flex items-center gap-1 ${isExecuting
+                    ? 'bg-slate-400 cursor-not-allowed'
+                    : 'bg-indigo-600 hover:bg-indigo-700 shadow-indigo-100'
+                    }`}
+                >
+                  {isExecuting ? 'EXECUTING...' : (
+                    <>
+                      Execute <ChevronsRight className="w-4 h-4" />
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Payoff Chart - Side by Side */}
@@ -867,7 +705,7 @@ const StrategyBuilder: React.FC<StrategyBuilderProps> = (props) => {
             <div className="px-4 py-2.5 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between flex-shrink-0">
               <h3 className="text-base font-bold text-slate-900">Pay Off</h3>
             </div>
-            <div className="flex-1 p-0 overflow-hidden relative">
+            <div className="flex-1 p-0 overflow-auto relative">
               {isConfiguring ? (
                 <div className="absolute inset-0 p-6 flex flex-col gap-4 animate-pulse bg-white z-10">
                   <div className="flex justify-end gap-2 mb-4">
@@ -881,12 +719,13 @@ const StrategyBuilder: React.FC<StrategyBuilderProps> = (props) => {
                 <PayoffChart
                   data={payoffData}
                   currentPrice={currentPrice}
-                  height={400}
+                  height={480}
                   iv={iv}
                   daysToExpiry={daysToExpiry}
                   breakEvenPoints={strategySummary?.breakEvenPoints || []}
                   onUpdateExpiry={setDaysToExpiry}
                   legs={strategyLegs}
+                  sdLevels={sdLevels}
                 />
               )}
             </div>
@@ -894,64 +733,7 @@ const StrategyBuilder: React.FC<StrategyBuilderProps> = (props) => {
         )}
       </div>
 
-      {/* Funds Section - Compact Single Line */}
-      {strategySummary && (
-        <div className="bg-white border border-slate-200 rounded-lg shadow-sm px-3 py-2 flex-shrink-0 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-4 text-xs">
-            <div className="group relative cursor-help">
-              <div className="flex items-center gap-1">
-                <span className="text-slate-400 font-medium">Margin: </span>
-                <span className="font-bold text-slate-700 decoration-dotted underline decoration-slate-300 underline-offset-4">
-                  ₹{strategySummary.requiredMargin ? strategySummary.requiredMargin.toLocaleString(undefined, { maximumFractionDigits: 0 }) : '0'}
-                </span>
-              </div>
-
-              {/* Margin Breakdown Tooltip */}
-              {strategySummary.marginBreakdown && (
-                <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-64 bg-slate-800 text-white text-xs rounded-lg p-3 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-50 shadow-xl">
-                  <div className="font-bold mb-2 text-slate-200 border-b border-slate-700 pb-1">Margin Analysis</div>
-                  <div className="flex justify-between mb-1">
-                    <span className="text-slate-400">Total Margin (Naked):</span>
-                    <span>₹{strategySummary.marginBreakdown.overall_margin.toLocaleString(undefined, { maximumFractionDigits: 0 })}</span>
-                  </div>
-                  <div className="flex justify-between mb-1 text-emerald-400">
-                    <span>Hedge Benefit:</span>
-                    <span>-₹{strategySummary.marginBreakdown.hedge_benefit.toLocaleString(undefined, { maximumFractionDigits: 0 })}</span>
-                  </div>
-                  <div className="flex justify-between pt-1 border-t border-slate-700 font-bold">
-                    <span>Final Required:</span>
-                    <span>₹{strategySummary.marginBreakdown.final_margin.toLocaleString(undefined, { maximumFractionDigits: 0 })}</span>
-                  </div>
-                  <div className="mt-2 text-[10px] text-slate-500 italic">
-                    *Estimates based on NSE rules
-                  </div>
-                </div>
-              )}
-            </div>
-            <div className="h-4 w-px bg-slate-200"></div>
-            <div>
-              <span className="text-slate-400 font-medium">Funds: </span>
-              <span className="font-bold text-slate-700">
-                {fundsAvailable !== null ? `₹${fundsAvailable.toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 0 })}` : '--'}
-              </span>
-            </div>
-            <div className="h-4 w-px bg-slate-200"></div>
-            <div>
-              <span className="text-slate-400 font-medium">Total Req: </span>
-              <span className="font-bold text-indigo-700">
-                ₹{((strategySummary.requiredMargin || 0) + (strategySummary.netCost > 0 ? strategySummary.netCost : 0)).toLocaleString(undefined, { maximumFractionDigits: 0 })}
-              </span>
-            </div>
-          </div>
-          <button
-            onClick={onExecute}
-            className="px-4 py-1.5 bg-emerald-500 text-white font-bold rounded-lg hover:bg-emerald-600 transition-colors text-sm"
-          >
-            Execute Strategy
-          </button>
-        </div>
-      )}
-    </div>
+    </div >
   );
 };
 

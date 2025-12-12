@@ -162,13 +162,69 @@ class OptionChainData(Resource):
             
             market_status = 'open' if is_weekday and is_market_hours else 'closed'
             
-            logger.info(f"[OPTION CHAIN] Final response - spot_price: {spot_price}, strikes: {len(strikes)}")
+            # Query lot_size from StockMaster or use instrument-specific defaults
+            # Load from external config file for easy updates
+            import json
+            import os
+            
+            LOT_SIZE_MAP = {}
+            try:
+                config_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), 'config', 'market_config.json')
+                if os.path.exists(config_path):
+                    with open(config_path, 'r') as f:
+                        config = json.load(f)
+                        LOT_SIZE_MAP = config.get('lot_sizes', {})
+                else:
+                    logger.warning(f"Market config not found at {config_path}")
+            except Exception as e:
+                logger.error(f"Error loading market config: {e}")
+
+            # Fallback defaults if config fails
+            if not LOT_SIZE_MAP:
+                LOT_SIZE_MAP = {
+                    'NIFTY': 75,
+                    'BANKNIFTY': 15,
+                    'FINNIFTY': 40,
+                    'MIDCPNIFTY': 75,
+                    'SENSEX': 10
+                }
+            
+            # Normalize symbol for lookup (remove spaces, uppercase)
+            normalized_symbol = symbol.upper().replace(' ', '').replace('_', '')
+            lot_size = LOT_SIZE_MAP.get(normalized_symbol, 50)  # Default to Nifty lot size (50)
+            
+            logger.info(f"[OPTION CHAIN] Symbol: {symbol}, Normalized: {normalized_symbol}, Initial mapped lot_size: {lot_size}")
+            
+            # Try to find in database with multiple variations
+            try:
+                # Try exact match first
+                stock = StockMaster.query.filter_by(symbol=symbol).first()
+                
+                # If not found, try normalized version
+                if not stock:
+                    stock = StockMaster.query.filter_by(symbol=normalized_symbol).first()
+                
+                # If not found, try original uppercase
+                if not stock:
+                    stock = StockMaster.query.filter_by(symbol=symbol.upper()).first()
+                
+                if stock and stock.lot_size and stock.lot_size > 0:
+                    lot_size = stock.lot_size
+                    logger.info(f"[OPTION CHAIN] ✓ Found lot_size={lot_size} for {symbol} from DATABASE (matched as: {stock.symbol})")
+                else:
+                    logger.warning(f"[OPTION CHAIN] ✗ No lot_size in DB for '{symbol}' (tried: {symbol}, {normalized_symbol}, {symbol.upper()}), using mapped/default={lot_size}")
+            except Exception as e:
+                logger.error(f"[OPTION CHAIN] Error querying lot_size: {e}, using mapped/default={lot_size}")
+            
+            
+            logger.info(f"[OPTION CHAIN] Final response - spot_price: {spot_price}, strikes: {len(strikes)}, lot_size: {lot_size}")
             
             return {
                 'symbol': symbol,
                 'expiry': expiry,
                 'spot_price': spot_price,
                 'last_price': spot_price, # Frontend expects this
+                'lot_size': lot_size,  # Add lot_size to response
                 'strikes': strikes,
                 'timestamp': timestamp,
                 'market_status': market_status,
