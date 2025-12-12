@@ -1,0 +1,3 @@
+Order Confirmation for {{ user.username }}
+Your order {{ order.id }} has been successfully placed.
+Details: {{ order.details }}

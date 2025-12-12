@@ -1,0 +1,3 @@
+Daily Summary for {{ user.username }}
+Here's your daily portfolio summary:
+P&L: {{ portfolio_summary.pnl }}

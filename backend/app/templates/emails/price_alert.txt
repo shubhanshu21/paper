@@ -1,0 +1,9 @@
+Price Alert for {{ stock.symbol }}
+
+Dear {{ user.username }},
+
+This is an alert for {{ stock.symbol }}. The current price is {{ stock.current_price }} and your alert was set for {{ alert.price }}.
+
+Alert message: {{ alert.message }}
+
+Thank you for using Broker!

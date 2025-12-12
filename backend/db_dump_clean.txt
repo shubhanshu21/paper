@@ -1,0 +1,73 @@
+--------------------------------------------------
+LATEST POSITIONS DUMP
+--------------------------------------------------
+2025-12-12 18:15:14,013 INFO sqlalchemy.engine.Engine SELECT DATABASE()
+2025-12-12 18:15:14,014 INFO sqlalchemy.engine.Engine [raw sql] {}
+2025-12-12 18:15:14,020 INFO sqlalchemy.engine.Engine SELECT @@sql_mode
+2025-12-12 18:15:14,020 INFO sqlalchemy.engine.Engine [raw sql] {}
+2025-12-12 18:15:14,022 INFO sqlalchemy.engine.Engine SELECT @@lower_case_table_names
+2025-12-12 18:15:14,022 INFO sqlalchemy.engine.Engine [raw sql] {}
+2025-12-12 18:15:14,024 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2025-12-12 18:15:14,030 INFO sqlalchemy.engine.Engine SELECT positions.id AS positions_id, positions.user_id AS positions_user_id, positions.portfolio_id AS positions_portfolio_id, positions.symbol AS positions_symbol, positions.exchange AS positions_exchange, positions.product_type AS positions_product_type, positions.position_type AS positions_position_type, positions.quantity AS positions_quantity, positions.buy_quantity AS positions_buy_quantity, positions.sell_quantity AS positions_sell_quantity, positions.average_buy_price AS positions_average_buy_price, positions.average_sell_price AS positions_average_sell_price, positions.current_price AS positions_current_price, positions.realized_pnl AS positions_realized_pnl, positions.unrealized_pnl AS positions_unrealized_pnl, positions.total_pnl AS positions_total_pnl, positions.day_change AS positions_day_change, positions.last_updated AS positions_last_updated, positions.opened_at AS positions_opened_at, positions.closed_at AS positions_closed_at, positions.strike_price AS positions_strike_price, positions.option_type AS positions_option_type, positions.expiry_date AS positions_expiry_date, positions.contract_symbol AS positions_contract_symbol 
+FROM positions ORDER BY positions.last_updated DESC 
+ LIMIT %(param_1)s
+2025-12-12 18:15:14,031 INFO sqlalchemy.engine.Engine [generated in 0.00057s] {'param_1': 5}
+ID: 366e16de-deb8-4f55-a711-a91955934e90
+Symbol: NIFTY
+Contract: NIFTY
+Type: INTRADAY / EQ
+Qty: -2
+Strike: None
+------------------------------
+ID: 3a28f520-c3ff-4f6b-8096-7d68d63cd186
+Symbol: NIFTY
+Contract: None
+Type: INTRADAY / CE
+Qty: -1
+Strike: 26050.00
+------------------------------
+ID: 61d77b24-3464-4782-b85e-efff895a4d36
+Symbol: SBIN
+Contract: None
+Type: DELIVERY / EQ
+Qty: 30
+Strike: None
+------------------------------
+ID: 0119eadd-44d1-4ab1-a965-4b221066d571
+Symbol: NIFTY
+Contract: NIFTY 26 DEC 25500 PE
+Type: OPTIONS / PE
+Qty: -50
+Strike: 25500.00
+------------------------------
+ID: 11fcc66f-9954-42d1-8085-3f2cb0b920ca
+Symbol: NIFTY
+Contract: None
+Type: OPTIONS / CE
+Qty: -199
+Strike: 25000.00
+------------------------------
+
+--------------------------------------------------
+LATEST ORDERS DUMP
+--------------------------------------------------
+2025-12-12 18:15:14,044 INFO sqlalchemy.engine.Engine SELECT orders.id AS orders_id, orders.user_id AS orders_user_id, orders.symbol AS orders_symbol, orders.exchange AS orders_exchange, orders.order_type AS orders_order_type, orders.order_mode AS orders_order_mode, orders.quantity AS orders_quantity, orders.price AS orders_price, orders.limit_price AS orders_limit_price, orders.status AS orders_status, orders.placed_at AS orders_placed_at, orders.executed_at AS orders_executed_at, orders.strike_price AS orders_strike_price, orders.option_type AS orders_option_type, orders.expiry_date AS orders_expiry_date, orders.contract_symbol AS orders_contract_symbol 
+FROM orders ORDER BY orders.id DESC 
+ LIMIT %(param_1)s
+2025-12-12 18:15:14,044 INFO sqlalchemy.engine.Engine [generated in 0.00037s] {'param_1': 5}
+ID: 73 | Symbol: NIFTY | Mode: SELL
+   -> Strike: None | Expiry: None
+------------------------------
+ID: 72 | Symbol: NIFTY | Mode: SELL
+   -> Strike: None | Expiry: None
+------------------------------
+ID: 71 | Symbol: NIFTY | Mode: SELL
+   -> Strike: 25500.00 | Expiry: 2025-12-26
+------------------------------
+ID: 70 | Symbol: NIFTY | Mode: SELL
+   -> Strike: 25000.00 | Expiry: 2025-12-26
+------------------------------
+ID: 69 | Symbol: NIFTY | Mode: SELL
+   -> Strike: 25000.00 | Expiry: 2025-12-26
+------------------------------
+2025-12-12 18:15:14,050 INFO sqlalchemy.engine.Engine ROLLBACK

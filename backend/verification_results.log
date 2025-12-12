@@ -1,0 +1,130 @@
+Initializing NSE session...
+Homepage 403 with UA: Mozilla/5.0 (Windows... Trying next.
+Homepage 403 with UA: Mozilla/5.0 (Macinto... Trying next.
+NSE Session initialized via homepage. User-Agent: Mozilla/5.0 (Windows NT 10.0; ...
+Initializing NSE session...
+Homepage 403 with UA: Mozilla/5.0 (Windows... Trying next.
+Homepage 403 with UA: Mozilla/5.0 (Macinto... Trying next.
+NSE Session initialized via homepage. User-Agent: Mozilla/5.0 (Windows NT 10.0; ...
+STARTING VERIFICATION...
+SELECT DATABASE()
+[raw sql] {}
+SELECT @@sql_mode
+[raw sql] {}
+SELECT @@lower_case_table_names
+[raw sql] {}
+BEGIN (implicit)
+SELECT users.id AS users_id, users.username AS users_username, users.email AS users_email, users.password_hash AS users_password_hash, users.full_name AS users_full_name, users.phone_number AS users_phone_number, users.is_active AS users_is_active, users.is_admin AS users_is_admin, users.starting_balance AS users_starting_balance, users.current_balance AS users_current_balance, users.created_at AS users_created_at, users.updated_at AS users_updated_at, users.preferences AS users_preferences, users.avatar_url AS users_avatar_url 
+FROM users 
+ LIMIT %(param_1)s
+[generated in 0.00121s] {'param_1': 1}
+Using User ID: 0e90e9ee-bac8-4321-a803-1a10ec7db51b
+Simulating Order Payload: {'symbol': 'NIFTY', 'order_type': 'LIMIT', 'order_mode': 'SELL', 'quantity': 50, 'price': 120.5, 'product_type': 'INTRADAY', 'validity': 'DAY', 'exchange': 'NSE', 'segment': 'FNO', 'instrument_type': 'OPTIONS', 'strike_price': 25500, 'option_type': 'PE', 'expiry_date': '2025-12-26'}
+SELECT portfolios.id AS portfolios_id, portfolios.user_id AS portfolios_user_id, portfolios.portfolio_name AS portfolios_portfolio_name, portfolios.cash_balance AS portfolios_cash_balance, portfolios.total_invested AS portfolios_total_invested, portfolios.total_value AS portfolios_total_value, portfolios.total_pnl AS portfolios_total_pnl, portfolios.today_pnl AS portfolios_today_pnl, portfolios.created_at AS portfolios_created_at, portfolios.updated_at AS portfolios_updated_at 
+FROM portfolios 
+WHERE portfolios.user_id = %(user_id_1)s AND portfolios.portfolio_name = %(portfolio_name_1)s 
+ LIMIT %(param_1)s
+[generated in 0.00044s] {'user_id_1': '0e90e9ee-bac8-4321-a803-1a10ec7db51b', 'portfolio_name_1': 'Main Portfolio', 'param_1': 1}
+SELECT holdings.id AS holdings_id, holdings.portfolio_id AS holdings_portfolio_id, holdings.symbol AS holdings_symbol, holdings.exchange AS holdings_exchange, holdings.company_name AS holdings_company_name, holdings.quantity AS holdings_quantity, holdings.average_buy_price AS holdings_average_buy_price, holdings.current_price AS holdings_current_price, holdings.invested_value AS holdings_invested_value, holdings.current_value AS holdings_current_value, holdings.pnl AS holdings_pnl, holdings.sector AS holdings_sector, holdings.created_at AS holdings_created_at, holdings.updated_at AS holdings_updated_at 
+FROM holdings 
+WHERE %(param_1)s = holdings.portfolio_id
+[generated in 0.00069s] {'param_1': 'dbe2aa97-8776-49cf-a1e6-c82fce0a8c01'}
+INSERT INTO orders (user_id, symbol, exchange, order_type, order_mode, quantity, price, limit_price, status, placed_at, executed_at, strike_price, option_type, expiry_date, contract_symbol) VALUES (%(user_id)s, %(symbol)s, %(exchange)s, %(order_type)s, %(order_mode)s, %(quantity)s, %(price)s, %(limit_price)s, %(status)s, %(placed_at)s, %(executed_at)s, %(strike_price)s, %(option_type)s, %(expiry_date)s, %(contract_symbol)s)
+[generated in 0.00045s] {'user_id': '0e90e9ee-bac8-4321-a803-1a10ec7db51b', 'symbol': 'NIFTY', 'exchange': None, 'order_type': 'LIMIT', 'order_mode': 'SELL', 'quantity': 50, 'price': 120.5, 'limit_price': None, 'status': 'NEW', 'placed_at': datetime.datetime(2025, 12, 12, 12, 22, 34, 240670), 'executed_at': None, 'strike_price': 25500, 'option_type': 'PE', 'expiry_date': datetime.date(2025, 12, 26), 'contract_symbol': None}
+COMMIT
+BEGIN (implicit)
+SELECT orders.id AS orders_id, orders.user_id AS orders_user_id, orders.symbol AS orders_symbol, orders.exchange AS orders_exchange, orders.order_type AS orders_order_type, orders.order_mode AS orders_order_mode, orders.quantity AS orders_quantity, orders.price AS orders_price, orders.limit_price AS orders_limit_price, orders.status AS orders_status, orders.placed_at AS orders_placed_at, orders.executed_at AS orders_executed_at, orders.strike_price AS orders_strike_price, orders.option_type AS orders_option_type, orders.expiry_date AS orders_expiry_date, orders.contract_symbol AS orders_contract_symbol 
+FROM orders 
+WHERE orders.id = %(pk_1)s
+[generated in 0.00045s] {'pk_1': 71}
+SELECT portfolios.id AS portfolios_id, portfolios.user_id AS portfolios_user_id, portfolios.portfolio_name AS portfolios_portfolio_name, portfolios.cash_balance AS portfolios_cash_balance, portfolios.total_invested AS portfolios_total_invested, portfolios.total_value AS portfolios_total_value, portfolios.total_pnl AS portfolios_total_pnl, portfolios.today_pnl AS portfolios_today_pnl, portfolios.created_at AS portfolios_created_at, portfolios.updated_at AS portfolios_updated_at 
+FROM portfolios 
+WHERE portfolios.user_id = %(user_id_1)s AND portfolios.portfolio_name = %(portfolio_name_1)s 
+ LIMIT %(param_1)s
+[cached since 0.05402s ago] {'user_id_1': '0e90e9ee-bac8-4321-a803-1a10ec7db51b', 'portfolio_name_1': 'Main Portfolio', 'param_1': 1}
+SELECT portfolios.id AS portfolios_id, portfolios.user_id AS portfolios_user_id, portfolios.portfolio_name AS portfolios_portfolio_name, portfolios.cash_balance AS portfolios_cash_balance, portfolios.total_invested AS portfolios_total_invested, portfolios.total_value AS portfolios_total_value, portfolios.total_pnl AS portfolios_total_pnl, portfolios.today_pnl AS portfolios_today_pnl, portfolios.created_at AS portfolios_created_at, portfolios.updated_at AS portfolios_updated_at 
+FROM portfolios 
+WHERE portfolios.user_id = %(user_id_1)s AND portfolios.portfolio_name = %(portfolio_name_1)s 
+ LIMIT %(param_1)s
+[cached since 0.05677s ago] {'user_id_1': '0e90e9ee-bac8-4321-a803-1a10ec7db51b', 'portfolio_name_1': 'Main Portfolio', 'param_1': 1}
+SELECT holdings.id AS holdings_id, holdings.portfolio_id AS holdings_portfolio_id, holdings.symbol AS holdings_symbol, holdings.exchange AS holdings_exchange, holdings.company_name AS holdings_company_name, holdings.quantity AS holdings_quantity, holdings.average_buy_price AS holdings_average_buy_price, holdings.current_price AS holdings_current_price, holdings.invested_value AS holdings_invested_value, holdings.current_value AS holdings_current_value, holdings.pnl AS holdings_pnl, holdings.sector AS holdings_sector, holdings.created_at AS holdings_created_at, holdings.updated_at AS holdings_updated_at 
+FROM holdings 
+WHERE %(param_1)s = holdings.portfolio_id
+[cached since 0.04807s ago] {'param_1': 'dbe2aa97-8776-49cf-a1e6-c82fce0a8c01'}
+UPDATE orders SET status=%(status)s, executed_at=%(executed_at)s WHERE orders.id = %(orders_id)s
+[generated in 0.00054s] {'status': 'EXECUTED', 'executed_at': datetime.datetime(2025, 12, 12, 12, 22, 34, 284586), 'orders_id': 71}
+SELECT portfolios.id AS portfolios_id, portfolios.user_id AS portfolios_user_id, portfolios.portfolio_name AS portfolios_portfolio_name, portfolios.cash_balance AS portfolios_cash_balance, portfolios.total_invested AS portfolios_total_invested, portfolios.total_value AS portfolios_total_value, portfolios.total_pnl AS portfolios_total_pnl, portfolios.today_pnl AS portfolios_today_pnl, portfolios.created_at AS portfolios_created_at, portfolios.updated_at AS portfolios_updated_at 
+FROM portfolios 
+WHERE portfolios.user_id = %(user_id_1)s AND portfolios.portfolio_name = %(portfolio_name_1)s 
+ LIMIT %(param_1)s
+[cached since 0.07174s ago] {'user_id_1': '0e90e9ee-bac8-4321-a803-1a10ec7db51b', 'portfolio_name_1': 'Main Portfolio', 'param_1': 1}
+SELECT positions.id AS positions_id, positions.user_id AS positions_user_id, positions.portfolio_id AS positions_portfolio_id, positions.symbol AS positions_symbol, positions.exchange AS positions_exchange, positions.product_type AS positions_product_type, positions.position_type AS positions_position_type, positions.quantity AS positions_quantity, positions.buy_quantity AS positions_buy_quantity, positions.sell_quantity AS positions_sell_quantity, positions.average_buy_price AS positions_average_buy_price, positions.average_sell_price AS positions_average_sell_price, positions.current_price AS positions_current_price, positions.realized_pnl AS positions_realized_pnl, positions.unrealized_pnl AS positions_unrealized_pnl, positions.total_pnl AS positions_total_pnl, positions.day_change AS positions_day_change, positions.last_updated AS positions_last_updated, positions.opened_at AS positions_opened_at, positions.closed_at AS positions_closed_at, positions.strike_price AS positions_strike_price, positions.option_type AS positions_option_type, positions.expiry_date AS positions_expiry_date, positions.contract_symbol AS positions_contract_symbol 
+FROM positions 
+WHERE positions.user_id = %(user_id_1)s AND positions.portfolio_id = %(portfolio_id_1)s AND positions.symbol = %(symbol_1)s AND positions.strike_price = %(strike_price_1)s AND positions.option_type = %(option_type_1)s 
+ LIMIT %(param_1)s
+[generated in 0.00067s] {'user_id_1': '0e90e9ee-bac8-4321-a803-1a10ec7db51b', 'portfolio_id_1': 'dbe2aa97-8776-49cf-a1e6-c82fce0a8c01', 'symbol_1': 'NIFTY', 'strike_price_1': 25500.0, 'option_type_1': 'PE', 'param_1': 1}
+INSERT INTO positions (id, user_id, portfolio_id, symbol, exchange, product_type, position_type, quantity, buy_quantity, sell_quantity, average_buy_price, average_sell_price, current_price, realized_pnl, unrealized_pnl, total_pnl, day_change, last_updated, opened_at, closed_at, strike_price, option_type, expiry_date, contract_symbol) VALUES (%(id)s, %(user_id)s, %(portfolio_id)s, %(symbol)s, %(exchange)s, %(product_type)s, %(position_type)s, %(quantity)s, %(buy_quantity)s, %(sell_quantity)s, %(average_buy_price)s, %(average_sell_price)s, %(current_price)s, %(realized_pnl)s, %(unrealized_pnl)s, %(total_pnl)s, %(day_change)s, %(last_updated)s, %(opened_at)s, %(closed_at)s, %(strike_price)s, %(option_type)s, %(expiry_date)s, %(contract_symbol)s)
+[generated in 0.00104s] {'id': '0119eadd-44d1-4ab1-a965-4b221066d571', 'user_id': '0e90e9ee-bac8-4321-a803-1a10ec7db51b', 'portfolio_id': 'dbe2aa97-8776-49cf-a1e6-c82fce0a8c01', 'symbol': 'NIFTY', 'exchange': None, 'product_type': 'OPTIONS', 'position_type': 'SHORT', 'quantity': 0, 'buy_quantity': 0, 'sell_quantity': 0, 'average_buy_price': 0, 'average_sell_price': 0, 'current_price': 0, 'realized_pnl': 0, 'unrealized_pnl': 0, 'total_pnl': 0, 'day_change': 0, 'last_updated': datetime.datetime(2025, 12, 12, 12, 22, 34, 317915), 'opened_at': datetime.datetime(2025, 12, 12, 12, 22, 34, 315745), 'closed_at': None, 'strike_price': 25500.0, 'option_type': 'PE', 'expiry_date': datetime.date(2025, 12, 26), 'contract_symbol': 'NIFTY 26 DEC 25500 PE'}
+UPDATE positions SET quantity=%(quantity)s, sell_quantity=%(sell_quantity)s, average_sell_price=%(average_sell_price)s, current_price=%(current_price)s, day_change=%(day_change)s, last_updated=%(last_updated)s, closed_at=%(closed_at)s WHERE positions.id = %(positions_id)s
+[generated in 0.00066s] {'quantity': -50, 'sell_quantity': 50, 'average_sell_price': 120.5, 'current_price': 120.5, 'day_change': 120.5, 'last_updated': datetime.datetime(2025, 12, 12, 12, 22, 34, 325429), 'closed_at': None, 'positions_id': '0119eadd-44d1-4ab1-a965-4b221066d571'}
+INSERT INTO position_trades (id, position_id, user_id, order_id, symbol, side, quantity, price, trade_value, timestamp, is_square_off) VALUES (%(id)s, %(position_id)s, %(user_id)s, %(order_id)s, %(symbol)s, %(side)s, %(quantity)s, %(price)s, %(trade_value)s, %(timestamp)s, %(is_square_off)s)
+[generated in 0.00045s] {'id': '7e959e9c-f7d5-4173-a6c6-5b0b21c07355', 'position_id': '0119eadd-44d1-4ab1-a965-4b221066d571', 'user_id': '0e90e9ee-bac8-4321-a803-1a10ec7db51b', 'order_id': 71, 'symbol': 'NIFTY', 'side': 'SELL', 'quantity': 50, 'price': 120.5, 'trade_value': 6025.0, 'timestamp': datetime.datetime(2025, 12, 12, 12, 22, 34, 325473), 'is_square_off': 0}
+COMMIT
+BEGIN (implicit)
+SELECT orders.id AS orders_id, orders.user_id AS orders_user_id, orders.symbol AS orders_symbol, orders.exchange AS orders_exchange, orders.order_type AS orders_order_type, orders.order_mode AS orders_order_mode, orders.quantity AS orders_quantity, orders.price AS orders_price, orders.limit_price AS orders_limit_price, orders.status AS orders_status, orders.placed_at AS orders_placed_at, orders.executed_at AS orders_executed_at, orders.strike_price AS orders_strike_price, orders.option_type AS orders_option_type, orders.expiry_date AS orders_expiry_date, orders.contract_symbol AS orders_contract_symbol 
+FROM orders 
+WHERE orders.id = %(pk_1)s
+[cached since 0.7455s ago] {'pk_1': 71}
+SELECT orders.id AS orders_id, orders.user_id AS orders_user_id, orders.symbol AS orders_symbol, orders.exchange AS orders_exchange, orders.order_type AS orders_order_type, orders.order_mode AS orders_order_mode, orders.quantity AS orders_quantity, orders.price AS orders_price, orders.limit_price AS orders_limit_price, orders.status AS orders_status, orders.placed_at AS orders_placed_at, orders.executed_at AS orders_executed_at, orders.strike_price AS orders_strike_price, orders.option_type AS orders_option_type, orders.expiry_date AS orders_expiry_date, orders.contract_symbol AS orders_contract_symbol 
+FROM orders 
+WHERE orders.id = %(id_1)s AND orders.user_id = %(user_id_1)s 
+ LIMIT %(param_1)s
+[generated in 0.00057s] {'id_1': 71, 'user_id_1': '0e90e9ee-bac8-4321-a803-1a10ec7db51b', 'param_1': 1}
+Order Placed. ID: 71
+Result Display Symbol: 'NIFTY 26 DEC 25500 PE'
+Result Side: 'SELL'
+PASSED: Order Display Symbol contains correct Strike and formatting.
+PASSED: Order Side is correctly processed as SELL.
+SELECT orders.id AS orders_id, orders.user_id AS orders_user_id, orders.symbol AS orders_symbol, orders.exchange AS orders_exchange, orders.order_type AS orders_order_type, orders.order_mode AS orders_order_mode, orders.quantity AS orders_quantity, orders.price AS orders_price, orders.limit_price AS orders_limit_price, orders.status AS orders_status, orders.placed_at AS orders_placed_at, orders.executed_at AS orders_executed_at, orders.strike_price AS orders_strike_price, orders.option_type AS orders_option_type, orders.expiry_date AS orders_expiry_date, orders.contract_symbol AS orders_contract_symbol 
+FROM orders 
+WHERE orders.id = %(pk_1)s
+[generated in 0.00065s] {'pk_1': 71}
+PASSED: Database Order record has correct Strike and Option Type.
+SELECT users.id AS users_id, users.username AS users_username, users.email AS users_email, users.password_hash AS users_password_hash, users.full_name AS users_full_name, users.phone_number AS users_phone_number, users.is_active AS users_is_active, users.is_admin AS users_is_admin, users.starting_balance AS users_starting_balance, users.current_balance AS users_current_balance, users.created_at AS users_created_at, users.updated_at AS users_updated_at, users.preferences AS users_preferences, users.avatar_url AS users_avatar_url 
+FROM users 
+WHERE users.id = %(pk_1)s
+[generated in 0.00052s] {'pk_1': '0e90e9ee-bac8-4321-a803-1a10ec7db51b'}
+SELECT positions.id AS positions_id, positions.user_id AS positions_user_id, positions.portfolio_id AS positions_portfolio_id, positions.symbol AS positions_symbol, positions.exchange AS positions_exchange, positions.product_type AS positions_product_type, positions.position_type AS positions_position_type, positions.quantity AS positions_quantity, positions.buy_quantity AS positions_buy_quantity, positions.sell_quantity AS positions_sell_quantity, positions.average_buy_price AS positions_average_buy_price, positions.average_sell_price AS positions_average_sell_price, positions.current_price AS positions_current_price, positions.realized_pnl AS positions_realized_pnl, positions.unrealized_pnl AS positions_unrealized_pnl, positions.total_pnl AS positions_total_pnl, positions.day_change AS positions_day_change, positions.last_updated AS positions_last_updated, positions.opened_at AS positions_opened_at, positions.closed_at AS positions_closed_at, positions.strike_price AS positions_strike_price, positions.option_type AS positions_option_type, positions.expiry_date AS positions_expiry_date, positions.contract_symbol AS positions_contract_symbol 
+FROM positions 
+WHERE positions.user_id = %(user_id_1)s AND (positions.buy_quantity > positions.sell_quantity OR positions.sell_quantity > positions.buy_quantity) 
+ LIMIT %(param_1)s
+[generated in 0.00072s] {'user_id_1': '0e90e9ee-bac8-4321-a803-1a10ec7db51b', 'param_1': 100}
+SELECT market_prices.symbol AS market_prices_symbol, market_prices.ltp AS market_prices_ltp, market_prices.open AS market_prices_open, market_prices.high AS market_prices_high, market_prices.low AS market_prices_low, market_prices.close AS market_prices_close, market_prices.prev_close AS market_prices_prev_close, market_prices.`change` AS market_prices_change, market_prices.change_percent AS market_prices_change_percent, market_prices.volume AS market_prices_volume, market_prices.timestamp AS market_prices_timestamp, market_prices.id AS market_prices_id 
+FROM market_prices 
+WHERE market_prices.symbol IN (%(symbol_1_1)s, %(symbol_1_2)s)
+[generated in 0.00061s] {'symbol_1_1': 'RELIANCE', 'symbol_1_2': 'NIFTY'}
+UPDATE positions SET day_change=%(day_change)s, last_updated=%(last_updated)s WHERE positions.id = %(positions_id)s
+[generated in 0.00044s] {'day_change': 0.0, 'last_updated': datetime.datetime(2025, 12, 12, 12, 22, 35, 50369), 'positions_id': '0119eadd-44d1-4ab1-a965-4b221066d571'}
+UPDATE positions SET last_updated=%(last_updated)s WHERE positions.id = %(positions_id)s
+[generated in 0.00048s] {'last_updated': datetime.datetime(2025, 12, 12, 12, 22, 35, 50414), 'positions_id': '11fcc66f-9954-42d1-8085-3f2cb0b920ca'}
+UPDATE positions SET current_price=%(current_price)s, unrealized_pnl=%(unrealized_pnl)s, total_pnl=%(total_pnl)s, last_updated=%(last_updated)s WHERE positions.id = %(positions_id)s
+[generated in 0.00048s] {'current_price': 1539.8, 'unrealized_pnl': 12.0399999999986, 'total_pnl': 12.0399999999986, 'last_updated': datetime.datetime(2025, 12, 12, 12, 22, 35, 50449), 'positions_id': '6566e33f-9577-4c1b-a011-bc5322c889aa'}
+COMMIT
+BEGIN (implicit)
+SELECT positions.id AS positions_id, positions.user_id AS positions_user_id, positions.portfolio_id AS positions_portfolio_id, positions.symbol AS positions_symbol, positions.exchange AS positions_exchange, positions.product_type AS positions_product_type, positions.position_type AS positions_position_type, positions.quantity AS positions_quantity, positions.buy_quantity AS positions_buy_quantity, positions.sell_quantity AS positions_sell_quantity, positions.average_buy_price AS positions_average_buy_price, positions.average_sell_price AS positions_average_sell_price, positions.current_price AS positions_current_price, positions.realized_pnl AS positions_realized_pnl, positions.unrealized_pnl AS positions_unrealized_pnl, positions.total_pnl AS positions_total_pnl, positions.day_change AS positions_day_change, positions.last_updated AS positions_last_updated, positions.opened_at AS positions_opened_at, positions.closed_at AS positions_closed_at, positions.strike_price AS positions_strike_price, positions.option_type AS positions_option_type, positions.expiry_date AS positions_expiry_date, positions.contract_symbol AS positions_contract_symbol 
+FROM positions 
+WHERE positions.id = %(pk_1)s
+[generated in 0.00076s] {'pk_1': '0119eadd-44d1-4ab1-a965-4b221066d571'}
+SELECT positions.id AS positions_id, positions.user_id AS positions_user_id, positions.portfolio_id AS positions_portfolio_id, positions.symbol AS positions_symbol, positions.exchange AS positions_exchange, positions.product_type AS positions_product_type, positions.position_type AS positions_position_type, positions.quantity AS positions_quantity, positions.buy_quantity AS positions_buy_quantity, positions.sell_quantity AS positions_sell_quantity, positions.average_buy_price AS positions_average_buy_price, positions.average_sell_price AS positions_average_sell_price, positions.current_price AS positions_current_price, positions.realized_pnl AS positions_realized_pnl, positions.unrealized_pnl AS positions_unrealized_pnl, positions.total_pnl AS positions_total_pnl, positions.day_change AS positions_day_change, positions.last_updated AS positions_last_updated, positions.opened_at AS positions_opened_at, positions.closed_at AS positions_closed_at, positions.strike_price AS positions_strike_price, positions.option_type AS positions_option_type, positions.expiry_date AS positions_expiry_date, positions.contract_symbol AS positions_contract_symbol 
+FROM positions 
+WHERE positions.id = %(pk_1)s
+[cached since 0.004955s ago] {'pk_1': '11fcc66f-9954-42d1-8085-3f2cb0b920ca'}
+SELECT positions.id AS positions_id, positions.user_id AS positions_user_id, positions.portfolio_id AS positions_portfolio_id, positions.symbol AS positions_symbol, positions.exchange AS positions_exchange, positions.product_type AS positions_product_type, positions.position_type AS positions_position_type, positions.quantity AS positions_quantity, positions.buy_quantity AS positions_buy_quantity, positions.sell_quantity AS positions_sell_quantity, positions.average_buy_price AS positions_average_buy_price, positions.average_sell_price AS positions_average_sell_price, positions.current_price AS positions_current_price, positions.realized_pnl AS positions_realized_pnl, positions.unrealized_pnl AS positions_unrealized_pnl, positions.total_pnl AS positions_total_pnl, positions.day_change AS positions_day_change, positions.last_updated AS positions_last_updated, positions.opened_at AS positions_opened_at, positions.closed_at AS positions_closed_at, positions.strike_price AS positions_strike_price, positions.option_type AS positions_option_type, positions.expiry_date AS positions_expiry_date, positions.contract_symbol AS positions_contract_symbol 
+FROM positions 
+WHERE positions.id = %(pk_1)s
+[cached since 0.008372s ago] {'pk_1': '6566e33f-9577-4c1b-a011-bc5322c889aa'}
+PASSED: Found specific Position for NIFTY 25500 PE.
+Position Display: NIFTY 26 DEC 25500 PE
+Position Contract: NIFTY 26 DEC 25500 PE
+Position Type: OPTIONS
+ROLLBACK
