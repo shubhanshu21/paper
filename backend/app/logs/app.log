@@ -16352,3 +16352,30 @@ WHERE orders.user_id = %(user_id_1)s AND orders.status IN (%(status_1_1)s, %(sta
 2025-12-12 20:31:45,226 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
 2025-12-12 20:31:45,226 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=14.3 mem_mb=n/a checkedout=n/a
 2025-12-12 20:31:45,239 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=6.5 mem_mb=n/a checkedout=n/a
+2025-12-12 20:35:30,796 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=4446.6 mem_mb=n/a checkedout=n/a
+2025-12-12 20:35:31,057 - INFO - __init__ - request method=GET path=/api/v1/auth/profile status=200 dur_ms=255.7 mem_mb=n/a checkedout=n/a
+2025-12-12 20:35:31,070 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=3.1 mem_mb=n/a checkedout=n/a
+2025-12-12 20:35:36,925 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=5846.2 mem_mb=n/a checkedout=n/a
+2025-12-12 20:35:40,982 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=4051.8 mem_mb=n/a checkedout=n/a
+2025-12-12 20:35:45,344 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4345.0 mem_mb=n/a checkedout=n/a
+2025-12-12 20:36:13,657 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-12 20:36:13,657 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=46.3 mem_mb=n/a checkedout=n/a
+2025-12-12 20:36:13,668 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=5.6 mem_mb=n/a checkedout=n/a
+2025-12-12 20:36:13,786 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=5.1 mem_mb=n/a checkedout=n/a
+2025-12-12 20:36:20,877 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=5.6 mem_mb=n/a checkedout=n/a
+2025-12-12 20:36:20,932 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=4.0 mem_mb=n/a checkedout=n/a
+2025-12-12 20:41:32,397 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-12 20:41:32,397 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=35.1 mem_mb=n/a checkedout=n/a
+2025-12-12 20:41:32,405 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=4.1 mem_mb=n/a checkedout=n/a
+2025-12-12 20:43:23,051 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=0.9 mem_mb=n/a checkedout=n/a
+2025-12-12 20:43:23,067 - INFO - __init__ - request method=GET path=/api/v1/auth/profile status=200 dur_ms=12.8 mem_mb=n/a checkedout=n/a
+2025-12-12 20:43:31,196 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=8111.6 mem_mb=n/a checkedout=n/a
+2025-12-12 20:43:36,880 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=5664.5 mem_mb=n/a checkedout=n/a
+2025-12-12 20:43:40,670 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3786.5 mem_mb=n/a checkedout=n/a
+2025-12-12 20:43:44,807 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4125.7 mem_mb=n/a checkedout=n/a
+2025-12-12 20:44:01,616 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-12 20:44:01,617 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=14.6 mem_mb=n/a checkedout=n/a
+2025-12-12 20:44:01,627 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=4.6 mem_mb=n/a checkedout=n/a
+2025-12-12 20:44:01,716 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=4.3 mem_mb=n/a checkedout=n/a
+2025-12-12 20:44:04,881 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=4.5 mem_mb=n/a checkedout=n/a
+2025-12-12 20:44:04,936 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=3.6 mem_mb=n/a checkedout=n/a
