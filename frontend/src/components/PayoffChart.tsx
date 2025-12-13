@@ -62,7 +62,7 @@ const PayoffChart: React.FC<PayoffChartProps> = ({
     return 26000;
   }, [currentPrice]);
 
-  // SD Levels
+  // SD Levels - Dhan-style blue shaded bands
   const plotBands = useMemo(() => {
     const labelStyle = {
       color: '#666',
@@ -71,14 +71,17 @@ const PayoffChart: React.FC<PayoffChartProps> = ({
       fontWeight: '500'
     };
 
+    // Dhan-style: 1σ is darker blue, 2σ is lighter blue
     const createBand = (from: number, to: number, label: string, isOuter: boolean): Highcharts.XAxisPlotBandsOptions => ({
       from,
       to,
-      color: isOuter ? 'rgba(230, 240, 255, 0.3)' : 'rgba(230, 240, 255, 0.6)',
+      color: isOuter
+        ? 'rgba(100, 150, 230, 0.15)'  // 2σ - lighter
+        : 'rgba(100, 150, 230, 0.35)', // 1σ - darker (Dhan style)
       label: {
         text: label,
         verticalAlign: 'top',
-        y: -20,
+        y: 15,  // Position labels at top of chart
         style: labelStyle,
         textAlign: 'center'
       },
@@ -104,7 +107,7 @@ const PayoffChart: React.FC<PayoffChartProps> = ({
       ];
     }
 
-    // Fallback Calculation
+    // Fallback Calculation - More accurate SD based on annualized IV
     const safeIv = iv > 1 ? iv / 100 : iv;
     const dayFactor = Math.max(1, daysToExpiry) / 365.0;
     const volMove = spot * safeIv * Math.sqrt(dayFactor);
@@ -116,6 +119,9 @@ const PayoffChart: React.FC<PayoffChartProps> = ({
       createBand(spot + volMove, spot + 2 * volMove, '2σ', true)
     ];
   }, [effectiveSpot, iv, daysToExpiry, sdLevels]);
+
+  // Let Highcharts determine optimal tick interval
+  // Use tickAmount to specify approximate number of ticks for clean look
 
   // Chart Configuration
   const options: Highcharts.Options = {
@@ -146,11 +152,16 @@ const PayoffChart: React.FC<PayoffChartProps> = ({
       },
       plotBands: plotBands,
       plotLines: [{
-        color: '#ff9900',
-        width: 1.5,
+        color: '#4488ff',  // Blue like Dhan
+        width: 2,
         value: effectiveSpot,
-        dashStyle: 'Dash',
-        zIndex: 5
+        dashStyle: 'Solid',  // Solid line like Dhan
+        zIndex: 5,
+        label: {
+          text: '',  // Can add 'CMP' label if needed
+          rotation: 0,
+          y: -5
+        }
       }]
     },
 
@@ -158,16 +169,38 @@ const PayoffChart: React.FC<PayoffChartProps> = ({
       title: { text: 'Profit/Loss', style: { color: '#666' } },
       gridLineDashStyle: 'Dot',
       gridLineColor: '#e6e6e6',
+      startOnTick: true,
+      endOnTick: true,
+      // Fixed tick intervals like Dhan: 25k for indices, 15k for stocks
+      tickPositioner: function () {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const axis = this as any;
+        const dataMin = axis.dataMin ?? 0;
+        const dataMax = axis.dataMax ?? 0;
+
+        // Fixed intervals based on instrument type (Dhan style)
+        // effectiveSpot is captured via closure
+        const isIndex = effectiveSpot > 10000;
+        const interval = isIndex ? 25000 : 15000;  // 25k for indices, 15k for stocks
+
+        // Generate tick positions
+        const positions: number[] = [];
+        const start = Math.floor(dataMin / interval) * interval;
+        const end = Math.ceil(dataMax / interval) * interval;
+        for (let v = start; v <= end; v += interval) {
+          positions.push(v);
+        }
+        return positions;
+      },
       plotLines: [{
-        color: '#d3d3d3',
-        width: 1.5,
+        color: '#888',
+        width: 2,
         value: 0,
-        zIndex: 2
+        zIndex: 3
       }],
       labels: {
         formatter: function () {
           const v = Number(this.value);
-          if (Math.abs(v) >= 100000) return (v / 1000).toFixed(0) + 'k';
           if (Math.abs(v) >= 1000) return (v / 1000).toFixed(0) + 'k';
           return v.toString();
         }
@@ -258,36 +291,39 @@ const PayoffChart: React.FC<PayoffChartProps> = ({
         name: 'Expiry',
         data: expirySeries,
         type: 'area',
+        lineWidth: 2.5,
         zones: [
           {
             value: 0,
-            color: '#ff3333',
+            color: '#e53935',  // Red for loss (Dhan style)
             fillColor: {
               linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 },
               stops: [
-                [0, 'rgba(255, 50, 50, 0.0)'],
-                [1, 'rgba(255, 50, 50, 0.15)']
+                [0, 'rgba(229, 57, 53, 0.05)'],
+                [1, 'rgba(229, 57, 53, 0.25)']  // Stronger red fill at bottom
               ]
             }
           },
           {
-            color: '#00b300',
+            color: '#43a047',  // Green for profit (Dhan style)
             fillColor: {
               linearGradient: { x1: 0, y1: 0, x2: 0, y2: 1 },
               stops: [
-                [0, 'rgba(0, 180, 0, 0.15)'],
-                [1, 'rgba(0, 180, 0, 0.0)']
+                [0, 'rgba(67, 160, 71, 0.35)'],  // Stronger green fill at top
+                [1, 'rgba(67, 160, 71, 0.05)']
               ]
             }
           }
         ],
-        threshold: 0
+        threshold: 0,
+        zIndex: 8
       },
       {
         name: 'Today',
         data: todaySeries,
         type: 'spline',
-        color: '#5533ff',
+        color: '#3f51b5',  // Indigo blue like Dhan
+        lineWidth: 2.5,
         dashStyle: 'Solid',
         zIndex: 10
       },

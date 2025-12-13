@@ -17522,3 +17522,1026 @@ WHERE orders.user_id = %(user_id_1)s AND orders.status IN (%(status_1_1)s, %(sta
 2025-12-13 02:58:31,713 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=61.8 mem_mb=n/a checkedout=n/a
 2025-12-13 02:58:31,777 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=61.8 mem_mb=n/a checkedout=n/a
 2025-12-13 02:58:31,934 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=56.8 mem_mb=n/a checkedout=n/a
+2025-12-13 03:00:00,996 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3718.1 mem_mb=n/a checkedout=n/a
+2025-12-13 03:00:01,168 - INFO - __init__ - request method=GET path=/api/v1/auth/profile status=200 dur_ms=160.9 mem_mb=n/a checkedout=n/a
+2025-12-13 03:00:01,177 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=1.6 mem_mb=n/a checkedout=n/a
+2025-12-13 03:00:04,869 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3688.8 mem_mb=n/a checkedout=n/a
+2025-12-13 03:00:08,453 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3578.8 mem_mb=n/a checkedout=n/a
+2025-12-13 03:00:08,505 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=49.7 mem_mb=n/a checkedout=n/a
+2025-12-13 03:00:08,526 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 03:00:08,527 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=19.8 mem_mb=n/a checkedout=n/a
+2025-12-13 03:00:12,319 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3788.2 mem_mb=n/a checkedout=n/a
+2025-12-13 03:00:12,387 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=61.7 mem_mb=n/a checkedout=n/a
+2025-12-13 03:00:12,633 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=109.8 mem_mb=n/a checkedout=n/a
+2025-12-13 03:00:12,739 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=61.0 mem_mb=n/a checkedout=n/a
+2025-12-13 03:00:20,044 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=61.3 mem_mb=n/a checkedout=n/a
+2025-12-13 03:00:23,790 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3743.8 mem_mb=n/a checkedout=n/a
+2025-12-13 03:00:23,873 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=79.2 mem_mb=n/a checkedout=n/a
+2025-12-13 03:00:27,839 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3962.6 mem_mb=n/a checkedout=n/a
+2025-12-13 03:00:32,289 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4446.1 mem_mb=n/a checkedout=n/a
+2025-12-13 03:00:32,359 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=65.2 mem_mb=n/a checkedout=n/a
+2025-12-13 03:00:36,365 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=4001.2 mem_mb=n/a checkedout=n/a
+2025-12-13 03:00:40,438 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4068.3 mem_mb=n/a checkedout=n/a
+2025-12-13 03:00:44,571 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=4129.7 mem_mb=n/a checkedout=n/a
+2025-12-13 03:00:48,508 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3932.2 mem_mb=n/a checkedout=n/a
+2025-12-13 03:00:48,572 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=61.4 mem_mb=n/a checkedout=n/a
+2025-12-13 03:00:52,362 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3787.1 mem_mb=n/a checkedout=n/a
+2025-12-13 03:00:56,414 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=4048.6 mem_mb=n/a checkedout=n/a
+2025-12-13 03:01:00,805 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4388.6 mem_mb=n/a checkedout=n/a
+2025-12-13 03:01:04,841 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4029.8 mem_mb=n/a checkedout=n/a
+2025-12-13 03:01:08,898 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4051.7 mem_mb=n/a checkedout=n/a
+2025-12-13 03:01:12,819 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3914.2 mem_mb=n/a checkedout=n/a
+2025-12-13 03:01:17,021 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4197.6 mem_mb=n/a checkedout=n/a
+2025-12-13 13:07:48,254 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=2.8 mem_mb=n/a checkedout=n/a
+2025-12-13 13:07:48,269 - INFO - __init__ - request method=OPTIONS path=/api/v1/auth/profile status=200 dur_ms=0.2 mem_mb=n/a checkedout=n/a
+2025-12-13 13:07:48,272 - INFO - __init__ - request method=OPTIONS path=/api/v1/portfolio/summary status=200 dur_ms=0.2 mem_mb=n/a checkedout=n/a
+2025-12-13 13:07:48,275 - INFO - __init__ - request method=OPTIONS path=/api/v1/positions status=200 dur_ms=0.2 mem_mb=n/a checkedout=n/a
+2025-12-13 13:07:48,515 - INFO - __init__ - request method=GET path=/api/v1/auth/profile status=401 dur_ms=3.6 mem_mb=n/a checkedout=n/a
+2025-12-13 13:07:48,524 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=401 dur_ms=1.8 mem_mb=n/a checkedout=n/a
+2025-12-13 13:07:48,562 - INFO - __init__ - request method=GET path=/api/v1/positions status=401 dur_ms=1.9 mem_mb=n/a checkedout=n/a
+2025-12-13 13:07:59,996 - INFO - __init__ - request method=OPTIONS path=/api/v1/auth/login status=200 dur_ms=0.2 mem_mb=n/a checkedout=n/a
+2025-12-13 13:09:42,767 - INFO - auth - User logged in: sahareshubhanshu@gmail.com
+2025-12-13 13:09:42,769 - INFO - __init__ - request method=POST path=/api/v1/auth/login status=200 dur_ms=494.3 mem_mb=n/a checkedout=n/a
+2025-12-13 13:09:43,010 - INFO - auth - User logged in: sahareshubhanshu@gmail.com
+2025-12-13 13:09:43,011 - INFO - __init__ - request method=POST path=/api/v1/auth/login status=200 dur_ms=202.6 mem_mb=n/a checkedout=n/a
+2025-12-13 13:09:43,016 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=1.6 mem_mb=n/a checkedout=n/a
+2025-12-13 13:09:43,042 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 13:09:43,043 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=23.2 mem_mb=n/a checkedout=n/a
+2025-12-13 13:09:43,130 - INFO - __init__ - request method=GET path=/api/v1/positions status=200 dur_ms=81.3 mem_mb=n/a checkedout=n/a
+2025-12-13 13:10:22,721 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3834.7 mem_mb=n/a checkedout=n/a
+2025-12-13 13:10:36,240 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4071.5 mem_mb=n/a checkedout=n/a
+2025-12-13 13:10:42,387 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4103.9 mem_mb=n/a checkedout=n/a
+2025-12-13 13:10:48,459 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4017.5 mem_mb=n/a checkedout=n/a
+2025-12-13 13:10:54,681 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4190.2 mem_mb=n/a checkedout=n/a
+2025-12-13 13:11:00,791 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4065.9 mem_mb=n/a checkedout=n/a
+2025-12-13 13:11:07,342 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4495.5 mem_mb=n/a checkedout=n/a
+2025-12-13 13:11:13,510 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4145.4 mem_mb=n/a checkedout=n/a
+2025-12-13 13:11:13,531 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 13:11:13,532 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=13.5 mem_mb=n/a checkedout=n/a
+2025-12-13 13:11:13,607 - INFO - __init__ - request method=GET path=/api/v1/positions status=200 dur_ms=68.4 mem_mb=n/a checkedout=n/a
+2025-12-13 13:11:13,634 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 13:11:13,635 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=19.3 mem_mb=n/a checkedout=n/a
+2025-12-13 13:11:13,700 - INFO - __init__ - request method=GET path=/api/v1/positions status=200 dur_ms=56.8 mem_mb=n/a checkedout=n/a
+2025-12-13 13:11:19,606 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4054.2 mem_mb=n/a checkedout=n/a
+2025-12-13 13:11:25,676 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4013.8 mem_mb=n/a checkedout=n/a
+2025-12-13 13:11:31,860 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4147.9 mem_mb=n/a checkedout=n/a
+2025-12-13 13:11:38,296 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4381.9 mem_mb=n/a checkedout=n/a
+2025-12-13 13:11:38,305 - INFO - __init__ - request method=GET path=/api/v1/auth/profile status=200 dur_ms=5.7 mem_mb=n/a checkedout=n/a
+2025-12-13 13:11:38,310 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=1.1 mem_mb=n/a checkedout=n/a
+2025-12-13 13:11:38,320 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 13:11:38,321 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=8.1 mem_mb=n/a checkedout=n/a
+2025-12-13 13:11:38,367 - INFO - __init__ - request method=GET path=/api/v1/positions status=200 dur_ms=42.6 mem_mb=n/a checkedout=n/a
+2025-12-13 13:11:44,402 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4057.3 mem_mb=n/a checkedout=n/a
+2025-12-13 13:11:51,068 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4628.0 mem_mb=n/a checkedout=n/a
+2025-12-13 13:11:57,554 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4448.4 mem_mb=n/a checkedout=n/a
+2025-12-13 13:13:15,322 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=0.8 mem_mb=n/a checkedout=n/a
+2025-12-13 13:13:15,340 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 13:13:15,341 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=15.6 mem_mb=n/a checkedout=n/a
+2025-12-13 13:13:15,353 - INFO - __init__ - request method=GET path=/api/v1/auth/profile status=200 dur_ms=6.7 mem_mb=n/a checkedout=n/a
+2025-12-13 13:13:15,422 - INFO - __init__ - request method=GET path=/api/v1/positions status=200 dur_ms=62.9 mem_mb=n/a checkedout=n/a
+2025-12-13 13:13:28,855 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=0.5 mem_mb=n/a checkedout=n/a
+2025-12-13 13:13:28,867 - INFO - __init__ - request method=GET path=/api/v1/auth/profile status=200 dur_ms=6.9 mem_mb=n/a checkedout=n/a
+2025-12-13 13:13:28,887 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 13:13:28,888 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=17.0 mem_mb=n/a checkedout=n/a
+2025-12-13 13:13:28,949 - INFO - __init__ - request method=GET path=/api/v1/positions status=200 dur_ms=53.7 mem_mb=n/a checkedout=n/a
+2025-12-13 13:13:49,326 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 13:13:49,326 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=7.4 mem_mb=n/a checkedout=n/a
+2025-12-13 13:13:49,363 - INFO - __init__ - request method=GET path=/api/v1/positions status=200 dur_ms=34.5 mem_mb=n/a checkedout=n/a
+2025-12-13 13:14:14,815 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=0.5 mem_mb=n/a checkedout=n/a
+2025-12-13 13:14:14,824 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 13:14:14,825 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=7.9 mem_mb=n/a checkedout=n/a
+2025-12-13 13:14:14,836 - INFO - __init__ - request method=GET path=/api/v1/auth/profile status=200 dur_ms=7.1 mem_mb=n/a checkedout=n/a
+2025-12-13 13:14:14,880 - INFO - __init__ - request method=GET path=/api/v1/positions status=200 dur_ms=39.5 mem_mb=n/a checkedout=n/a
+2025-12-13 13:14:38,344 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 13:14:38,345 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=35.3 mem_mb=n/a checkedout=n/a
+2025-12-13 13:14:38,405 - INFO - __init__ - request method=GET path=/api/v1/positions status=200 dur_ms=53.3 mem_mb=n/a checkedout=n/a
+2025-12-13 13:24:01,211 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=4544.3 mem_mb=n/a checkedout=n/a
+2025-12-13 13:24:05,558 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4321.8 mem_mb=n/a checkedout=n/a
+2025-12-13 13:24:09,292 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3727.3 mem_mb=n/a checkedout=n/a
+2025-12-13 13:24:09,316 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 13:24:09,317 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=19.1 mem_mb=n/a checkedout=n/a
+2025-12-13 13:24:09,326 - INFO - __init__ - request method=OPTIONS path=/api/v1/strategy/build-strategy status=200 dur_ms=2.7 mem_mb=n/a checkedout=n/a
+2025-12-13 13:24:13,342 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4014.5 mem_mb=n/a checkedout=n/a
+2025-12-13 13:24:13,398 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=51.7 mem_mb=n/a checkedout=n/a
+2025-12-13 13:24:13,406 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 13:24:13,407 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=7.3 mem_mb=n/a checkedout=n/a
+2025-12-13 13:24:13,452 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=41.4 mem_mb=n/a checkedout=n/a
+2025-12-13 13:24:13,546 - INFO - __init__ - request method=OPTIONS path=/api/v1/strategy/calculate-payoff status=200 dur_ms=0.1 mem_mb=n/a checkedout=n/a
+2025-12-13 13:24:13,602 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=53.0 mem_mb=n/a checkedout=n/a
+2025-12-13 13:24:17,068 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=95.8 mem_mb=n/a checkedout=n/a
+2025-12-13 13:24:17,189 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=69.7 mem_mb=n/a checkedout=n/a
+2025-12-13 13:24:19,999 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 13:24:19,999 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=9.1 mem_mb=n/a checkedout=n/a
+2025-12-13 13:24:22,694 - INFO - __init__ - request method=OPTIONS path=/api/v1/orders status=200 dur_ms=0.1 mem_mb=n/a checkedout=n/a
+2025-12-13 13:24:22,905 - INFO - orders - Order placed by user f47486bf-cc51-4e83-b520-6dd45a1bf4f5: NIFTY 75 shares
+2025-12-13 13:24:22,908 - INFO - __init__ - request method=POST path=/api/v1/orders status=201 dur_ms=208.6 mem_mb=n/a checkedout=n/a
+2025-12-13 13:24:23,908 - INFO - orders - Order placed by user f47486bf-cc51-4e83-b520-6dd45a1bf4f5: NIFTY 75 shares
+2025-12-13 13:24:23,910 - INFO - __init__ - request method=POST path=/api/v1/orders status=201 dur_ms=177.1 mem_mb=n/a checkedout=n/a
+2025-12-13 13:24:26,927 - INFO - __init__ - request method=GET path=/api/v1/positions status=200 dur_ms=41.8 mem_mb=n/a checkedout=n/a
+2025-12-13 13:24:30,038 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 13:24:30,039 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=5.9 mem_mb=n/a checkedout=n/a
+2025-12-13 13:24:30,084 - INFO - __init__ - request method=GET path=/api/v1/positions status=200 dur_ms=42.0 mem_mb=n/a checkedout=n/a
+2025-12-13 13:26:56,104 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=4012.9 mem_mb=n/a checkedout=n/a
+2025-12-13 13:27:09,492 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4092.7 mem_mb=n/a checkedout=n/a
+2025-12-13 13:27:15,279 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3738.2 mem_mb=n/a checkedout=n/a
+2025-12-13 13:27:21,190 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3870.1 mem_mb=n/a checkedout=n/a
+2025-12-13 13:27:26,982 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3760.5 mem_mb=n/a checkedout=n/a
+2025-12-13 13:27:33,474 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4468.0 mem_mb=n/a checkedout=n/a
+2025-12-13 13:27:39,627 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4109.7 mem_mb=n/a checkedout=n/a
+2025-12-13 13:27:41,349 - INFO - __init__ - request method=GET path=/api/v1/auth/profile status=200 dur_ms=29.1 mem_mb=n/a checkedout=n/a
+2025-12-13 13:27:41,416 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 13:27:41,417 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=54.4 mem_mb=n/a checkedout=n/a
+2025-12-13 13:27:41,489 - INFO - __init__ - request method=GET path=/api/v1/positions status=200 dur_ms=67.8 mem_mb=n/a checkedout=n/a
+2025-12-13 13:27:41,498 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=3.0 mem_mb=n/a checkedout=n/a
+2025-12-13 13:27:45,295 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3618.6 mem_mb=n/a checkedout=n/a
+2025-12-13 13:27:51,053 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3731.9 mem_mb=n/a checkedout=n/a
+2025-12-13 13:27:51,065 - INFO - __init__ - request method=OPTIONS path=/api/v1/portfolio/update-balance status=200 dur_ms=0.3 mem_mb=n/a checkedout=n/a
+2025-12-13 13:27:51,098 - INFO - portfolio - Portfolio balance updated for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 13:27:51,098 - INFO - __init__ - request method=POST path=/api/v1/portfolio/update-balance status=200 dur_ms=28.3 mem_mb=n/a checkedout=n/a
+2025-12-13 13:27:56,911 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3799.2 mem_mb=n/a checkedout=n/a
+2025-12-13 13:27:56,954 - INFO - __init__ - request method=GET path=/api/v1/positions status=200 dur_ms=37.6 mem_mb=n/a checkedout=n/a
+2025-12-13 13:27:56,964 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 13:27:56,964 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=6.9 mem_mb=n/a checkedout=n/a
+2025-12-13 13:27:56,992 - INFO - __init__ - request method=GET path=/api/v1/positions status=200 dur_ms=23.6 mem_mb=n/a checkedout=n/a
+2025-12-13 13:27:58,157 - DEBUG - orders - Retrieved 6 orders for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 13:27:58,159 - INFO - __init__ - request method=GET path=/api/v1/orders status=200 dur_ms=12.3 mem_mb=n/a checkedout=n/a
+2025-12-13 13:28:06,742 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=7791.5 mem_mb=n/a checkedout=n/a
+2025-12-13 13:28:10,526 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3778.4 mem_mb=n/a checkedout=n/a
+2025-12-13 13:28:13,813 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3283.3 mem_mb=n/a checkedout=n/a
+2025-12-13 13:28:13,815 - INFO - __init__ - request method=OPTIONS path=/api/v1/portfolio/reset status=200 dur_ms=0.1 mem_mb=n/a checkedout=n/a
+2025-12-13 13:28:17,025 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3208.0 mem_mb=n/a checkedout=n/a
+2025-12-13 13:28:20,158 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3129.5 mem_mb=n/a checkedout=n/a
+2025-12-13 13:28:20,161 - INFO - portfolio_service - Starting portfolio reset for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5 with start_balance=400000
+2025-12-13 13:28:20,200 - INFO - portfolio_service - Finalizing reset for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5. New Balance: 400000.0
+2025-12-13 13:28:20,216 - INFO - portfolio - Portfolio reset for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 13:28:20,217 - INFO - __init__ - request method=POST path=/api/v1/portfolio/reset status=200 dur_ms=56.2 mem_mb=n/a checkedout=n/a
+2025-12-13 13:28:23,658 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3439.2 mem_mb=n/a checkedout=n/a
+2025-12-13 13:28:24,686 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 13:28:24,687 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=7.6 mem_mb=n/a checkedout=n/a
+2025-12-13 13:28:24,701 - INFO - __init__ - request method=GET path=/api/v1/positions status=200 dur_ms=7.8 mem_mb=n/a checkedout=n/a
+2025-12-13 13:28:29,617 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3916.1 mem_mb=n/a checkedout=n/a
+2025-12-13 13:28:29,626 - INFO - __init__ - request method=GET path=/api/v1/positions status=200 dur_ms=4.5 mem_mb=n/a checkedout=n/a
+2025-12-13 13:28:29,789 - DEBUG - orders - Retrieved 0 orders for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 13:28:29,789 - INFO - __init__ - request method=GET path=/api/v1/orders status=200 dur_ms=6.7 mem_mb=n/a checkedout=n/a
+2025-12-13 13:28:31,583 - INFO - __init__ - request method=GET path=/api/v1/positions status=200 dur_ms=14.9 mem_mb=n/a checkedout=n/a
+2025-12-13 13:28:36,885 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=4222.5 mem_mb=n/a checkedout=n/a
+2025-12-13 13:28:36,906 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 13:28:36,907 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=16.3 mem_mb=n/a checkedout=n/a
+2025-12-13 13:28:41,281 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4363.7 mem_mb=n/a checkedout=n/a
+2025-12-13 13:28:45,105 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3821.1 mem_mb=n/a checkedout=n/a
+2025-12-13 13:28:45,195 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=82.7 mem_mb=n/a checkedout=n/a
+2025-12-13 13:28:49,678 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4477.7 mem_mb=n/a checkedout=n/a
+2025-12-13 13:28:49,728 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=45.2 mem_mb=n/a checkedout=n/a
+2025-12-13 13:28:49,782 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=51.8 mem_mb=n/a checkedout=n/a
+2025-12-13 13:28:51,539 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 13:28:51,540 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=12.2 mem_mb=n/a checkedout=n/a
+2025-12-13 13:28:59,467 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=400 dur_ms=3.3 mem_mb=n/a checkedout=n/a
+2025-12-13 13:29:02,484 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=101.6 mem_mb=n/a checkedout=n/a
+2025-12-13 13:29:02,599 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=57.1 mem_mb=n/a checkedout=n/a
+2025-12-13 13:29:04,106 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 13:29:04,107 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=12.4 mem_mb=n/a checkedout=n/a
+2025-12-13 13:29:07,229 - INFO - orders - Order placed by user f47486bf-cc51-4e83-b520-6dd45a1bf4f5: NIFTY 75 shares
+2025-12-13 13:29:07,230 - INFO - __init__ - request method=POST path=/api/v1/orders status=201 dur_ms=241.0 mem_mb=n/a checkedout=n/a
+2025-12-13 13:29:08,323 - INFO - orders - Order placed by user f47486bf-cc51-4e83-b520-6dd45a1bf4f5: NIFTY 75 shares
+2025-12-13 13:29:08,325 - INFO - __init__ - request method=POST path=/api/v1/orders status=201 dur_ms=271.9 mem_mb=n/a checkedout=n/a
+2025-12-13 13:29:15,728 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 13:29:15,728 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=9.7 mem_mb=n/a checkedout=n/a
+2025-12-13 13:29:15,769 - INFO - __init__ - request method=GET path=/api/v1/positions status=200 dur_ms=38.1 mem_mb=n/a checkedout=n/a
+2025-12-13 13:34:51,654 - INFO - __init__ - request method=GET path=/api/v1/auth/profile status=200 dur_ms=169.1 mem_mb=n/a checkedout=n/a
+2025-12-13 13:34:51,719 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 13:34:51,721 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=55.8 mem_mb=n/a checkedout=n/a
+2025-12-13 13:34:51,808 - INFO - __init__ - request method=GET path=/api/v1/positions status=200 dur_ms=77.8 mem_mb=n/a checkedout=n/a
+2025-12-13 13:34:51,819 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=2.2 mem_mb=n/a checkedout=n/a
+2025-12-13 13:35:03,383 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=4082.4 mem_mb=n/a checkedout=n/a
+2025-12-13 13:35:03,405 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 13:35:03,406 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=18.3 mem_mb=n/a checkedout=n/a
+2025-12-13 13:35:07,619 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4204.8 mem_mb=n/a checkedout=n/a
+2025-12-13 13:35:11,406 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3784.2 mem_mb=n/a checkedout=n/a
+2025-12-13 13:35:11,466 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=57.3 mem_mb=n/a checkedout=n/a
+2025-12-13 13:35:15,447 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3978.7 mem_mb=n/a checkedout=n/a
+2025-12-13 13:35:15,511 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=60.2 mem_mb=n/a checkedout=n/a
+2025-12-13 13:35:17,838 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=189.5 mem_mb=n/a checkedout=n/a
+2025-12-13 13:35:18,043 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=136.1 mem_mb=n/a checkedout=n/a
+2025-12-13 13:35:20,234 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 13:35:20,234 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=10.6 mem_mb=n/a checkedout=n/a
+2025-12-13 13:35:23,506 - INFO - orders - Order placed by user f47486bf-cc51-4e83-b520-6dd45a1bf4f5: NIFTY 75 shares
+2025-12-13 13:35:23,508 - INFO - __init__ - request method=POST path=/api/v1/orders status=201 dur_ms=142.5 mem_mb=n/a checkedout=n/a
+2025-12-13 13:35:24,426 - INFO - orders - Order placed by user f47486bf-cc51-4e83-b520-6dd45a1bf4f5: NIFTY 75 shares
+2025-12-13 13:35:24,426 - INFO - __init__ - request method=POST path=/api/v1/orders status=201 dur_ms=96.5 mem_mb=n/a checkedout=n/a
+2025-12-13 13:35:25,461 - INFO - orders - Order placed by user f47486bf-cc51-4e83-b520-6dd45a1bf4f5: NIFTY 75 shares
+2025-12-13 13:35:25,463 - INFO - __init__ - request method=POST path=/api/v1/orders status=201 dur_ms=214.1 mem_mb=n/a checkedout=n/a
+2025-12-13 13:35:26,403 - INFO - orders - Order placed by user f47486bf-cc51-4e83-b520-6dd45a1bf4f5: NIFTY 75 shares
+2025-12-13 13:35:26,404 - INFO - __init__ - request method=POST path=/api/v1/orders status=201 dur_ms=125.0 mem_mb=n/a checkedout=n/a
+2025-12-13 13:35:31,747 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 13:35:31,748 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=15.9 mem_mb=n/a checkedout=n/a
+2025-12-13 13:35:31,801 - INFO - __init__ - request method=GET path=/api/v1/positions status=200 dur_ms=48.7 mem_mb=n/a checkedout=n/a
+2025-12-13 13:37:34,165 - INFO - portfolio_service - Starting portfolio reset for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5 with start_balance=500000
+2025-12-13 13:37:34,280 - INFO - portfolio_service - Finalizing reset for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5. New Balance: 500000.0
+2025-12-13 13:37:34,298 - INFO - portfolio - Portfolio reset for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 13:37:34,299 - INFO - __init__ - request method=POST path=/api/v1/portfolio/reset status=200 dur_ms=146.5 mem_mb=n/a checkedout=n/a
+2025-12-13 13:37:40,261 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=4137.7 mem_mb=n/a checkedout=n/a
+2025-12-13 13:37:40,275 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 13:37:40,276 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=12.0 mem_mb=n/a checkedout=n/a
+2025-12-13 13:37:44,415 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4135.1 mem_mb=n/a checkedout=n/a
+2025-12-13 13:37:48,345 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3925.9 mem_mb=n/a checkedout=n/a
+2025-12-13 13:37:48,436 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=87.0 mem_mb=n/a checkedout=n/a
+2025-12-13 13:37:48,489 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=49.7 mem_mb=n/a checkedout=n/a
+2025-12-13 13:37:48,501 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 13:37:48,502 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=8.8 mem_mb=n/a checkedout=n/a
+2025-12-13 13:37:52,754 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4247.9 mem_mb=n/a checkedout=n/a
+2025-12-13 13:37:52,813 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=55.1 mem_mb=n/a checkedout=n/a
+2025-12-13 13:37:54,224 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=400 dur_ms=2.9 mem_mb=n/a checkedout=n/a
+2025-12-13 13:37:56,495 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=55.3 mem_mb=n/a checkedout=n/a
+2025-12-13 13:37:56,603 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=65.7 mem_mb=n/a checkedout=n/a
+2025-12-13 13:37:59,611 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 13:37:59,611 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=8.8 mem_mb=n/a checkedout=n/a
+2025-12-13 13:38:05,186 - INFO - orders - Order placed by user f47486bf-cc51-4e83-b520-6dd45a1bf4f5: NIFTY 75 shares
+2025-12-13 13:38:05,188 - INFO - __init__ - request method=POST path=/api/v1/orders status=201 dur_ms=123.8 mem_mb=n/a checkedout=n/a
+2025-12-13 13:38:06,092 - INFO - orders - Order placed by user f47486bf-cc51-4e83-b520-6dd45a1bf4f5: NIFTY 75 shares
+2025-12-13 13:38:06,093 - INFO - __init__ - request method=POST path=/api/v1/orders status=201 dur_ms=94.4 mem_mb=n/a checkedout=n/a
+2025-12-13 13:38:09,446 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 13:38:09,447 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=14.1 mem_mb=n/a checkedout=n/a
+2025-12-13 13:38:09,501 - INFO - __init__ - request method=GET path=/api/v1/positions status=200 dur_ms=49.3 mem_mb=n/a checkedout=n/a
+2025-12-13 13:40:32,769 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 13:40:32,770 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=145.9 mem_mb=n/a checkedout=n/a
+2025-12-13 13:40:32,826 - INFO - __init__ - request method=GET path=/api/v1/positions status=200 dur_ms=51.4 mem_mb=n/a checkedout=n/a
+2025-12-13 13:40:57,231 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=0.9 mem_mb=n/a checkedout=n/a
+2025-12-13 13:40:57,242 - INFO - __init__ - request method=GET path=/api/v1/auth/profile status=200 dur_ms=7.2 mem_mb=n/a checkedout=n/a
+2025-12-13 13:40:57,262 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 13:40:57,263 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=16.8 mem_mb=n/a checkedout=n/a
+2025-12-13 13:40:57,305 - INFO - __init__ - request method=GET path=/api/v1/positions status=200 dur_ms=38.0 mem_mb=n/a checkedout=n/a
+2025-12-13 13:41:53,320 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 13:41:53,321 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=19.6 mem_mb=n/a checkedout=n/a
+2025-12-13 13:41:53,368 - INFO - __init__ - request method=GET path=/api/v1/positions status=200 dur_ms=43.1 mem_mb=n/a checkedout=n/a
+2025-12-13 14:05:44,104 - INFO - __init__ - request method=GET path=/api/v1/auth/profile status=200 dur_ms=33.5 mem_mb=n/a checkedout=n/a
+2025-12-13 14:05:44,163 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 14:05:44,164 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=49.2 mem_mb=n/a checkedout=n/a
+2025-12-13 14:05:44,250 - INFO - __init__ - request method=GET path=/api/v1/positions status=200 dur_ms=75.9 mem_mb=n/a checkedout=n/a
+2025-12-13 14:05:44,257 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=1.5 mem_mb=n/a checkedout=n/a
+2025-12-13 23:30:43,442 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=3.9 mem_mb=n/a checkedout=n/a
+2025-12-13 23:30:43,449 - INFO - __init__ - request method=OPTIONS path=/api/v1/auth/profile status=200 dur_ms=0.9 mem_mb=n/a checkedout=n/a
+2025-12-13 23:30:43,455 - INFO - __init__ - request method=OPTIONS path=/api/v1/positions status=200 dur_ms=0.3 mem_mb=n/a checkedout=n/a
+2025-12-13 23:30:43,459 - INFO - __init__ - request method=OPTIONS path=/api/v1/portfolio/summary status=200 dur_ms=0.2 mem_mb=n/a checkedout=n/a
+2025-12-13 23:30:43,688 - INFO - __init__ - request method=GET path=/api/v1/auth/profile status=401 dur_ms=4.9 mem_mb=n/a checkedout=n/a
+2025-12-13 23:30:43,693 - INFO - __init__ - request method=GET path=/api/v1/positions status=401 dur_ms=0.9 mem_mb=n/a checkedout=n/a
+2025-12-13 23:30:43,705 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=401 dur_ms=0.8 mem_mb=n/a checkedout=n/a
+2025-12-13 23:31:18,129 - INFO - __init__ - request method=OPTIONS path=/api/v1/auth/login status=200 dur_ms=0.3 mem_mb=n/a checkedout=n/a
+2025-12-13 23:31:18,402 - INFO - auth - User logged in: sahareshubhanshu@gmail.com
+2025-12-13 23:31:18,404 - INFO - __init__ - request method=POST path=/api/v1/auth/login status=200 dur_ms=265.6 mem_mb=n/a checkedout=n/a
+2025-12-13 23:31:18,598 - INFO - auth - User logged in: sahareshubhanshu@gmail.com
+2025-12-13 23:31:18,600 - INFO - __init__ - request method=POST path=/api/v1/auth/login status=200 dur_ms=181.8 mem_mb=n/a checkedout=n/a
+2025-12-13 23:31:18,606 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=0.7 mem_mb=n/a checkedout=n/a
+2025-12-13 23:31:18,662 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 23:31:18,666 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=56.5 mem_mb=n/a checkedout=n/a
+2025-12-13 23:31:18,754 - INFO - __init__ - request method=GET path=/api/v1/positions status=200 dur_ms=78.9 mem_mb=n/a checkedout=n/a
+2025-12-13 23:31:26,187 - INFO - __init__ - request method=GET path=/api/v1/positions status=200 dur_ms=43.8 mem_mb=n/a checkedout=n/a
+2025-12-13 23:31:29,616 - INFO - __init__ - request method=OPTIONS path=/api/v1/orders status=200 dur_ms=0.4 mem_mb=n/a checkedout=n/a
+2025-12-13 23:31:29,652 - DEBUG - orders - Retrieved 2 orders for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 23:31:29,658 - INFO - __init__ - request method=GET path=/api/v1/orders status=200 dur_ms=33.3 mem_mb=n/a checkedout=n/a
+2025-12-13 23:34:46,800 - INFO - __init__ - request method=GET path=/api/v1/auth/profile status=200 dur_ms=186.0 mem_mb=n/a checkedout=n/a
+2025-12-13 23:34:46,837 - DEBUG - orders - Retrieved 2 orders for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 23:34:46,839 - INFO - __init__ - request method=GET path=/api/v1/orders status=200 dur_ms=30.9 mem_mb=n/a checkedout=n/a
+2025-12-13 23:34:46,848 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=2.1 mem_mb=n/a checkedout=n/a
+2025-12-13 23:38:26,984 - INFO - __init__ - request method=GET path=/api/v1/auth/profile status=200 dur_ms=128.0 mem_mb=n/a checkedout=n/a
+2025-12-13 23:38:27,037 - DEBUG - orders - Retrieved 2 orders for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 23:38:27,040 - INFO - __init__ - request method=GET path=/api/v1/orders status=200 dur_ms=45.4 mem_mb=n/a checkedout=n/a
+2025-12-13 23:38:27,061 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=5.4 mem_mb=n/a checkedout=n/a
+2025-12-13 23:41:33,934 - INFO - __init__ - request method=GET path=/api/v1/auth/profile status=200 dur_ms=99.8 mem_mb=n/a checkedout=n/a
+2025-12-13 23:41:33,984 - DEBUG - orders - Retrieved 2 orders for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 23:41:33,988 - INFO - __init__ - request method=GET path=/api/v1/orders status=200 dur_ms=44.4 mem_mb=n/a checkedout=n/a
+2025-12-13 23:41:34,000 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=2.9 mem_mb=n/a checkedout=n/a
+2025-12-13 23:41:43,985 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3710.8 mem_mb=n/a checkedout=n/a
+2025-12-13 23:41:44,033 - INFO - __init__ - request method=GET path=/api/v1/positions status=200 dur_ms=45.5 mem_mb=n/a checkedout=n/a
+2025-12-13 23:41:48,028 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3991.0 mem_mb=n/a checkedout=n/a
+2025-12-13 23:41:49,364 - DEBUG - orders - Retrieved 2 orders for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 23:41:49,365 - INFO - __init__ - request method=GET path=/api/v1/orders status=200 dur_ms=8.9 mem_mb=n/a checkedout=n/a
+2025-12-13 23:42:00,552 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3611.2 mem_mb=n/a checkedout=n/a
+2025-12-13 23:42:04,763 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4173.4 mem_mb=n/a checkedout=n/a
+2025-12-13 23:42:08,497 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3727.8 mem_mb=n/a checkedout=n/a
+2025-12-13 23:42:12,567 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4045.9 mem_mb=n/a checkedout=n/a
+2025-12-13 23:42:15,046 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 23:42:15,046 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=25.7 mem_mb=n/a checkedout=n/a
+2025-12-13 23:42:15,337 - INFO - __init__ - request method=OPTIONS path=/api/v1/strategy/build-strategy status=200 dur_ms=0.2 mem_mb=n/a checkedout=n/a
+2025-12-13 23:42:15,403 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=61.0 mem_mb=n/a checkedout=n/a
+2025-12-13 23:42:15,503 - INFO - __init__ - request method=OPTIONS path=/api/v1/strategy/calculate-payoff status=200 dur_ms=0.1 mem_mb=n/a checkedout=n/a
+2025-12-13 23:42:15,574 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=67.8 mem_mb=n/a checkedout=n/a
+2025-12-13 23:42:34,632 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=86.7 mem_mb=n/a checkedout=n/a
+2025-12-13 23:42:34,773 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=82.4 mem_mb=n/a checkedout=n/a
+2025-12-13 23:42:49,025 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=74.2 mem_mb=n/a checkedout=n/a
+2025-12-13 23:42:52,941 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3912.5 mem_mb=n/a checkedout=n/a
+2025-12-13 23:42:52,996 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=52.7 mem_mb=n/a checkedout=n/a
+2025-12-13 23:42:56,676 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3678.0 mem_mb=n/a checkedout=n/a
+2025-12-13 23:43:00,995 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4313.8 mem_mb=n/a checkedout=n/a
+2025-12-13 23:43:01,094 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=94.3 mem_mb=n/a checkedout=n/a
+2025-12-13 23:43:04,955 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3855.5 mem_mb=n/a checkedout=n/a
+2025-12-13 23:43:08,656 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3698.8 mem_mb=n/a checkedout=n/a
+2025-12-13 23:43:08,661 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.6 mem_mb=n/a checkedout=n/a
+2025-12-13 23:43:08,665 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.1 mem_mb=n/a checkedout=n/a
+2025-12-13 23:43:08,669 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.6 mem_mb=n/a checkedout=n/a
+2025-12-13 23:43:08,672 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.0 mem_mb=n/a checkedout=n/a
+2025-12-13 23:43:08,676 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.8 mem_mb=n/a checkedout=n/a
+2025-12-13 23:43:08,679 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.7 mem_mb=n/a checkedout=n/a
+2025-12-13 23:43:08,683 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.7 mem_mb=n/a checkedout=n/a
+2025-12-13 23:43:08,687 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.9 mem_mb=n/a checkedout=n/a
+2025-12-13 23:43:08,697 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.6 mem_mb=n/a checkedout=n/a
+2025-12-13 23:43:13,097 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4396.7 mem_mb=n/a checkedout=n/a
+2025-12-13 23:43:13,103 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.8 mem_mb=n/a checkedout=n/a
+2025-12-13 23:43:13,108 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.8 mem_mb=n/a checkedout=n/a
+2025-12-13 23:43:13,112 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.0 mem_mb=n/a checkedout=n/a
+2025-12-13 23:43:13,115 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.7 mem_mb=n/a checkedout=n/a
+2025-12-13 23:43:13,120 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.0 mem_mb=n/a checkedout=n/a
+2025-12-13 23:43:16,704 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3581.1 mem_mb=n/a checkedout=n/a
+2025-12-13 23:43:20,699 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3977.9 mem_mb=n/a checkedout=n/a
+2025-12-13 23:43:20,717 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 23:43:20,718 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=14.6 mem_mb=n/a checkedout=n/a
+2025-12-13 23:43:20,765 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=44.6 mem_mb=n/a checkedout=n/a
+2025-12-13 23:43:24,599 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3830.5 mem_mb=n/a checkedout=n/a
+2025-12-13 23:43:24,656 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=55.2 mem_mb=n/a checkedout=n/a
+2025-12-13 23:43:28,517 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3857.9 mem_mb=n/a checkedout=n/a
+2025-12-13 23:43:28,567 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=46.6 mem_mb=n/a checkedout=n/a
+2025-12-13 23:43:28,694 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=76.7 mem_mb=n/a checkedout=n/a
+2025-12-13 23:43:33,672 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=125.7 mem_mb=n/a checkedout=n/a
+2025-12-13 23:43:33,807 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=73.1 mem_mb=n/a checkedout=n/a
+2025-12-13 23:43:36,581 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=105.4 mem_mb=n/a checkedout=n/a
+2025-12-13 23:43:36,697 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=72.9 mem_mb=n/a checkedout=n/a
+2025-12-13 23:45:52,308 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=64.8 mem_mb=n/a checkedout=n/a
+2025-12-13 23:45:52,509 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=83.9 mem_mb=n/a checkedout=n/a
+2025-12-13 23:45:52,624 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=61.3 mem_mb=n/a checkedout=n/a
+2025-12-13 23:45:52,802 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=77.7 mem_mb=n/a checkedout=n/a
+2025-12-13 23:45:52,911 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=53.8 mem_mb=n/a checkedout=n/a
+2025-12-13 23:45:53,066 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=71.5 mem_mb=n/a checkedout=n/a
+2025-12-13 23:45:54,015 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=53.5 mem_mb=n/a checkedout=n/a
+2025-12-13 23:45:54,568 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=63.9 mem_mb=n/a checkedout=n/a
+2025-12-13 23:45:55,264 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=46.8 mem_mb=n/a checkedout=n/a
+2025-12-13 23:45:56,054 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=98.7 mem_mb=n/a checkedout=n/a
+2025-12-13 23:46:00,629 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=60.2 mem_mb=n/a checkedout=n/a
+2025-12-13 23:46:10,011 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=109.7 mem_mb=n/a checkedout=n/a
+2025-12-13 23:46:11,163 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=55.6 mem_mb=n/a checkedout=n/a
+2025-12-13 23:46:12,509 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=51.3 mem_mb=n/a checkedout=n/a
+2025-12-13 23:46:13,534 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=60.8 mem_mb=n/a checkedout=n/a
+2025-12-13 23:46:14,718 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=96.1 mem_mb=n/a checkedout=n/a
+2025-12-13 23:46:16,084 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=53.6 mem_mb=n/a checkedout=n/a
+2025-12-13 23:50:01,109 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 23:50:01,110 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=114.5 mem_mb=n/a checkedout=n/a
+2025-12-13 23:50:01,196 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=81.2 mem_mb=n/a checkedout=n/a
+2025-12-13 23:50:01,363 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=47.4 mem_mb=n/a checkedout=n/a
+2025-12-13 23:51:13,568 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=4305.6 mem_mb=n/a checkedout=n/a
+2025-12-13 23:51:13,797 - INFO - __init__ - request method=GET path=/api/v1/auth/profile status=200 dur_ms=219.4 mem_mb=n/a checkedout=n/a
+2025-12-13 23:51:13,810 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=2.7 mem_mb=n/a checkedout=n/a
+2025-12-13 23:51:18,427 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4607.8 mem_mb=n/a checkedout=n/a
+2025-12-13 23:51:22,490 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=4052.1 mem_mb=n/a checkedout=n/a
+2025-12-13 23:51:22,497 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.1 mem_mb=n/a checkedout=n/a
+2025-12-13 23:51:22,501 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.7 mem_mb=n/a checkedout=n/a
+2025-12-13 23:51:22,504 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.7 mem_mb=n/a checkedout=n/a
+2025-12-13 23:51:22,509 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.6 mem_mb=n/a checkedout=n/a
+2025-12-13 23:51:22,512 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.1 mem_mb=n/a checkedout=n/a
+2025-12-13 23:51:22,517 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.8 mem_mb=n/a checkedout=n/a
+2025-12-13 23:51:22,520 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.5 mem_mb=n/a checkedout=n/a
+2025-12-13 23:51:22,522 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.6 mem_mb=n/a checkedout=n/a
+2025-12-13 23:51:22,525 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.5 mem_mb=n/a checkedout=n/a
+2025-12-13 23:51:26,402 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3874.0 mem_mb=n/a checkedout=n/a
+2025-12-13 23:51:30,619 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=4211.0 mem_mb=n/a checkedout=n/a
+2025-12-13 23:51:30,741 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=118.9 mem_mb=n/a checkedout=n/a
+2025-12-13 23:51:30,813 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 23:51:30,814 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=70.1 mem_mb=n/a checkedout=n/a
+2025-12-13 23:51:35,007 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4187.9 mem_mb=n/a checkedout=n/a
+2025-12-13 23:51:38,622 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3612.2 mem_mb=n/a checkedout=n/a
+2025-12-13 23:51:38,670 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=45.1 mem_mb=n/a checkedout=n/a
+2025-12-13 23:51:38,727 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=55.4 mem_mb=n/a checkedout=n/a
+2025-12-13 23:51:38,786 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=55.9 mem_mb=n/a checkedout=n/a
+2025-12-13 23:51:43,032 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4243.5 mem_mb=n/a checkedout=n/a
+2025-12-13 23:51:43,099 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=63.9 mem_mb=n/a checkedout=n/a
+2025-12-13 23:51:43,163 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=61.5 mem_mb=n/a checkedout=n/a
+2025-12-13 23:51:45,071 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=116.6 mem_mb=n/a checkedout=n/a
+2025-12-13 23:55:25,011 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=42.7 mem_mb=n/a checkedout=n/a
+2025-12-13 23:55:25,029 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 23:55:25,030 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=17.1 mem_mb=n/a checkedout=n/a
+2025-12-13 23:55:44,279 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=4333.2 mem_mb=n/a checkedout=n/a
+2025-12-13 23:55:48,361 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=4078.2 mem_mb=n/a checkedout=n/a
+2025-12-13 23:55:52,726 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4361.1 mem_mb=n/a checkedout=n/a
+2025-12-13 23:55:57,348 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4617.6 mem_mb=n/a checkedout=n/a
+2025-12-13 23:55:57,501 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=74.1 mem_mb=n/a checkedout=n/a
+2025-12-13 23:55:57,595 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=91.8 mem_mb=n/a checkedout=n/a
+2025-12-13 23:55:57,874 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=130.4 mem_mb=n/a checkedout=n/a
+2025-12-13 23:58:31,365 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-13 23:58:31,367 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=130.7 mem_mb=n/a checkedout=n/a
+2025-12-13 23:58:31,430 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=55.5 mem_mb=n/a checkedout=n/a
+2025-12-14 00:00:18,480 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=1.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:00:18,491 - INFO - __init__ - request method=GET path=/api/v1/auth/profile status=200 dur_ms=8.5 mem_mb=n/a checkedout=n/a
+2025-12-14 00:00:22,395 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3889.3 mem_mb=n/a checkedout=n/a
+2025-12-14 00:00:26,873 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4465.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:00:30,430 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3550.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:00:30,492 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=58.4 mem_mb=n/a checkedout=n/a
+2025-12-14 00:00:30,525 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 00:00:30,526 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=27.9 mem_mb=n/a checkedout=n/a
+2025-12-14 00:00:34,582 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4047.5 mem_mb=n/a checkedout=n/a
+2025-12-14 00:00:34,636 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=50.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:00:39,700 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=97.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:00:39,834 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=74.9 mem_mb=n/a checkedout=n/a
+2025-12-14 00:00:54,240 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:00:54,561 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.5 mem_mb=n/a checkedout=n/a
+2025-12-14 00:00:54,742 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.9 mem_mb=n/a checkedout=n/a
+2025-12-14 00:00:54,983 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:00:55,194 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:00:55,510 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:00:55,629 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:01:00,522 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3674.4 mem_mb=n/a checkedout=n/a
+2025-12-14 00:01:05,624 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=5088.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:01:09,163 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3534.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:01:09,181 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 00:01:09,182 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=16.0 mem_mb=n/a checkedout=n/a
+2025-12-14 00:01:09,228 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=42.4 mem_mb=n/a checkedout=n/a
+2025-12-14 00:01:09,285 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=54.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:01:13,058 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3770.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:01:13,109 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=46.5 mem_mb=n/a checkedout=n/a
+2025-12-14 00:01:13,201 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=47.0 mem_mb=n/a checkedout=n/a
+2025-12-14 00:01:22,715 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=54.2 mem_mb=n/a checkedout=n/a
+2025-12-14 00:01:24,258 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=61.2 mem_mb=n/a checkedout=n/a
+2025-12-14 00:01:31,553 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=49.5 mem_mb=n/a checkedout=n/a
+2025-12-14 00:02:42,447 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=90.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:02:42,588 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=60.5 mem_mb=n/a checkedout=n/a
+2025-12-14 00:02:44,220 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=118.5 mem_mb=n/a checkedout=n/a
+2025-12-14 00:02:44,352 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=83.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:08:45,388 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 00:08:45,389 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=150.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:08:45,456 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=62.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:08:47,964 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=43.5 mem_mb=n/a checkedout=n/a
+2025-12-14 00:08:47,980 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 00:08:47,981 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=14.4 mem_mb=n/a checkedout=n/a
+2025-12-14 00:10:07,966 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 00:10:07,966 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=22.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:10:08,040 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=67.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:10:15,065 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=2.0 mem_mb=n/a checkedout=n/a
+2025-12-14 00:10:15,078 - INFO - __init__ - request method=GET path=/api/v1/auth/profile status=200 dur_ms=8.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:10:19,550 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=4412.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:10:23,962 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4394.9 mem_mb=n/a checkedout=n/a
+2025-12-14 00:10:27,985 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=4018.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:10:32,113 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4111.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:10:38,107 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=65.4 mem_mb=n/a checkedout=n/a
+2025-12-14 00:10:38,126 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 00:10:38,126 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=15.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:10:38,275 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=68.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:10:44,484 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=49.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:10:44,686 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=84.2 mem_mb=n/a checkedout=n/a
+2025-12-14 00:10:44,850 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=81.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:10:44,973 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=60.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:10:45,184 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=103.0 mem_mb=n/a checkedout=n/a
+2025-12-14 00:10:45,343 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=112.5 mem_mb=n/a checkedout=n/a
+2025-12-14 00:10:45,481 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=83.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:10:45,944 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=95.3 mem_mb=n/a checkedout=n/a
+2025-12-14 00:10:46,080 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=78.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:10:46,196 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=55.4 mem_mb=n/a checkedout=n/a
+2025-12-14 00:10:46,404 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=90.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:10:46,556 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=90.2 mem_mb=n/a checkedout=n/a
+2025-12-14 00:10:46,736 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=87.3 mem_mb=n/a checkedout=n/a
+2025-12-14 00:10:46,912 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=78.2 mem_mb=n/a checkedout=n/a
+2025-12-14 00:10:47,080 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=90.3 mem_mb=n/a checkedout=n/a
+2025-12-14 00:10:47,284 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=110.2 mem_mb=n/a checkedout=n/a
+2025-12-14 00:10:47,395 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=59.5 mem_mb=n/a checkedout=n/a
+2025-12-14 00:10:47,616 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=103.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:10:47,735 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=71.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:10:47,917 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=79.5 mem_mb=n/a checkedout=n/a
+2025-12-14 00:10:48,014 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=51.9 mem_mb=n/a checkedout=n/a
+2025-12-14 00:10:49,719 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=55.3 mem_mb=n/a checkedout=n/a
+2025-12-14 00:10:58,714 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=142.9 mem_mb=n/a checkedout=n/a
+2025-12-14 00:10:58,852 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=67.5 mem_mb=n/a checkedout=n/a
+2025-12-14 00:11:09,088 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:11:09,594 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:11:09,792 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:11:10,089 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:11:10,338 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=2.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:11:10,604 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:11:10,671 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.4 mem_mb=n/a checkedout=n/a
+2025-12-14 00:11:15,763 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3957.3 mem_mb=n/a checkedout=n/a
+2025-12-14 00:11:15,819 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=52.9 mem_mb=n/a checkedout=n/a
+2025-12-14 00:11:15,837 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 00:11:15,837 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=16.9 mem_mb=n/a checkedout=n/a
+2025-12-14 00:11:19,878 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4035.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:11:23,982 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=4100.5 mem_mb=n/a checkedout=n/a
+2025-12-14 00:11:24,053 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=65.5 mem_mb=n/a checkedout=n/a
+2025-12-14 00:11:27,833 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3778.3 mem_mb=n/a checkedout=n/a
+2025-12-14 00:11:34,084 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=60.4 mem_mb=n/a checkedout=n/a
+2025-12-14 00:11:34,184 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=57.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:13:53,782 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=4130.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:13:53,997 - INFO - __init__ - request method=GET path=/api/v1/auth/profile status=200 dur_ms=204.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:13:54,006 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=2.4 mem_mb=n/a checkedout=n/a
+2025-12-14 00:13:58,183 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4169.4 mem_mb=n/a checkedout=n/a
+2025-12-14 00:14:01,776 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3588.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:14:05,566 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3778.9 mem_mb=n/a checkedout=n/a
+2025-12-14 00:14:05,573 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.0 mem_mb=n/a checkedout=n/a
+2025-12-14 00:14:05,575 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:14:05,578 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.5 mem_mb=n/a checkedout=n/a
+2025-12-14 00:14:05,581 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:14:05,585 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:14:05,588 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:14:05,591 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:14:11,990 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=4020.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:14:16,006 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3997.5 mem_mb=n/a checkedout=n/a
+2025-12-14 00:14:19,658 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3646.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:14:23,417 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3743.5 mem_mb=n/a checkedout=n/a
+2025-12-14 00:14:30,369 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=50.9 mem_mb=n/a checkedout=n/a
+2025-12-14 00:14:30,405 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 00:14:30,406 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=35.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:14:30,506 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=65.5 mem_mb=n/a checkedout=n/a
+2025-12-14 00:14:33,879 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=79.9 mem_mb=n/a checkedout=n/a
+2025-12-14 00:14:33,992 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=71.5 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:08,165 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3906.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:08,380 - INFO - __init__ - request method=GET path=/api/v1/auth/profile status=200 dur_ms=208.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:08,389 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=2.5 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:12,306 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3911.0 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:15,929 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3618.9 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:16,009 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 00:16:16,010 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=75.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:16,130 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=112.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:20,166 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4031.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:20,219 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=50.0 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:20,238 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 00:16:20,239 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=17.5 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:20,458 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=120.2 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:23,836 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=53.2 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:23,943 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=62.3 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:28,659 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:29,042 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:29,239 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=4.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:29,496 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.9 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:29,829 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:30,109 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:30,229 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:34,996 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3606.4 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:39,303 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4296.3 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:39,361 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=53.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:39,376 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 00:16:39,376 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=14.0 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:43,116 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3735.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:43,177 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=57.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:47,039 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3859.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:47,104 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=60.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:53,376 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=70.9 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:53,679 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=83.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:53,833 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=94.4 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:53,968 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=64.2 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:54,161 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=94.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:54,339 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=120.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:54,457 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=64.3 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:54,637 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=112.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:54,793 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=91.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:54,952 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=87.3 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:55,132 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=109.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:55,262 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=90.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:55,414 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=80.9 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:55,620 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=110.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:55,722 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=51.2 mem_mb=n/a checkedout=n/a
+2025-12-14 00:16:55,884 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=61.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:18:41,036 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 00:18:41,036 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=17.9 mem_mb=n/a checkedout=n/a
+2025-12-14 00:18:41,092 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=52.3 mem_mb=n/a checkedout=n/a
+2025-12-14 00:18:41,188 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=92.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:22:04,532 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3961.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:22:04,752 - INFO - __init__ - request method=GET path=/api/v1/auth/profile status=200 dur_ms=207.3 mem_mb=n/a checkedout=n/a
+2025-12-14 00:22:04,766 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=2.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:22:08,565 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3787.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:22:12,087 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3516.2 mem_mb=n/a checkedout=n/a
+2025-12-14 00:22:12,136 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=47.4 mem_mb=n/a checkedout=n/a
+2025-12-14 00:22:12,172 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 00:22:12,172 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=34.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:22:16,469 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4288.9 mem_mb=n/a checkedout=n/a
+2025-12-14 00:22:16,531 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=56.3 mem_mb=n/a checkedout=n/a
+2025-12-14 00:22:16,608 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=74.9 mem_mb=n/a checkedout=n/a
+2025-12-14 00:22:21,259 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=110.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:22:21,433 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=127.2 mem_mb=n/a checkedout=n/a
+2025-12-14 00:22:23,577 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=58.4 mem_mb=n/a checkedout=n/a
+2025-12-14 00:22:23,665 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=50.0 mem_mb=n/a checkedout=n/a
+2025-12-14 00:22:28,484 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=66.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:22:28,523 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 00:22:28,524 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=34.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:22:28,610 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=78.0 mem_mb=n/a checkedout=n/a
+2025-12-14 00:22:33,243 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:22:33,531 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.5 mem_mb=n/a checkedout=n/a
+2025-12-14 00:22:33,672 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:22:33,880 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=2.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:22:34,050 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:22:34,278 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.0 mem_mb=n/a checkedout=n/a
+2025-12-14 00:22:34,347 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.3 mem_mb=n/a checkedout=n/a
+2025-12-14 00:22:39,653 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3842.4 mem_mb=n/a checkedout=n/a
+2025-12-14 00:22:43,923 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4238.2 mem_mb=n/a checkedout=n/a
+2025-12-14 00:22:47,643 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3712.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:22:47,661 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 00:22:47,661 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=16.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:22:47,709 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=44.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:22:47,776 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=63.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:22:51,581 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3802.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:22:51,650 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=65.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:22:51,766 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=67.3 mem_mb=n/a checkedout=n/a
+2025-12-14 00:25:10,502 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3973.4 mem_mb=n/a checkedout=n/a
+2025-12-14 00:25:10,611 - INFO - __init__ - request method=GET path=/api/v1/auth/profile status=200 dur_ms=104.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:25:10,619 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=2.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:25:14,543 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3918.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:25:18,094 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3543.9 mem_mb=n/a checkedout=n/a
+2025-12-14 00:25:18,103 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:25:18,110 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:25:18,117 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.4 mem_mb=n/a checkedout=n/a
+2025-12-14 00:25:18,123 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.3 mem_mb=n/a checkedout=n/a
+2025-12-14 00:25:18,128 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.2 mem_mb=n/a checkedout=n/a
+2025-12-14 00:25:18,135 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.3 mem_mb=n/a checkedout=n/a
+2025-12-14 00:25:18,143 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:25:22,089 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3940.2 mem_mb=n/a checkedout=n/a
+2025-12-14 00:25:26,976 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=4881.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:25:27,038 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=58.9 mem_mb=n/a checkedout=n/a
+2025-12-14 00:25:27,076 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 00:25:27,076 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=36.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:25:31,506 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4423.9 mem_mb=n/a checkedout=n/a
+2025-12-14 00:25:35,170 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3659.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:25:35,246 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=71.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:25:35,350 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=100.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:25:35,416 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=62.4 mem_mb=n/a checkedout=n/a
+2025-12-14 00:25:39,559 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4139.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:25:39,628 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=64.0 mem_mb=n/a checkedout=n/a
+2025-12-14 00:25:40,295 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=72.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:25:40,431 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=87.9 mem_mb=n/a checkedout=n/a
+2025-12-14 00:25:42,658 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=68.4 mem_mb=n/a checkedout=n/a
+2025-12-14 00:25:42,763 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=69.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:26:17,416 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:26:17,722 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:26:18,024 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:26:18,134 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=2.4 mem_mb=n/a checkedout=n/a
+2025-12-14 00:26:20,073 - INFO - __init__ - request method=POST path=/api/v1/auth/refresh status=200 dur_ms=3.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:26:24,253 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3693.0 mem_mb=n/a checkedout=n/a
+2025-12-14 00:26:28,203 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3934.0 mem_mb=n/a checkedout=n/a
+2025-12-14 00:26:31,888 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3679.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:26:31,968 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=75.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:26:31,985 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 00:26:31,986 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=15.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:26:32,049 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=59.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:26:36,086 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4033.9 mem_mb=n/a checkedout=n/a
+2025-12-14 00:26:36,145 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=55.0 mem_mb=n/a checkedout=n/a
+2025-12-14 00:26:36,150 - INFO - __init__ - request method=POST path=/api/v1/auth/refresh status=200 dur_ms=2.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:26:37,782 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=76.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:26:37,875 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=57.4 mem_mb=n/a checkedout=n/a
+2025-12-14 00:28:35,339 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3700.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:28:35,490 - INFO - __init__ - request method=GET path=/api/v1/auth/profile status=200 dur_ms=142.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:28:35,499 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=2.5 mem_mb=n/a checkedout=n/a
+2025-12-14 00:28:39,321 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3814.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:28:42,812 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3487.0 mem_mb=n/a checkedout=n/a
+2025-12-14 00:28:42,887 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=71.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:28:42,957 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 00:28:42,958 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=67.0 mem_mb=n/a checkedout=n/a
+2025-12-14 00:28:47,003 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4039.0 mem_mb=n/a checkedout=n/a
+2025-12-14 00:28:47,065 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=58.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:28:47,564 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=107.4 mem_mb=n/a checkedout=n/a
+2025-12-14 00:28:47,707 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=65.3 mem_mb=n/a checkedout=n/a
+2025-12-14 00:29:00,927 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:29:01,161 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:29:01,344 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.3 mem_mb=n/a checkedout=n/a
+2025-12-14 00:29:01,486 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.2 mem_mb=n/a checkedout=n/a
+2025-12-14 00:29:01,641 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:29:01,942 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:29:01,986 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.2 mem_mb=n/a checkedout=n/a
+2025-12-14 00:29:07,519 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3746.2 mem_mb=n/a checkedout=n/a
+2025-12-14 00:29:11,456 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3922.3 mem_mb=n/a checkedout=n/a
+2025-12-14 00:29:15,099 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3638.2 mem_mb=n/a checkedout=n/a
+2025-12-14 00:29:15,125 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 00:29:15,126 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=22.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:29:15,194 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=64.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:29:15,289 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=89.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:29:19,179 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3886.5 mem_mb=n/a checkedout=n/a
+2025-12-14 00:29:21,337 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=131.2 mem_mb=n/a checkedout=n/a
+2025-12-14 00:29:21,477 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=66.0 mem_mb=n/a checkedout=n/a
+2025-12-14 00:29:44,441 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.0 mem_mb=n/a checkedout=n/a
+2025-12-14 00:29:44,718 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:29:44,858 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:29:45,042 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=2.5 mem_mb=n/a checkedout=n/a
+2025-12-14 00:29:45,145 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:29:45,367 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:29:45,423 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:29:50,969 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=4346.3 mem_mb=n/a checkedout=n/a
+2025-12-14 00:29:54,631 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3637.2 mem_mb=n/a checkedout=n/a
+2025-12-14 00:29:58,432 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3794.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:30:02,591 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4138.4 mem_mb=n/a checkedout=n/a
+2025-12-14 00:30:02,661 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=66.4 mem_mb=n/a checkedout=n/a
+2025-12-14 00:30:02,718 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=54.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:30:02,741 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 00:30:02,741 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=21.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:30:02,870 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=59.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:30:07,477 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=55.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:30:07,583 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=66.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:04,386 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3851.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:04,495 - INFO - __init__ - request method=GET path=/api/v1/auth/profile status=200 dur_ms=103.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:04,503 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=2.0 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:08,565 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4056.4 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:12,236 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3667.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:12,267 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 00:37:12,268 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=28.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:12,318 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=46.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:16,512 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4188.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:16,528 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 00:37:16,528 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=13.2 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:16,580 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=48.4 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:16,635 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=52.5 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:16,687 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=49.4 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:20,570 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=100.0 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:20,677 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=60.4 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:29,853 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=50.9 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:30,153 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=56.3 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:30,347 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=52.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:30,532 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=93.5 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:30,658 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=57.4 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:30,841 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=86.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:31,034 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=116.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:31,297 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=67.3 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:31,494 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=81.9 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:31,683 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=119.2 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:31,810 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=76.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:31,975 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=79.5 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:32,211 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=138.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:32,516 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=126.0 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:32,670 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=97.9 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:32,863 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=135.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:33,160 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=100.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:33,305 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=73.3 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:33,600 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=51.4 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:33,796 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=73.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:33,941 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=57.4 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:34,182 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=83.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:34,366 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=116.3 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:34,499 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=76.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:34,683 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=72.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:34,927 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=97.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:35,097 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=100.4 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:35,287 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=114.5 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:35,399 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=53.9 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:35,545 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=55.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:35,791 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=111.9 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:35,945 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=103.3 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:36,104 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=104.2 mem_mb=n/a checkedout=n/a
+2025-12-14 00:37:36,234 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=73.9 mem_mb=n/a checkedout=n/a
+2025-12-14 00:42:48,768 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=4174.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:42:48,961 - INFO - __init__ - request method=GET path=/api/v1/auth/profile status=200 dur_ms=183.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:42:48,968 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=2.3 mem_mb=n/a checkedout=n/a
+2025-12-14 00:42:49,030 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 00:42:49,030 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=58.3 mem_mb=n/a checkedout=n/a
+2025-12-14 00:42:53,661 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4624.0 mem_mb=n/a checkedout=n/a
+2025-12-14 00:42:57,450 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3785.3 mem_mb=n/a checkedout=n/a
+2025-12-14 00:42:57,503 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=49.2 mem_mb=n/a checkedout=n/a
+2025-12-14 00:42:57,516 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 00:42:57,517 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=12.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:43:01,687 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4166.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:43:01,737 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=45.5 mem_mb=n/a checkedout=n/a
+2025-12-14 00:43:01,784 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=45.2 mem_mb=n/a checkedout=n/a
+2025-12-14 00:43:09,685 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=69.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:43:09,829 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=97.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:43:12,270 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=87.9 mem_mb=n/a checkedout=n/a
+2025-12-14 00:43:12,396 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=80.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:43:39,849 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:43:40,035 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.9 mem_mb=n/a checkedout=n/a
+2025-12-14 00:43:40,195 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:43:40,356 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.3 mem_mb=n/a checkedout=n/a
+2025-12-14 00:43:40,519 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.2 mem_mb=n/a checkedout=n/a
+2025-12-14 00:43:40,761 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:43:40,852 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:43:45,972 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3981.2 mem_mb=n/a checkedout=n/a
+2025-12-14 00:43:49,927 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3939.2 mem_mb=n/a checkedout=n/a
+2025-12-14 00:43:53,524 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3592.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:43:53,543 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 00:43:53,543 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=17.0 mem_mb=n/a checkedout=n/a
+2025-12-14 00:43:53,596 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=48.3 mem_mb=n/a checkedout=n/a
+2025-12-14 00:43:53,667 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=67.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:43:57,574 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3903.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:43:58,116 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=70.9 mem_mb=n/a checkedout=n/a
+2025-12-14 00:43:58,206 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=59.3 mem_mb=n/a checkedout=n/a
+2025-12-14 00:44:12,685 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=50.9 mem_mb=n/a checkedout=n/a
+2025-12-14 00:44:13,351 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=80.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:44:13,551 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=108.9 mem_mb=n/a checkedout=n/a
+2025-12-14 00:44:13,907 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=97.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:44:14,313 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=115.2 mem_mb=n/a checkedout=n/a
+2025-12-14 00:44:14,471 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=107.3 mem_mb=n/a checkedout=n/a
+2025-12-14 00:44:14,618 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=100.3 mem_mb=n/a checkedout=n/a
+2025-12-14 00:44:14,779 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=100.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:44:14,959 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=110.4 mem_mb=n/a checkedout=n/a
+2025-12-14 00:44:20,237 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 00:44:20,238 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=15.2 mem_mb=n/a checkedout=n/a
+2025-12-14 00:51:03,099 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3774.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:51:03,309 - INFO - __init__ - request method=GET path=/api/v1/auth/profile status=200 dur_ms=200.0 mem_mb=n/a checkedout=n/a
+2025-12-14 00:51:03,321 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=2.4 mem_mb=n/a checkedout=n/a
+2025-12-14 00:51:07,217 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3888.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:51:10,709 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3487.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:51:10,740 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 00:51:10,741 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=30.2 mem_mb=n/a checkedout=n/a
+2025-12-14 00:51:10,748 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=400 dur_ms=2.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:51:14,847 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4096.5 mem_mb=n/a checkedout=n/a
+2025-12-14 00:51:14,855 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=400 dur_ms=3.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:51:17,845 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 00:51:17,845 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=20.0 mem_mb=n/a checkedout=n/a
+2025-12-14 00:51:17,855 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=400 dur_ms=5.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:51:19,530 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=400 dur_ms=10.9 mem_mb=n/a checkedout=n/a
+2025-12-14 00:51:21,763 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=0.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:51:21,771 - INFO - __init__ - request method=GET path=/api/v1/auth/profile status=200 dur_ms=5.7 mem_mb=n/a checkedout=n/a
+2025-12-14 00:51:25,717 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3933.0 mem_mb=n/a checkedout=n/a
+2025-12-14 00:51:30,139 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4401.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:51:34,257 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=4112.2 mem_mb=n/a checkedout=n/a
+2025-12-14 00:51:34,293 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 00:51:34,294 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=31.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:51:34,312 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=400 dur_ms=6.5 mem_mb=n/a checkedout=n/a
+2025-12-14 00:51:39,665 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=5343.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:51:40,344 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=400 dur_ms=3.9 mem_mb=n/a checkedout=n/a
+2025-12-14 00:51:42,706 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=400 dur_ms=10.5 mem_mb=n/a checkedout=n/a
+2025-12-14 00:51:46,142 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 00:51:46,143 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=14.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:51:46,150 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=400 dur_ms=2.5 mem_mb=n/a checkedout=n/a
+2025-12-14 00:54:30,739 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=4818.3 mem_mb=n/a checkedout=n/a
+2025-12-14 00:54:30,891 - INFO - __init__ - request method=GET path=/api/v1/auth/profile status=200 dur_ms=145.9 mem_mb=n/a checkedout=n/a
+2025-12-14 00:54:30,900 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=1.4 mem_mb=n/a checkedout=n/a
+2025-12-14 00:54:35,149 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4243.6 mem_mb=n/a checkedout=n/a
+2025-12-14 00:54:39,201 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=4047.4 mem_mb=n/a checkedout=n/a
+2025-12-14 00:54:39,277 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 00:54:39,278 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=71.2 mem_mb=n/a checkedout=n/a
+2025-12-14 00:54:39,294 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=400 dur_ms=9.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:54:43,673 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4373.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:54:46,363 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=400 dur_ms=6.2 mem_mb=n/a checkedout=n/a
+2025-12-14 00:56:28,087 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=4635.4 mem_mb=n/a checkedout=n/a
+2025-12-14 00:56:28,259 - INFO - __init__ - request method=GET path=/api/v1/auth/profile status=200 dur_ms=161.9 mem_mb=n/a checkedout=n/a
+2025-12-14 00:56:28,264 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=0.8 mem_mb=n/a checkedout=n/a
+2025-12-14 00:56:32,191 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3924.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:56:35,680 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3484.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:56:39,663 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3969.0 mem_mb=n/a checkedout=n/a
+2025-12-14 00:56:39,699 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 00:56:39,699 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=30.4 mem_mb=n/a checkedout=n/a
+2025-12-14 00:56:39,752 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=49.5 mem_mb=n/a checkedout=n/a
+2025-12-14 00:56:39,949 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=85.5 mem_mb=n/a checkedout=n/a
+2025-12-14 00:56:45,974 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=79.1 mem_mb=n/a checkedout=n/a
+2025-12-14 00:56:46,100 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=72.4 mem_mb=n/a checkedout=n/a
+2025-12-14 01:00:27,524 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=4654.0 mem_mb=n/a checkedout=n/a
+2025-12-14 01:00:27,611 - INFO - __init__ - request method=GET path=/api/v1/auth/profile status=200 dur_ms=82.7 mem_mb=n/a checkedout=n/a
+2025-12-14 01:00:27,615 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=0.6 mem_mb=n/a checkedout=n/a
+2025-12-14 01:00:30,719 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3101.6 mem_mb=n/a checkedout=n/a
+2025-12-14 01:00:33,907 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3185.4 mem_mb=n/a checkedout=n/a
+2025-12-14 01:00:33,993 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=79.4 mem_mb=n/a checkedout=n/a
+2025-12-14 01:00:34,058 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 01:00:34,058 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=60.5 mem_mb=n/a checkedout=n/a
+2025-12-14 01:00:38,354 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4289.0 mem_mb=n/a checkedout=n/a
+2025-12-14 01:00:38,432 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=70.6 mem_mb=n/a checkedout=n/a
+2025-12-14 01:00:38,519 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=83.8 mem_mb=n/a checkedout=n/a
+2025-12-14 01:00:43,853 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=141.8 mem_mb=n/a checkedout=n/a
+2025-12-14 01:00:44,053 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=124.4 mem_mb=n/a checkedout=n/a
+2025-12-14 01:00:46,031 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=64.2 mem_mb=n/a checkedout=n/a
+2025-12-14 01:00:46,148 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=73.6 mem_mb=n/a checkedout=n/a
+2025-12-14 01:05:02,829 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3744.2 mem_mb=n/a checkedout=n/a
+2025-12-14 01:05:02,981 - INFO - __init__ - request method=GET path=/api/v1/auth/profile status=200 dur_ms=142.4 mem_mb=n/a checkedout=n/a
+2025-12-14 01:05:02,990 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=2.1 mem_mb=n/a checkedout=n/a
+2025-12-14 01:05:06,963 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3966.2 mem_mb=n/a checkedout=n/a
+2025-12-14 01:05:10,562 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3595.4 mem_mb=n/a checkedout=n/a
+2025-12-14 01:05:10,620 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=53.4 mem_mb=n/a checkedout=n/a
+2025-12-14 01:05:10,652 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 01:05:10,653 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=30.5 mem_mb=n/a checkedout=n/a
+2025-12-14 01:05:14,979 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4318.1 mem_mb=n/a checkedout=n/a
+2025-12-14 01:05:15,040 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=57.0 mem_mb=n/a checkedout=n/a
+2025-12-14 01:05:17,136 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=57.9 mem_mb=n/a checkedout=n/a
+2025-12-14 01:05:17,231 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=57.2 mem_mb=n/a checkedout=n/a
+2025-12-14 01:10:34,828 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3858.1 mem_mb=n/a checkedout=n/a
+2025-12-14 01:10:34,953 - INFO - __init__ - request method=GET path=/api/v1/auth/profile status=200 dur_ms=119.7 mem_mb=n/a checkedout=n/a
+2025-12-14 01:10:34,965 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=2.1 mem_mb=n/a checkedout=n/a
+2025-12-14 01:10:38,909 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3934.3 mem_mb=n/a checkedout=n/a
+2025-12-14 01:10:42,618 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3703.3 mem_mb=n/a checkedout=n/a
+2025-12-14 01:10:42,666 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=45.8 mem_mb=n/a checkedout=n/a
+2025-12-14 01:10:42,694 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 01:10:42,695 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=26.3 mem_mb=n/a checkedout=n/a
+2025-12-14 01:10:47,007 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4308.0 mem_mb=n/a checkedout=n/a
+2025-12-14 01:10:47,081 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=70.4 mem_mb=n/a checkedout=n/a
+2025-12-14 01:10:49,399 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=71.2 mem_mb=n/a checkedout=n/a
+2025-12-14 01:10:49,496 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=63.0 mem_mb=n/a checkedout=n/a
+2025-12-14 01:14:24,889 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=0.7 mem_mb=n/a checkedout=n/a
+2025-12-14 01:14:24,899 - INFO - __init__ - request method=GET path=/api/v1/auth/profile status=200 dur_ms=7.2 mem_mb=n/a checkedout=n/a
+2025-12-14 01:14:29,275 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=4342.4 mem_mb=n/a checkedout=n/a
+2025-12-14 01:14:33,671 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4378.1 mem_mb=n/a checkedout=n/a
+2025-12-14 01:14:37,648 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3973.3 mem_mb=n/a checkedout=n/a
+2025-12-14 01:14:41,789 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4117.8 mem_mb=n/a checkedout=n/a
+2025-12-14 01:14:42,758 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 01:14:42,758 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=21.2 mem_mb=n/a checkedout=n/a
+2025-12-14 01:14:42,863 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=98.2 mem_mb=n/a checkedout=n/a
+2025-12-14 01:14:43,000 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=66.9 mem_mb=n/a checkedout=n/a
+2025-12-14 01:14:47,162 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=96.8 mem_mb=n/a checkedout=n/a
+2025-12-14 01:14:47,271 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=59.0 mem_mb=n/a checkedout=n/a
+2025-12-14 01:15:41,014 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.7 mem_mb=n/a checkedout=n/a
+2025-12-14 01:15:41,517 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.8 mem_mb=n/a checkedout=n/a
+2025-12-14 01:15:41,677 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.6 mem_mb=n/a checkedout=n/a
+2025-12-14 01:15:41,876 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.3 mem_mb=n/a checkedout=n/a
+2025-12-14 01:15:42,060 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.1 mem_mb=n/a checkedout=n/a
+2025-12-14 01:15:42,336 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=2.4 mem_mb=n/a checkedout=n/a
+2025-12-14 01:15:42,386 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.8 mem_mb=n/a checkedout=n/a
+2025-12-14 01:15:47,215 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3716.7 mem_mb=n/a checkedout=n/a
+2025-12-14 01:15:51,082 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3842.5 mem_mb=n/a checkedout=n/a
+2025-12-14 01:15:54,750 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3662.9 mem_mb=n/a checkedout=n/a
+2025-12-14 01:15:54,803 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=49.9 mem_mb=n/a checkedout=n/a
+2025-12-14 01:15:54,827 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 01:15:54,827 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=18.7 mem_mb=n/a checkedout=n/a
+2025-12-14 01:15:54,893 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=62.2 mem_mb=n/a checkedout=n/a
+2025-12-14 01:15:58,888 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3992.1 mem_mb=n/a checkedout=n/a
+2025-12-14 01:16:02,768 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=111.8 mem_mb=n/a checkedout=n/a
+2025-12-14 01:16:02,896 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=84.0 mem_mb=n/a checkedout=n/a
+2025-12-14 01:19:02,014 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=4481.4 mem_mb=n/a checkedout=n/a
+2025-12-14 01:19:02,172 - INFO - __init__ - request method=GET path=/api/v1/auth/profile status=200 dur_ms=153.7 mem_mb=n/a checkedout=n/a
+2025-12-14 01:19:02,178 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=1.2 mem_mb=n/a checkedout=n/a
+2025-12-14 01:19:06,501 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4319.8 mem_mb=n/a checkedout=n/a
+2025-12-14 01:19:10,175 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3670.6 mem_mb=n/a checkedout=n/a
+2025-12-14 01:19:14,217 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4031.4 mem_mb=n/a checkedout=n/a
+2025-12-14 01:19:14,226 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.7 mem_mb=n/a checkedout=n/a
+2025-12-14 01:19:14,231 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.8 mem_mb=n/a checkedout=n/a
+2025-12-14 01:19:14,234 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.7 mem_mb=n/a checkedout=n/a
+2025-12-14 01:19:14,237 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.8 mem_mb=n/a checkedout=n/a
+2025-12-14 01:19:14,240 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.7 mem_mb=n/a checkedout=n/a
+2025-12-14 01:19:14,244 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.5 mem_mb=n/a checkedout=n/a
+2025-12-14 01:19:14,246 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.5 mem_mb=n/a checkedout=n/a
+2025-12-14 01:19:18,915 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3798.5 mem_mb=n/a checkedout=n/a
+2025-12-14 01:19:22,801 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3874.6 mem_mb=n/a checkedout=n/a
+2025-12-14 01:19:26,734 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3926.6 mem_mb=n/a checkedout=n/a
+2025-12-14 01:19:26,784 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=46.4 mem_mb=n/a checkedout=n/a
+2025-12-14 01:19:26,814 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 01:19:26,815 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=28.6 mem_mb=n/a checkedout=n/a
+2025-12-14 01:19:30,664 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3845.7 mem_mb=n/a checkedout=n/a
+2025-12-14 01:19:30,720 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=51.6 mem_mb=n/a checkedout=n/a
+2025-12-14 01:19:34,417 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=63.6 mem_mb=n/a checkedout=n/a
+2025-12-14 01:19:34,508 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=59.6 mem_mb=n/a checkedout=n/a
+2025-12-14 01:21:29,532 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3936.4 mem_mb=n/a checkedout=n/a
+2025-12-14 01:21:29,719 - INFO - __init__ - request method=GET path=/api/v1/auth/profile status=200 dur_ms=175.7 mem_mb=n/a checkedout=n/a
+2025-12-14 01:21:29,730 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=1.9 mem_mb=n/a checkedout=n/a
+2025-12-14 01:21:33,496 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3758.2 mem_mb=n/a checkedout=n/a
+2025-12-14 01:21:37,019 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3521.5 mem_mb=n/a checkedout=n/a
+2025-12-14 01:21:37,110 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=88.0 mem_mb=n/a checkedout=n/a
+2025-12-14 01:21:37,139 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 01:21:37,139 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=26.7 mem_mb=n/a checkedout=n/a
+2025-12-14 01:21:37,744 - INFO - __init__ - request method=POST path=/api/v1/auth/refresh status=200 dur_ms=2.5 mem_mb=n/a checkedout=n/a
+2025-12-14 01:21:42,185 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4437.0 mem_mb=n/a checkedout=n/a
+2025-12-14 01:21:42,287 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=95.7 mem_mb=n/a checkedout=n/a
+2025-12-14 01:21:45,021 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=70.1 mem_mb=n/a checkedout=n/a
+2025-12-14 01:21:45,116 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=57.7 mem_mb=n/a checkedout=n/a
+2025-12-14 01:21:54,743 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.8 mem_mb=n/a checkedout=n/a
+2025-12-14 01:21:54,904 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.8 mem_mb=n/a checkedout=n/a
+2025-12-14 01:21:55,048 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.2 mem_mb=n/a checkedout=n/a
+2025-12-14 01:21:55,225 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=2.0 mem_mb=n/a checkedout=n/a
+2025-12-14 01:21:55,313 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.1 mem_mb=n/a checkedout=n/a
+2025-12-14 01:21:55,581 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.5 mem_mb=n/a checkedout=n/a
+2025-12-14 01:21:55,628 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.5 mem_mb=n/a checkedout=n/a
+2025-12-14 01:22:00,559 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3770.7 mem_mb=n/a checkedout=n/a
+2025-12-14 01:22:04,492 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3923.4 mem_mb=n/a checkedout=n/a
+2025-12-14 01:22:08,429 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3931.1 mem_mb=n/a checkedout=n/a
+2025-12-14 01:22:08,451 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 01:22:08,451 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=18.3 mem_mb=n/a checkedout=n/a
+2025-12-14 01:22:08,499 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=43.0 mem_mb=n/a checkedout=n/a
+2025-12-14 01:22:08,555 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=54.2 mem_mb=n/a checkedout=n/a
+2025-12-14 01:22:12,203 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3645.9 mem_mb=n/a checkedout=n/a
+2025-12-14 01:22:21,102 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=135.3 mem_mb=n/a checkedout=n/a
+2025-12-14 01:22:21,272 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=91.1 mem_mb=n/a checkedout=n/a
+2025-12-14 01:22:37,182 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.2 mem_mb=n/a checkedout=n/a
+2025-12-14 01:22:37,373 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=2.0 mem_mb=n/a checkedout=n/a
+2025-12-14 01:22:37,565 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.6 mem_mb=n/a checkedout=n/a
+2025-12-14 01:22:37,698 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.7 mem_mb=n/a checkedout=n/a
+2025-12-14 01:22:42,526 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3742.3 mem_mb=n/a checkedout=n/a
+2025-12-14 01:22:47,055 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4516.7 mem_mb=n/a checkedout=n/a
+2025-12-14 01:22:51,120 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=4057.0 mem_mb=n/a checkedout=n/a
+2025-12-14 01:22:55,338 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4205.0 mem_mb=n/a checkedout=n/a
+2025-12-14 01:22:56,584 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=74.0 mem_mb=n/a checkedout=n/a
+2025-12-14 01:22:56,613 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 01:22:56,614 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=27.2 mem_mb=n/a checkedout=n/a
+2025-12-14 01:22:56,688 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=67.3 mem_mb=n/a checkedout=n/a
+2025-12-14 01:23:09,348 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=74.8 mem_mb=n/a checkedout=n/a
+2025-12-14 01:23:09,462 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=65.5 mem_mb=n/a checkedout=n/a
+2025-12-14 01:25:47,611 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=4318.1 mem_mb=n/a checkedout=n/a
+2025-12-14 01:25:47,776 - INFO - __init__ - request method=GET path=/api/v1/auth/profile status=200 dur_ms=152.8 mem_mb=n/a checkedout=n/a
+2025-12-14 01:25:47,785 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=3.4 mem_mb=n/a checkedout=n/a
+2025-12-14 01:25:52,083 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4290.8 mem_mb=n/a checkedout=n/a
+2025-12-14 01:25:55,669 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3581.2 mem_mb=n/a checkedout=n/a
+2025-12-14 01:25:55,790 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=112.9 mem_mb=n/a checkedout=n/a
+2025-12-14 01:25:55,835 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 01:25:55,836 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=41.8 mem_mb=n/a checkedout=n/a
+2025-12-14 01:25:59,898 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4057.1 mem_mb=n/a checkedout=n/a
+2025-12-14 01:25:59,953 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=50.6 mem_mb=n/a checkedout=n/a
+2025-12-14 01:26:00,785 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=56.0 mem_mb=n/a checkedout=n/a
+2025-12-14 01:26:00,911 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=82.2 mem_mb=n/a checkedout=n/a
+2025-12-14 01:34:15,131 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=4169.0 mem_mb=n/a checkedout=n/a
+2025-12-14 01:34:15,151 - INFO - __init__ - request method=GET path=/api/v1/static/uploads/avatars/f47486bf-cc51-4e83-b520-6dd45a1bf4f5.png status=405 dur_ms=3.1 mem_mb=n/a checkedout=n/a
+2025-12-14 01:34:15,162 - INFO - __init__ - request method=OPTIONS path=/api/v1/auth/profile status=200 dur_ms=0.7 mem_mb=n/a checkedout=n/a
+2025-12-14 01:34:19,101 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3926.6 mem_mb=n/a checkedout=n/a
+2025-12-14 01:34:19,116 - INFO - __init__ - request method=GET path=/api/v1/auth/profile status=200 dur_ms=10.1 mem_mb=n/a checkedout=n/a
+2025-12-14 01:34:22,624 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3502.5 mem_mb=n/a checkedout=n/a
+2025-12-14 01:34:22,628 - INFO - __init__ - request method=OPTIONS path=/api/v1/portfolio/summary status=200 dur_ms=0.2 mem_mb=n/a checkedout=n/a
+2025-12-14 01:34:22,683 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=52.4 mem_mb=n/a checkedout=n/a
+2025-12-14 01:34:26,741 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4052.6 mem_mb=n/a checkedout=n/a
+2025-12-14 01:34:26,780 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 01:34:26,781 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=35.2 mem_mb=n/a checkedout=n/a
+2025-12-14 01:34:26,832 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=47.4 mem_mb=n/a checkedout=n/a
+2025-12-14 01:34:30,206 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=58.9 mem_mb=n/a checkedout=n/a
+2025-12-14 01:34:30,302 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=54.4 mem_mb=n/a checkedout=n/a
+2025-12-14 01:34:56,033 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.5 mem_mb=n/a checkedout=n/a
+2025-12-14 01:34:56,386 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.1 mem_mb=n/a checkedout=n/a
+2025-12-14 01:34:56,590 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=1.7 mem_mb=n/a checkedout=n/a
+2025-12-14 01:34:56,733 - INFO - __init__ - request method=POST path=/api/v1/option-chain/search status=200 dur_ms=0.8 mem_mb=n/a checkedout=n/a
+2025-12-14 01:35:01,526 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3681.3 mem_mb=n/a checkedout=n/a
+2025-12-14 01:35:05,564 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=4016.7 mem_mb=n/a checkedout=n/a
+2025-12-14 01:35:08,979 - INFO - __init__ - request method=POST path=/api/v1/option-chain/expiry-list status=200 dur_ms=3410.2 mem_mb=n/a checkedout=n/a
+2025-12-14 01:35:08,998 - DEBUG - portfolio - Retrieved portfolio summary for user f47486bf-cc51-4e83-b520-6dd45a1bf4f5
+2025-12-14 01:35:08,998 - INFO - __init__ - request method=GET path=/api/v1/portfolio/summary status=200 dur_ms=16.9 mem_mb=n/a checkedout=n/a
+2025-12-14 01:35:09,054 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=52.4 mem_mb=n/a checkedout=n/a
+2025-12-14 01:35:09,109 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=52.5 mem_mb=n/a checkedout=n/a
+2025-12-14 01:35:13,004 - INFO - __init__ - request method=POST path=/api/v1/option-chain/data status=200 dur_ms=3892.0 mem_mb=n/a checkedout=n/a
+2025-12-14 01:35:13,065 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=56.2 mem_mb=n/a checkedout=n/a
+2025-12-14 01:35:14,365 - INFO - __init__ - request method=POST path=/api/v1/strategy/build-strategy status=200 dur_ms=98.1 mem_mb=n/a checkedout=n/a
+2025-12-14 01:35:14,480 - INFO - __init__ - request method=POST path=/api/v1/strategy/calculate-payoff status=200 dur_ms=62.8 mem_mb=n/a checkedout=n/a

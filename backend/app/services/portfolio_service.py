@@ -47,18 +47,57 @@ class PortfolioService:
                 'cash': 0.0,
                 'holdingsCount': 0,
             }
-        holdings_count = len(portfolio.holdings or [])
-        total_value = portfolio.total_value or 0.0
-        total_cost = portfolio.total_invested or 0.0
-        total_gain_loss = portfolio.total_pnl or 0.0
-        percent = (total_gain_loss / total_cost * 100.0) if total_cost else 0.0
+        
+        # 1. Cash Component
+        cash = float(portfolio.cash_balance or 0.0)
+        
+        # 2. Holdings Component (Delivery Equity)
+        holdings_val = sum(float(h.current_value or 0) for h in (portfolio.holdings or []))
+        holdings_cost = sum(float(h.invested_value or 0) for h in (portfolio.holdings or []))
+        
+        # 3. Positions Component (F&O / Intraday)
+        # We need to sum the market value of all open positions.
+        # Long Pos Value = Qty * Price (Positive)
+        # Short Pos Value = Qty * Price (Negative liability)
+        # Net Qty has the sign.
+        positions_val = 0.0
+        positions_cost = 0.0 # This is harder to track for short positions (margin?)
+        
+        # Ensure we access positions (might need eager load or just access property)
+        # Note: portfolio.positions is a relationship
+        for pos in (portfolio.positions or []):
+            if pos.get_net_quantity() != 0:
+                # Use current price to determine liquidation value
+                p_val = float(pos.get_net_quantity()) * float(pos.current_price or 0)
+                positions_val += p_val
+        
+        # Total Account Value = Cash + Liquidation Value of Assets
+        # (For shorts, p_val is negative, correctly reducing account value vs cash received)
+        total_account_value = cash + holdings_val + positions_val
+        
+        # Total Cost? 
+        # For P&L, best to compare against Starting Balance if available
+        user = User.query.get(user_id)
+        starting_balance = float(getattr(user, 'starting_balance', 0) or 0)
+        
+        # If starting balance is 0 or messed up, fallback to standard:
+        if starting_balance <= 0 and portfolio.portfolio_name == 'Main Portfolio':
+             # Maybe use total_invested logic if starting balance isn't tracked well?
+             # But user explicitly shows Starting Balance card.
+             pass
+
+        total_pnl = total_account_value - starting_balance
+        
+        # Percent
+        pnl_percent = (total_pnl / starting_balance * 100.0) if starting_balance > 0 else 0.0
+
         return {
-            'totalValue': total_value,
-            'totalCost': total_cost,
-            'totalGainLoss': total_gain_loss,
-            'totalGainLossPercent': percent,
-            'cash': portfolio.cash_balance or 0.0,
-            'holdingsCount': holdings_count,
+            'totalValue': total_account_value,
+            'totalCost': starting_balance, # Use Starting Balance as "Cost" for whole account view
+            'totalGainLoss': total_pnl,
+            'totalGainLossPercent': pnl_percent,
+            'cash': cash,
+            'holdingsCount': len(portfolio.holdings or []),
         }
 
     def update_portfolio_values(self, user_id, prices, portfolio_id=None):
@@ -151,50 +190,80 @@ class PortfolioService:
             return False, "Insufficient quantity"
 
 
-    def execute_buy(self, user_id, symbol, qty, price, portfolio_id=None):
+    def execute_buy(self, user_id, symbol, qty, price, portfolio_id=None, product_type='DELIVERY', instrument_type='EQUITY'):
         try:
             portfolio = self.get_portfolio(user_id, portfolio_id)
             if not portfolio:
                 return False, "Portfolio not found"
 
-            has_funds, msg = self.validate_sufficient_funds(user_id, qty * price, portfolio_id)
+            total_cost = qty * price
+            has_funds, msg = self.validate_sufficient_funds(user_id, total_cost, portfolio_id)
             if not has_funds:
                 return False, msg
 
-            stock = StockMaster.query.filter_by(symbol=symbol).first()
-            if not stock:
-                return False, f"Stock with symbol {symbol} not found"
-
-            total_cost = qty * price
-
+            # Deduct Cash
             portfolio.cash_balance -= total_cost
-            portfolio.total_invested += total_cost
+            
+            # For Equity Delivery, we increase 'total_invested'. 
+            # For Options/Intraday, it's debatable. Usually 'total_invested' tracks long-term holdings.
+            # We'll add it for now to keep 'Total Value' approx correct if it includes Open Position value.
+            # But typically Position P&L + Cash = Total Value. 
+            if instrument_type == 'EQUITY' and product_type == 'DELIVERY':
+                portfolio.total_invested += total_cost
+
             portfolio.updated_at = datetime.utcnow()
 
-            holding = next((h for h in portfolio.holdings if h.symbol == symbol), None)
-            if holding:
-                # Update existing holding
-                holding.average_buy_price = ((holding.quantity * holding.average_buy_price) + total_cost) / (holding.quantity + qty)
-                holding.quantity += qty
-                holding.invested_value += total_cost
-                holding.updated_at = datetime.utcnow()
-            else:
-                # Create new holding
-                new_holding = Holding(
+            # Record Transaction
+            try:
+                from app.models import Transaction
+                transaction = Transaction(
+                    user_id=user_id,
                     portfolio_id=portfolio.id,
+                    transaction_date=datetime.utcnow(),
+                    transaction_type='BUY',
                     symbol=symbol,
-                    exchange=stock.exchange,
-                    company_name=stock.company_name,
                     quantity=qty,
-                    average_buy_price=price,
-                    current_price=price,
-                    invested_value=total_cost,
-                    current_value=total_cost,
-                    pnl=0.0,
-                    sector=stock.sector
+                    price=price,
+                    total_value=total_cost,
+                    commission=0.0
                 )
-                db.session.add(new_holding)
+                db.session.add(transaction)
+            except Exception as e:
+                print(f"Error creating transaction: {e}")
 
+            # Handle Holdings (Only for Delivery Equity)
+            if instrument_type == 'EQUITY' and product_type == 'DELIVERY':
+                stock = StockMaster.query.filter_by(symbol=symbol).first()
+                # If stock not found but we are in 'EQUITY' mode, we might want to auto-create it or fail?
+                # For now, let's proceed but warn if missing
+                sector = stock.sector if stock else ''
+                company_name = stock.company_name if stock else symbol
+                exchange = stock.exchange if stock else 'NSE'
+
+                holding = next((h for h in portfolio.holdings if h.symbol == symbol), None)
+                if holding:
+                    # Update existing holding
+                    holding.average_buy_price = ((holding.quantity * holding.average_buy_price) + total_cost) / (holding.quantity + qty)
+                    holding.quantity += qty
+                    holding.invested_value += total_cost
+                    holding.updated_at = datetime.utcnow()
+                else:
+                    # Create new holding
+                    new_holding = Holding(
+                        portfolio_id=portfolio.id,
+                        symbol=symbol,
+                        exchange=exchange,
+                        company_name=company_name,
+                        quantity=qty,
+                        average_buy_price=price,
+                        current_price=price,
+                        invested_value=total_cost,
+                        current_value=total_cost,
+                        pnl=0.0,
+                        sector=sector
+                    )
+                    db.session.add(new_holding)
+            
             db.session.commit()
             return True, "Buy order executed successfully"
         except SQLAlchemyError as e:
@@ -205,32 +274,55 @@ class PortfolioService:
             return False, f"An unexpected error occurred: {str(e)}"
 
 
-    def execute_sell(self, user_id, symbol, qty, price, portfolio_id=None):
+    def execute_sell(self, user_id, symbol, qty, price, portfolio_id=None, product_type='DELIVERY', instrument_type='EQUITY'):
         try:
             portfolio = self.get_portfolio(user_id, portfolio_id)
             if not portfolio:
                 return False, "Portfolio not found"
 
-            has_quantity, msg = self.validate_sufficient_quantity(user_id, symbol, qty, portfolio_id)
-            if not has_quantity:
-                return False, msg
-
-            holding = next((h for h in portfolio.holdings if h.symbol == symbol), None)
-            if not holding:
-                return False, f"No holdings found for symbol {symbol}" # Should not happen due to validate_sufficient_quantity
+            # For Equity Delivery, validate quantity
+            if instrument_type == 'EQUITY' and product_type == 'DELIVERY':
+                has_quantity, msg = self.validate_sufficient_quantity(user_id, symbol, qty, portfolio_id)
+                if not has_quantity:
+                    return False, msg
 
             sale_value = qty * price
 
             portfolio.cash_balance += sale_value
-            portfolio.total_invested -= (holding.average_buy_price * qty) # Reduce invested value by the cost of sold shares
+            # portfolio.total_invested reduction logic is complicated for Options/Intraday as we didn't track it cleanly.
+            # For now, only reduce for Delivery
+            
             portfolio.updated_at = datetime.utcnow()
 
-            holding.quantity -= qty
-            holding.invested_value -= (holding.average_buy_price * qty)
-            holding.updated_at = datetime.utcnow()
+            # Record Transaction
+            try:
+                from app.models import Transaction
+                transaction = Transaction(
+                    user_id=user_id,
+                    portfolio_id=portfolio.id,
+                    transaction_date=datetime.utcnow(),
+                    transaction_type='SELL',
+                    symbol=symbol,
+                    quantity=qty,
+                    price=price,
+                    total_value=sale_value,
+                    commission=0.0
+                )
+                db.session.add(transaction)
+            except Exception as e:
+                print(f"Error creating transaction: {e}")
 
-            if holding.quantity == 0:
-                db.session.delete(holding)
+            if instrument_type == 'EQUITY' and product_type == 'DELIVERY':
+                holding = next((h for h in portfolio.holdings if h.symbol == symbol), None)
+                if holding:
+                    portfolio.total_invested -= (holding.average_buy_price * qty) # Reduce invested value by COST of shares
+                    
+                    holding.quantity -= qty
+                    holding.invested_value -= (holding.average_buy_price * qty)
+                    holding.updated_at = datetime.utcnow()
+
+                    if holding.quantity <= 0:
+                        db.session.delete(holding)
 
             db.session.commit()
             return True, "Sell order executed successfully"

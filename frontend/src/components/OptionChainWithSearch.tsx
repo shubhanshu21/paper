@@ -911,6 +911,7 @@ const OptionChainWithSearch: React.FC = () => {
                 setSelectedExpiry(newExpiry);
               }}
               lotSize={(optionData as any)?.lot_size || selectedInstrument?.lot_size || 75}
+              symbolName={selectedInstrument?.symbol_name || 'NIFTY'}
             />
           </>
         )}

@@ -24,6 +24,7 @@ interface StrategyBuilderProps {
   onExpiryChange?: (expiry: string) => void; // Callback when expiry changes
   initialDaysToExpiry?: number;
   lotSize?: number; // Lot size for the underlying instrument
+  symbolName?: string; // Symbol name for display (e.g., NIFTY, RELIANCE)
 }
 
 const StrategyBuilder: React.FC<StrategyBuilderProps> = (props) => {
@@ -37,7 +38,8 @@ const StrategyBuilder: React.FC<StrategyBuilderProps> = (props) => {
     onStrategySummaryChange,
     onExpiryChange,
     initialDaysToExpiry = 1,
-    lotSize = 75  // Updated to match NIFTY's lot size (changed Nov 20, 2024)
+    lotSize = 75,  // Updated to match NIFTY's lot size (changed Nov 20, 2024)
+    symbolName = 'NIFTY' // Default to NIFTY if not provided
   } = props;
 
 
@@ -89,12 +91,38 @@ const StrategyBuilder: React.FC<StrategyBuilderProps> = (props) => {
   }, [availableStrikes, currentPrice]);
 
   // Derived strike step (used by +/- controllers)
+  // FIXED: Calculate the most common interval to handle stocks correctly
   const strikeStep = useMemo(() => {
     if (defaultStrikes.length > 1) {
-      const s = Math.abs(defaultStrikes[1] - defaultStrikes[0]);
-      return s === 0 ? 50 : s;
+      // Calculate all intervals between consecutive strikes
+      const intervals: number[] = [];
+      for (let i = 1; i < defaultStrikes.length; i++) {
+        const diff = Math.abs(defaultStrikes[i] - defaultStrikes[i - 1]);
+        if (diff > 0) {
+          intervals.push(diff);
+        }
+      }
+
+      if (intervals.length === 0) {
+        return 50; // Default to NIFTY step if no valid intervals
+      }
+
+      // Find the most common interval (mode)
+      const freq: Record<number, number> = {};
+      let maxCount = 0;
+      let mostCommon = intervals[0];
+
+      for (const interval of intervals) {
+        freq[interval] = (freq[interval] || 0) + 1;
+        if (freq[interval] > maxCount) {
+          maxCount = freq[interval];
+          mostCommon = interval;
+        }
+      }
+
+      return mostCommon;
     }
-    return 50;
+    return 50; // Default for NIFTY
   }, [defaultStrikes]);
 
   // Get real premium from option data
@@ -185,7 +213,7 @@ const StrategyBuilder: React.FC<StrategyBuilderProps> = (props) => {
 
     buildStrategyFromBackend();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedStrategy, currentPrice]);
+  }, [selectedStrategy, currentPrice, lotSize]);
 
   // Keep track of current legs for comparison without triggering effects
   const strategyLegsRef = useRef(strategyLegs);
@@ -326,7 +354,7 @@ const StrategyBuilder: React.FC<StrategyBuilderProps> = (props) => {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [strategyLegs, currentPrice, daysToExpiry, iv]); // Added iv dependency
+  }, [strategyLegs, currentPrice, daysToExpiry, iv, lotSize]); // Added lotSize dependency
 
 
 
@@ -366,7 +394,8 @@ const StrategyBuilder: React.FC<StrategyBuilderProps> = (props) => {
                       <span>₹{Math.abs(strategySummary.maxProfit).toFixed(2)}</span>
                       <span className="text-xs font-medium opacity-80 mt-0.5">
                         {(() => {
-                          const capital = (strategySummary.requiredMargin || 0) + (strategySummary.netCost > 0 ? strategySummary.netCost : 0);
+                          // Dhan convention: Percentage = Max Profit / Required Margin
+                          const capital = strategySummary.requiredMargin || 0;
                           if (capital <= 0) return '';
                           const pct = (Math.abs(strategySummary.maxProfit) / capital) * 100;
                           return `(${pct.toFixed(2)}%)`;
@@ -388,7 +417,8 @@ const StrategyBuilder: React.FC<StrategyBuilderProps> = (props) => {
                       <span>₹{Math.abs(strategySummary.maxLoss).toFixed(2)}</span>
                       <span className="text-xs font-medium opacity-80 mt-0.5">
                         {(() => {
-                          const capital = (strategySummary.requiredMargin || 0) + (strategySummary.netCost > 0 ? strategySummary.netCost : 0);
+                          // Dhan convention: Percentage = Max Loss / Required Margin
+                          const capital = strategySummary.requiredMargin || 0;
                           if (capital <= 0) return '';
                           const pct = (Math.abs(strategySummary.maxLoss) / capital) * 100;
                           return `(${pct.toFixed(2)}%)`;
@@ -496,7 +526,7 @@ const StrategyBuilder: React.FC<StrategyBuilderProps> = (props) => {
                           {/* Instrument Name (Simulated) */}
                           <div className="flex items-center gap-2">
                             <span className="font-bold text-slate-800 text-sm">
-                              NIFTY {leg.expiry ? new Date(leg.expiry).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }).toUpperCase() : 'Wk'} {leg.strike} {leg.type === 'call' ? 'CE' : 'PE'}
+                              {symbolName} {leg.expiry ? new Date(leg.expiry).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }).toUpperCase() : 'Wk'} {leg.strike} {leg.type === 'call' ? 'CE' : 'PE'}
                             </span>
                             <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded border ${leg.type === 'call'
                               ? 'bg-orange-50 text-orange-600 border-orange-100'
@@ -594,23 +624,39 @@ const StrategyBuilder: React.FC<StrategyBuilderProps> = (props) => {
                         </div>
                       </td>
 
-                      {/* Premium/Price */}
+                      {/* Premium/Price with Market Button */}
                       <td className="px-3 py-2.5 text-right">
-                        <div className="relative">
-                          <span className="absolute left-0 top-1/2 -translate-y-1/2 text-slate-400 text-[10px] font-medium">₹</span>
-                          <input
-                            type="number"
-                            value={leg.premium}
-                            onChange={(e) => {
-                              const val = e.target.value;
-                              const newPremium = val === '' ? 0 : parseFloat(val);
-                              const newLegs = [...strategyLegs];
-                              newLegs[index] = { ...newLegs[index], premium: newPremium };
-                              setStrategyLegs(newLegs);
+                        <div className="flex items-center justify-end gap-1">
+                          <div className="relative">
+                            <span className="absolute left-0 top-1/2 -translate-y-1/2 text-slate-400 text-[10px] font-medium">₹</span>
+                            <input
+                              type="number"
+                              value={leg.premium}
+                              onChange={(e) => {
+                                const val = e.target.value;
+                                const newPremium = val === '' ? 0 : parseFloat(val);
+                                const newLegs = [...strategyLegs];
+                                newLegs[index] = { ...newLegs[index], premium: newPremium };
+                                setStrategyLegs(newLegs);
+                              }}
+                              className="w-16 bg-transparent border-b border-transparent hover:border-slate-300 focus:border-indigo-500 px-0.5 py-0.5 pl-3 text-right font-bold text-slate-700 text-xs focus:outline-none transition-colors"
+                              step="0.05"
+                            />
+                          </div>
+                          <button
+                            onClick={() => {
+                              const marketPrice = getRealPremium(leg.strike, leg.type);
+                              if (marketPrice > 0) {
+                                const newLegs = [...strategyLegs];
+                                newLegs[index] = { ...newLegs[index], premium: marketPrice };
+                                setStrategyLegs(newLegs);
+                              }
                             }}
-                            className="w-16 bg-transparent border-b border-transparent hover:border-slate-300 focus:border-indigo-500 px-0.5 py-0.5 pl-3 text-right font-bold text-slate-700 text-xs focus:outline-none transition-colors"
-                            step="0.05"
-                          />
+                            className="px-1.5 py-0.5 text-[9px] font-bold bg-indigo-50 text-indigo-600 rounded border border-indigo-100 hover:bg-indigo-100 transition-colors"
+                            title="Fetch market price (LTP)"
+                          >
+                            MKT
+                          </button>
                         </div>
                       </td>
 

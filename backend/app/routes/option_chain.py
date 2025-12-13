@@ -37,7 +37,12 @@ option_chain_response = api.model('OptionChainResponse', {
     'symbol': fields.String(description='Underlying symbol'),
     'expiry': fields.String(description='Expiry date'),
     'spot_price': fields.Float(description='Current spot price'),
-    'strikes': fields.List(fields.Nested(strike_data_model), description='Strike data')
+    'last_price': fields.Float(description='Current spot price (alias)'),
+    'lot_size': fields.Integer(description='Lot size for this instrument'),
+    'strikes': fields.List(fields.Nested(strike_data_model), description='Strike data'),
+    'timestamp': fields.String(description='Data timestamp'),
+    'market_status': fields.String(description='Market status (open/closed)'),
+    'data_source': fields.String(description='Data source')
 })
 
 

@@ -101,11 +101,58 @@ class OrderService:
             if order.status not in ['NEW', 'PENDING']:
                 raise ValueError(f"Order {order_id} is already {order.status}.")
 
+            # Validate Price before execution
+            if float(order.price or 0) <= 0:
+                print(f"[ORDER EXEC] Order {order.id} has invalid price {order.price}. Attempting to resolve...")
+                resolved_price = self._resolve_market_price(order.symbol)
+                if resolved_price and resolved_price > 0:
+                    order.price = resolved_price
+                    print(f"[ORDER EXEC] Resolved price to {order.price}")
+                else:
+                    msg = f"Cannot execute order {order.id}: Price is 0 and live price unavailable."
+                    print(f"[ORDER EXEC] {msg}")
+                    order.status = 'FAILED'
+                    order.reject_reason = msg
+                    db.session.commit()
+                    return order
+
+            # Determine types
+            is_option = bool(order.strike_price and order.option_type)
+            # Ensure instrument_type/product_type are set on the order object for persistence if missing
+            if is_option and not getattr(order, 'instrument_type', None):
+                order.instrument_type = 'OPTIONS'
+            
+            instrument_type = 'OPTIONS' if is_option else getattr(order, 'instrument_type', 'EQUITY')
+            product_type = getattr(order, 'product_type', 'DELIVERY')
+            
             # Execute buy/sell in portfolio
             if order.order_mode == 'BUY':
-                self.portfolio_service.execute_buy(order.user_id, order.symbol, order.quantity, order.price)
+                success, msg = self.portfolio_service.execute_buy(
+                    order.user_id, 
+                    order.symbol, 
+                    order.quantity, 
+                    order.price,
+                    product_type=product_type,
+                    instrument_type=instrument_type
+                )
             elif order.order_mode == 'SELL':
-                self.portfolio_service.execute_sell(order.user_id, order.symbol, order.quantity, order.price)
+                success, msg = self.portfolio_service.execute_sell(
+                    order.user_id, 
+                    order.symbol, 
+                    order.quantity, 
+                    order.price,
+                    product_type=product_type,
+                    instrument_type=instrument_type
+                )
+            else:
+                success, msg = False, "Invalid order mode."
+
+            if not success:
+                print(f"[ORDER EXEC] Portfolio execution failed: {msg}")
+                order.status = 'FAILED'
+                order.reject_reason = msg
+                db.session.commit()
+                return order
 
             # Update order status
             order.status = 'EXECUTED'
@@ -557,20 +604,25 @@ class OrderService:
             display_symbol = f"{order.symbol} {day} {month} {strike_str} {order.option_type}"
         
         result = {
-            'orderId': order.id,
+            'id': order.id, # Ensure id is present for frontend
+            'order_id': order.id,
             'symbol': order.symbol,
             'display_symbol': display_symbol,  # ✅ Professional broker format
             'quantity': order.quantity,
-            'orderType': order.order_type,
-            'side': order.order_mode,
+            'order_type': order.order_type,
+            'order_mode': order.order_mode,
+            'order_side': order.order_mode, # Frontend uses order_side
             'price': order.price,
-            'limitPrice': getattr(order, 'limit_price', None),
+            'limit_price': getattr(order, 'limit_price', None),
             'status': order.status,
-            'createdAt': order.placed_at.isoformat() if order.placed_at else None,
-            'executedAt': order.executed_at.isoformat() if order.executed_at else None,
-            'executedPrice': getattr(order, 'execution_price', None),
+            'placed_at': order.placed_at.isoformat() if order.placed_at else None,
+            'executed_at': order.executed_at.isoformat() if order.executed_at else None,
             'exchange': getattr(order, 'exchange', 'NSE'),
             'segment': 'NFO' if is_option else 'EQ',
+            'instrument_type': 'OPTIONS' if is_option else 'EQUITY',
+            'product_type': getattr(order, 'product_type', 'DELIVERY'),
+            
+            # Keep camelCase for legacy compatibility if needed
             'instrumentType': 'OPTIONS' if is_option else 'EQUITY',
             'productType': getattr(order, 'product_type', 'DELIVERY'),
         }
@@ -578,10 +630,10 @@ class OrderService:
         # ✅ ADD OPTION FIELDS
         if is_option:
             result.update({
-                'strikePrice': float(order.strike_price) if order.strike_price else None,
-                'optionType': order.option_type,
-                'expiryDate': order.expiry_date.isoformat() if hasattr(order.expiry_date, 'isoformat') else str(order.expiry_date),
-                'contractSymbol': getattr(order, 'contract_symbol', display_symbol),
+                'strike_price': float(order.strike_price) if order.strike_price else None,
+                'option_type': order.option_type,
+                'expiry_date': order.expiry_date.isoformat() if hasattr(order.expiry_date, 'isoformat') else str(order.expiry_date),
+                'contract_symbol': getattr(order, 'contract_symbol', display_symbol),
             })
         
         return result

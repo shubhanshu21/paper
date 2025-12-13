@@ -1,6 +1,5 @@
-import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ChevronDownIcon, GridIcon } from "../../icons";
+import { ChevronDownIcon } from "../../icons";
 import { ThemeToggleButton } from "../common/ThemeToggleButton";
 import UserDropdown from "./UserDropdown";
 import SyncButton from "./SyncButton";
@@ -9,7 +8,6 @@ import SearchBar from "../SearchBar";
 // Navigation Items Configuration
 const navItems = [
   {
-    icon: <GridIcon className="w-5 h-5" />,
     name: "Trading Dashboard",
     subItems: [
       { name: "Overview", path: "/dashboard", pro: false },
@@ -19,11 +17,6 @@ const navItems = [
     ],
   },
   {
-    icon: (
-      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-      </svg>
-    ),
     name: "Market Data",
     subItems: [
       { name: "Watchlist", path: "/watchlist", pro: false },
@@ -68,7 +61,6 @@ const Header: React.FC<HeaderProps> = () => {
           {navItems.map((item) => (
             <div key={item.name} className="relative group">
               <button className="flex items-center gap-1.5 text-sm font-medium text-gray-700 hover:text-blue-600 dark:text-gray-200 dark:hover:text-blue-400 transition-colors py-2">
-                {item.icon}
                 <span>{item.name}</span>
                 <ChevronDownIcon className="w-4 h-4 transition-transform group-hover:rotate-180" />
               </button>
@@ -81,8 +73,8 @@ const Header: React.FC<HeaderProps> = () => {
                       key={subItem.path}
                       to={subItem.path}
                       className={`block px-4 py-2.5 text-sm transition-colors ${isActive(subItem.path)
-                          ? "bg-blue-50 text-blue-600 dark:bg-gray-700 dark:text-blue-400"
-                          : "text-gray-700 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-gray-700"
+                        ? "bg-blue-50 text-blue-600 dark:bg-gray-700 dark:text-blue-400"
+                        : "text-gray-700 hover:bg-gray-50 dark:text-gray-300 dark:hover:bg-gray-700"
                         }`}
                     >
                       <div className="flex items-center justify-between">

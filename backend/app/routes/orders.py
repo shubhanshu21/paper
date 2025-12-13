@@ -14,16 +14,44 @@ api = Namespace('orders', description='Order and trade management operations')
 logger = get_logger('order')
 
 order_model = api.model('Order', {
-    'orderId': fields.Integer(description='Order ID'),
+    'id': fields.Integer(description='Order ID'),
+    'user_id': fields.String(description='User ID'),
     'symbol': fields.String(description='Stock symbol'),
+    'display_symbol': fields.String(description='Display symbol'),
+    'contract_symbol': fields.String(description='Contract symbol'),
     'quantity': fields.Integer(description='Number of shares'),
-    'orderType': fields.String(description='Order type (LIMIT/MARKET)'),
-    'side': fields.String(description='Order side (BUY/SELL)'),
+    'filled_quantity': fields.Integer(description='Filled quantity'),
+    'remaining_quantity': fields.Integer(description='Remaining quantity'),
+    'order_type': fields.String(description='Order type'),
+    'order_mode': fields.String(description='Order mode'),
+    'order_side': fields.String(description='Order side'),
     'price': fields.Float(description='Order price'),
+    'trigger_price': fields.Float(description='Trigger price'),
+    'average_fill_price': fields.Float(description='Average fill price'),
     'status': fields.String(description='Order status'),
-    'createdAt': fields.DateTime(description='Creation timestamp'),
-    'executedAt': fields.DateTime(description='Execution timestamp'),
-    'executedPrice': fields.Float(description='Price at execution')
+    'validity': fields.String(description='Order validity'),
+    'placed_at': fields.DateTime(description='Placed timestamp'),
+    'executed_at': fields.DateTime(description='Execution timestamp'),
+    'modified_at': fields.DateTime(description='Modification timestamp'),
+    'instrument_type': fields.String(description='Instrument type'),
+    'product_type': fields.String(description='Product type'),
+    'segment': fields.String(description='Segment'),
+    'exchange': fields.String(description='Exchange'),
+    'net_amount': fields.Float(description='Net amount'),
+    'strike_price': fields.Float(description='Strike price'),
+    'option_type': fields.String(description='Option type'),
+    'expiry_date': fields.String(description='Expiry date'),
+    'fill_percentage': fields.Float(description='Fill percentage'),
+    'can_cancel': fields.Boolean(description='Can cancel'),
+    'can_modify': fields.Boolean(description='Can modify'),
+    'is_expired': fields.Boolean(description='Is expired'),
+    
+    # Legacy/CamelCase support
+    'orderId': fields.Integer(attribute='id', description='Order ID'),
+    'orderType': fields.String(attribute='order_type', description='Order type'),
+    'side': fields.String(attribute='order_mode', description='Order side'),
+    'createdAt': fields.DateTime(attribute='placed_at', description='Creation timestamp'),
+    'executedPrice': fields.Float(attribute='average_fill_price', description='Price at execution')
 })
 
 order_modification_model = api.model('OrderModification', {

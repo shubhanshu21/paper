@@ -4,9 +4,12 @@ Handles Black-Scholes pricing, Greeks, and Strategy Analysis
 """
 
 import math
+import logging
 from typing import List, Dict, Any
 from datetime import datetime, date
 from scipy.stats import norm
+
+logger = logging.getLogger(__name__)
 
 
 class OptionPricing:
@@ -23,12 +26,16 @@ class OptionPricing:
     @staticmethod
     def _calculate_d1_d2(S: float, K: float, T: float, r: float, sigma: float):
         """Calculate d1 and d2 for Black-Scholes formula"""
-        if T <= 0 or sigma <= 0:
+        # Safeguards for domain errors
+        if T <= 0 or sigma <= 0 or S <= 0 or K <= 0:
             return 0, 0
-            
-        d1 = (math.log(S / K) + (r + 0.5 * sigma ** 2) * T) / (sigma * math.sqrt(T))
-        d2 = d1 - sigma * math.sqrt(T)
-        return d1, d2
+        
+        try:
+            d1 = (math.log(S / K) + (r + 0.5 * sigma ** 2) * T) / (sigma * math.sqrt(T))
+            d2 = d1 - sigma * math.sqrt(T)
+            return d1, d2
+        except (ValueError, ZeroDivisionError):
+            return 0, 0
     
     @staticmethod
     def black_scholes_price(S: float, K: float, T: float, sigma: float, option_type: str, r: float = RISK_FREE_RATE) -> float:
@@ -104,14 +111,60 @@ class OptionPricing:
         days_to_expiry = max(1, (expiry - now).days)
         time_to_expiry = days_to_expiry / 365.0
         
+        logger.info(f"[Analytics] spot={spot_price}, iv={iv}, days_to_expiry={days_to_expiry}, time_to_expiry={time_to_expiry}")
+        
         # Extract strikes for range calculation
         strikes = [leg['strike'] for leg in strategy_legs]
-        min_strike = min(strikes)
-        max_strike = max(strikes)
+        min_strike = min(strikes) if strikes else spot_price * 0.9
+        max_strike = max(strikes) if strikes else spot_price * 1.1
         
-        # Generate price range (±50% from spot, covering all strikes)
-        price_range_low = min(spot_price * 0.5, min_strike * 0.8)
-        price_range_high = max(spot_price * 1.5, max_strike * 1.2)
+        logger.info(f"[Analytics] strikes={strikes}, min_strike={min_strike}, max_strike={max_strike}")
+        
+        # Detect if index or stock (indices have spot > 10000)
+        is_index = spot_price > 10000
+        
+        # Normalize IV (if passed as percentage like 15 or 100, convert to decimal)
+        normalized_iv = iv if iv <= 1.0 else iv / 100.0
+        
+        # Apply IV floor based on instrument type
+        if is_index:
+            effective_iv = max(normalized_iv, 0.12)  # Min 12% for indices
+            effective_iv = min(effective_iv, 0.50)   # Max 50% for indices
+        else:
+            effective_iv = max(normalized_iv, 0.20)  # Min 20% for stocks
+            effective_iv = min(effective_iv, 0.80)   # Max 80% for stocks
+        
+        logger.info(f"[Analytics] Normalized IV: raw={iv}, normalized={normalized_iv}, effective={effective_iv}")
+        
+        # Calculate expected 1σ move (NSE formula)
+        # Ensure time_to_expiry is never zero to avoid math domain error
+        safe_time = max(time_to_expiry, 1/365.0)  # At least 1 day
+        
+        sigma_move = spot_price * effective_iv * math.sqrt(safe_time)
+        
+        logger.info(f"[Analytics] sigma_move={sigma_move:.2f}, safe_time={safe_time:.4f}")
+        
+        # ========== X-AXIS RANGE: Percentage of spot price (Dhan style) ==========
+        # Analyzed from Dhan screenshots:
+        # - NIFTY (index): X range is ~±5% of spot
+        # - RELIANCE (stock): X range is ~±10% of spot
+        
+        if is_index:
+            range_pct = 0.05  # ±5% for indices
+        else:
+            range_pct = 0.10  # ±10% for stocks
+        
+        price_range_low = spot_price * (1 - range_pct)
+        price_range_high = spot_price * (1 + range_pct)
+        
+        # Ensure strikes are included with small buffer
+        price_range_low = min(price_range_low, min_strike - (spot_price * 0.01))
+        price_range_high = max(price_range_high, max_strike + (spot_price * 0.01))
+        
+        # Ensure positive values
+        price_range_low = max(price_range_low, 1)
+        
+        logger.info(f"[Analytics] Price range: {price_range_low:.2f} to {price_range_high:.2f}")
         
         # Generate 100 price points
         num_points = 100
@@ -198,13 +251,14 @@ class OptionPricing:
         
         # Calculate Standard Deviation Levels (vertical lines)
         # σ = Spot × IV × √(T)
-        sigma = spot_price * iv * math.sqrt(time_to_expiry)
+        # Using effective_iv (with floors) for more realistic SD bands
+        sigma = spot_price * effective_iv * math.sqrt(safe_time)
         
         sd_levels = {
-            '-2σ': spot_price - 2 * sigma,
-            '-1σ': spot_price - sigma,
-            '+1σ': spot_price + sigma,
-            '+2σ': spot_price + 2 * sigma,
+            '-2σ': round(spot_price - 2 * sigma, 2),
+            '-1σ': round(spot_price - sigma, 2),
+            '+1σ': round(spot_price + sigma, 2),
+            '+2σ': round(spot_price + 2 * sigma, 2),
         }
         
         return {

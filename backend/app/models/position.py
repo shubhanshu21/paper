@@ -74,11 +74,18 @@ class Position(Base):
         elif s == 'SELL':
             close_long_qty = min(q, max(0, int(self.buy_quantity or 0) - int(self.sell_quantity or 0)))
             self.realized_pnl = float(self.realized_pnl or 0) + (p - float(self.average_buy_price or 0)) * close_long_qty
-            new_sq = int(self.sell_quantity or 0) + q
+            
+            # Use current values
+            curr_sq = int(self.sell_quantity or 0)
+            curr_avg = float(self.average_sell_price or 0)
+            
+            new_sq = curr_sq + q
             if new_sq > 0:
-                self.average_sell_price = (
-                    (float(self.average_sell_price or 0) * int(self.sell_quantity or 0) + p * q) / new_sq
-                )
+                # Calculate weighted average
+                total_val = (curr_avg * curr_sq) + (p * q)
+                self.average_sell_price = total_val / new_sq
+                print(f"[POSITION] Added SELL trade. Qty: {q} @ {p}. New Avg Sell: {self.average_sell_price} (prev: {curr_avg})")
+            
             self.sell_quantity = new_sq
         else:
             raise ValueError('side must be BUY or SELL')

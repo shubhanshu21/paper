@@ -1,17 +1,36 @@
 from app.utils.options_calculator import calculate_option_fair_value
 
 
-def _price_range(spot, strike, points=101, span=0.5): # Increased span to 50%
+def _price_range(spot, strike, points=101, is_index=None):
+    """Generate price range for payoff calculation.
+    Uses Dhan-style percentage ranges:
+    - Indices: ±5% of spot
+    - Stocks: ±10% of spot
+    """
     base = float(spot or 0)
     if base <= 0:
         base = float(strike or 0)
     if base <= 0:
         base = 100.0
-    lo = max(0.0, base * (1.0 - span))
+    
+    # Detect if index based on spot price if not specified
+    if is_index is None:
+        is_index = base > 10000
+    
+    # Use percentage-based span like Dhan
+    if is_index:
+        span = 0.05  # ±5% for indices
+    else:
+        span = 0.10  # ±10% for stocks
+    
+    lo = max(1.0, base * (1.0 - span))
     hi = base * (1.0 + span)
     
-    # Ensure range covers all strikes in strategy if possible
-    # (logic would require passing strategy legs, but broadening span is a good heuristic)
+    # Ensure strike is included
+    strike_val = float(strike or 0)
+    if strike_val > 0:
+        lo = min(lo, strike_val - (base * 0.01))
+        hi = max(hi, strike_val + (base * 0.01))
     
     step = (hi - lo) / (points - 1)
     return [lo + i * step for i in range(points)]
@@ -141,28 +160,63 @@ def _combine_payoffs_today(legs, prices, days_to_expiry=1, current_iv=0.15, lot_
 
 def generate_payoff_chart_data(holdings, current_iv=0.15, days_to_expiry=1, lot_size=1):
     if not holdings:
-        return {'prices': [], 'pnl': [], 'pnl_today': [], 'max_profit': 0.0, 'max_loss': 0.0, 'breakeven_points': [], 'net_cost': 0.0, 'required_margin': 0.0}
+        return {'prices': [], 'pnl': [], 'pnl_today': [], 'max_profit': 0.0, 'max_loss': 0.0, 'breakeven_points': [], 'net_cost': 0.0, 'required_margin': 0.0, 'sd_levels': {}}
+    
+    import math
     
     # Extract key price points (Strikes + Spot)
     strikes = sorted(list(set([float(h.get('strike', 0)) for h in holdings])))
     spot = float(holdings[0].get('spot') or 0)
     
-    # Define range
+    # Detect if index or stock (indices have spot > 10000)
+    is_index = spot > 10000
+    
+    # ========== SD-BASED PRICE RANGE CALCULATION (Dhan/Sensibull Style) ==========
+    # Formula: σ = Spot × IV × √(DTE / 365)
+    # Using 365 calendar days (industry standard for option time decay)
+    
+    # Apply IV floor based on instrument type
+    if is_index:
+        effective_iv = max(current_iv, 0.12)  # Min 12% for indices (typical VIX floor)
+    else:
+        effective_iv = max(current_iv, 0.20)  # Min 20% for stocks (higher volatility)
+    
+    # Calculate expected 1σ move
+    time_factor = math.sqrt(max(1, days_to_expiry) / 365.0)
+    sigma_move = spot * effective_iv * time_factor
+    
+    # SD Levels for chart bands
+    sd_levels = {
+        '-2σ': round(spot - 2 * sigma_move, 2),
+        '-1σ': round(spot - sigma_move, 2),
+        '+1σ': round(spot + sigma_move, 2),
+        '+2σ': round(spot + 2 * sigma_move, 2),
+    }
+    
+    # ========== X-AXIS RANGE: Percentage of spot price (Dhan style) ==========
+    # Analyzed from Dhan screenshots:
+    # - NIFTY (index): X range is ~±5% of spot
+    # - RELIANCE (stock): X range is ~±10% of spot
+    
+    if is_index:
+        range_pct = 0.05  # ±5% for indices
+    else:
+        range_pct = 0.10  # ±10% for stocks
+    
+    lo = spot * (1 - range_pct)
+    hi = spot * (1 + range_pct)
+    
+    # Ensure strikes are included with small buffer
     if strikes:
         min_strike = min(strikes)
         max_strike = max(strikes)
-        center = spot if spot > 0 else (min_strike + max_strike) / 2
-        
-        # Ensure range is wide enough to show PnL shape (e.g. +/- 50% or fixed distance)
-        # Use simple heuristic: 20% beyond extremes
-        lo = min(center * 0.7, min_strike * 0.8)
-        hi = max(center * 1.3, max_strike * 1.2)
-    else:
-        lo = spot * 0.8
-        hi = spot * 1.2
-        if lo == hi: lo, hi = 90, 110 # Fallback
-        
-    # Generate prices series
+        lo = min(lo, min_strike - (spot * 0.01))
+        hi = max(hi, max_strike + (spot * 0.01))
+    
+    # Ensure positive values
+    lo = max(lo, 1)
+    
+    # ========== GENERATE PRICE SERIES ==========
     points = 100
     step = (hi - lo) / (points - 1)
     prices = [lo + i * step for i in range(points)]
@@ -212,7 +266,8 @@ def generate_payoff_chart_data(holdings, current_iv=0.15, days_to_expiry=1, lot_
         'breakeven_points': be,
         'net_cost': net_cost,
         'required_margin': float(margin_data['final_margin']),
-        'margin_breakdown': margin_data
+        'margin_breakdown': margin_data,
+        'sd_levels': sd_levels  # SD price levels for chart bands
     }
 
 
@@ -386,32 +441,41 @@ def calculate_margin(holdings, lot_size=1, iv=0.15, days_to_expiry=1):
             'qty': qty
         })
 
-    # --- 1. EXPOSURE MARGIN (Fixed 2% of Contract Value per Short Leg) ---
+    # Detect if this is an index (NIFTY, BANKNIFTY) vs stock
+    # Heuristic: Indices have spot > 10,000 (NIFTY ~24000, BANKNIFTY ~52000)
+    # Stocks typically have spot < 5,000 (RELIANCE ~1550, TCS ~4000, etc.)
+    is_index = spot > 10000
+    
+    # Different margin rates for indices vs stocks
+    if is_index:
+        exposure_rate = 0.02   # 2% for indices
+        span_min_rate = 0.05   # 5% for indices (total ~7%)
+    else:
+        exposure_rate = 0.03   # 3% for stocks
+        span_min_rate = 0.065  # 6.5% for stocks (total ~9.5%)
+    
+    # --- 1. EXPOSURE MARGIN ---
     exposure_margin = 0.0
     for leg in legs:
         if leg['pos'] == 'SHORT':
             contract_val = spot * float(lot_size) * leg['qty']
-            exposure_margin += contract_val * 0.02
+            exposure_margin += contract_val * exposure_rate
 
     # --- 2. SPAN MARGIN (Scenario Analysis) ---
     # We simulate 16 scenarios (Price vs Volatility) to find worst case loss
     
-    # --- 2. SPAN MARGIN (Scenario Analysis) ---
-    # We simulate 16 scenarios (Price vs Volatility) to find worst case loss
-    
     # Professional Dynamic Parameters (Adaptive to VIX/IV)
-    # 1. Price Scan Range (PSR): Covers 99% VaR over 2-day liquidation period (MPOR)
-    #    Formula: max(Regulatory_Floor, Sigma_Factor * 2_Day_Volatility)
-    daily_vol = max(iv, 0.10) / 16.0  # Floor IV at 10%
+    # For stocks, use higher PSR (Price Scan Range) than indices
+    daily_vol = max(iv, 0.15) / 16.0  # Floor IV at 15% for stocks
     two_day_vol = daily_vol * 1.414   # sqrt(2)
     
     # NSE typically covers ~6 Sigma of 2-day vol or a fixed floor
+    # For stocks: 15% floor (higher than 8.5% for indices)
     calculated_psr = two_day_vol * 6.0
-    psr_pct = max(0.085, calculated_psr) # Floor at 8.5% (Current Nifty Standard)
+    psr_pct = max(0.15, calculated_psr)  # Floor at 15% for stocks
     
     # 2. Volatility Scan Range (VSR): Risk of IV expansion
-    #    Typically ~4-5% absolute or scaled by IV
-    vsr_pct = max(0.05, iv * 0.25) # Min 5%, or 25% of current IV
+    vsr_pct = max(0.06, iv * 0.30)  # Min 6%, or 30% of current IV
     
     scenarios = []
     # Price steps: -1, -0.67, -0.33, 0, 0.33, 0.67, 1 (of PSR)
@@ -462,9 +526,11 @@ def calculate_margin(holdings, lot_size=1, iv=0.15, days_to_expiry=1):
     span_margin = abs(worst_loss)
     
     # Minimum SPAN Floor (Short Option Minimum)
+    # Uses dynamic rate based on index vs stock
     short_qty = sum(l['qty'] for l in legs if l['pos'] == 'SHORT')
     if short_qty > 0:
-        span_margin = max(span_margin, short_qty * 10000.0) # 10k floor per lot
+        min_per_lot = spot * float(lot_size) * span_min_rate
+        span_margin = max(span_margin, short_qty * min_per_lot)
 
     final_margin = span_margin + exposure_margin
     

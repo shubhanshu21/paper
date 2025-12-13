@@ -4,8 +4,9 @@ import '@testing-library/jest-dom';
 import StrategyExecutionModal from '../components/StrategyExecutionModal';
 
 // Mock contexts
+const mockUser = { current_balance: 100000 };
 jest.mock('../context/AuthContext', () => ({
-  useAuth: () => ({ user: { current_balance: 100000 } })
+  useAuth: () => ({ user: mockUser })
 }));
 
 // Mock lucide-react
@@ -35,11 +36,11 @@ describe('StrategyExecutionModal Option Formatting', () => {
     onClose: jest.fn(),
     strategyLegs: [
       {
-        type: 'call',
+        type: 'call' as const,
         strike: 26250,
         premium: 100,
         quantity: 50,
-        action: 'sell',
+        action: 'sell' as const,
         expiry: '2025-03-26'
       }
     ],

@@ -8,10 +8,37 @@ logger = logging.getLogger(__name__)
 
 
 def find_atm_strike(spot: float, strikes: List[float]) -> float:
-    """Find ATM (At-The-Money) strike closest to spot price"""
+    """
+    Find ATM (At-The-Money) strike closest to spot price.
+    Uses Dhan/professional convention: ALWAYS prefer the HIGHER strike.
+    This is conservative for option sellers.
+    """
     if not strikes:
         return round(spot / 50) * 50
-    return min(strikes, key=lambda x: abs(x - spot))
+    
+    # Sort strikes
+    sorted_strikes = sorted(strikes)
+    
+    # Find the strike immediately >= spot (ceiling)
+    upper_strike = None
+    for s in sorted_strikes:
+        if s >= spot:
+            upper_strike = s
+            break
+    
+    # If spot is above all strikes, use highest
+    if upper_strike is None:
+        logger.info(f"[ATM] spot={spot} above all strikes, using highest: {sorted_strikes[-1]}")
+        return sorted_strikes[-1]
+    
+    # If exactly on a strike, return it
+    if upper_strike == spot:
+        logger.info(f"[ATM] spot={spot} exactly on strike: {upper_strike}")
+        return upper_strike
+    
+    # Always use upper strike (Dhan convention - conservative for sellers)
+    logger.info(f"[ATM] spot={spot}, using upper strike: {upper_strike} (Dhan convention)")
+    return upper_strike
 
 
 def find_strike_by_offset(atm: float, offset: int, step: float, strikes: List[float]) -> float:
@@ -37,6 +64,27 @@ def get_premium_from_chain(strike: float, option_type: str, option_chain: List[D
     return 0.0
 
 
+def calculate_strike_step(strikes: List[float]) -> float:
+    """Calculate the most common interval between consecutive strikes."""
+    if len(strikes) < 2:
+        return 50.0  # Default for NIFTY
+    
+    intervals = []
+    for i in range(1, len(strikes)):
+        diff = abs(strikes[i] - strikes[i-1])
+        if diff > 0:
+            intervals.append(diff)
+    
+    if not intervals:
+        return 50.0
+    
+    # Find the most common interval (mode)
+    from collections import Counter
+    counter = Counter(intervals)
+    most_common = counter.most_common(1)[0][0]
+    return most_common
+
+
 def build_strategy(
     strategy_type: str,
     spot: float,
@@ -51,7 +99,7 @@ def build_strategy(
         strategy_type: Type of strategy (e.g., 'short-strangle', 'iron-condor')
         spot: Current spot price
         option_chain: List of strike data with call/put info
-        step: Strike price step (default 50 for Nifty)
+        step: Strike price step (default 50 for Nifty) - will be auto-corrected if needed
         distance: Number of steps for OTM strikes (default 3 = 150pts)
     
     Returns:
@@ -62,6 +110,12 @@ def build_strategy(
         strikes = sorted([s['strike'] for s in option_chain if 'strike' in s])
         if not strikes:
             raise ValueError("No strikes found in option chain")
+        
+        # FIXED: Auto-calculate step from option chain to handle stocks correctly
+        actual_step = calculate_strike_step(strikes)
+        if abs(actual_step - step) > 10:  # If provided step differs significantly
+            logger.warning(f"Step mismatch: provided={step}, calculated={actual_step}. Using calculated step.")
+            step = actual_step
         
         atm = find_atm_strike(spot, strikes)
         logger.info(f"Building {strategy_type}: spot={spot}, atm={atm}, step={step}")
@@ -171,24 +225,116 @@ def build_strategy(
             ]
         
         elif strategy_type == 'bull-call-spread':
-            # Buy lower Call, Sell higher Call
-            lower_call = find_strike_by_offset(atm, -distance, step, strikes)
-            higher_call = find_strike_by_offset(atm, distance, step, strikes)
+            # Buy ATM/ITM Call, Sell OTM Call - Debit spread, bullish
+            # Standard: Buy lower strike (ITM/ATM), Sell higher strike (OTM)
+            buy_call = atm  # Buy ATM
+            sell_call = find_strike_by_offset(atm, distance, step, strikes)  # Sell OTM
             
             legs = [
-                {'action': 'buy', 'type': 'call', 'strike': lower_call, 'premium': get_premium_from_chain(lower_call, 'call', option_chain), 'quantity': 1},
-                {'action': 'sell', 'type': 'call', 'strike': higher_call, 'premium': get_premium_from_chain(higher_call, 'call', option_chain), 'quantity': 1},
+                {'action': 'buy', 'type': 'call', 'strike': buy_call, 'premium': get_premium_from_chain(buy_call, 'call', option_chain), 'quantity': 1},
+                {'action': 'sell', 'type': 'call', 'strike': sell_call, 'premium': get_premium_from_chain(sell_call, 'call', option_chain), 'quantity': 1},
             ]
         
         elif strategy_type == 'bear-put-spread':
-            # Buy higher Put, Sell lower Put
-            higher_put = find_strike_by_offset(atm, distance, step, strikes)
+            # Buy ATM/ITM Put, Sell OTM Put - Debit spread, bearish
+            # Standard: Buy higher strike (ATM), Sell lower strike (OTM)
+            buy_put = atm  # Buy ATM
+            sell_put = find_strike_by_offset(atm, -distance, step, strikes)  # Sell OTM
+            
+            legs = [
+                {'action': 'buy', 'type': 'put', 'strike': buy_put, 'premium': get_premium_from_chain(buy_put, 'put', option_chain), 'quantity': 1},
+                {'action': 'sell', 'type': 'put', 'strike': sell_put, 'premium': get_premium_from_chain(sell_put, 'put', option_chain), 'quantity': 1},
+            ]
+        
+        elif strategy_type == 'iron-butterfly':
+            # Sell ATM Call + Sell ATM Put + Buy OTM Call + Buy OTM Put
+            otm_call = find_strike_by_offset(atm, distance, step, strikes)
+            otm_put = find_strike_by_offset(atm, -distance, step, strikes)
+            
+            legs = [
+                {'action': 'sell', 'type': 'call', 'strike': atm, 'premium': get_premium_from_chain(atm, 'call', option_chain), 'quantity': 1},
+                {'action': 'sell', 'type': 'put', 'strike': atm, 'premium': get_premium_from_chain(atm, 'put', option_chain), 'quantity': 1},
+                {'action': 'buy', 'type': 'call', 'strike': otm_call, 'premium': get_premium_from_chain(otm_call, 'call', option_chain), 'quantity': 1},
+                {'action': 'buy', 'type': 'put', 'strike': otm_put, 'premium': get_premium_from_chain(otm_put, 'put', option_chain), 'quantity': 1},
+            ]
+        
+        elif strategy_type == 'bull-put-spread':
+            # Sell higher Put (ATM), Buy lower Put (OTM) - Credit spread
+            higher_put = atm  # ATM or slightly OTM
             lower_put = find_strike_by_offset(atm, -distance, step, strikes)
             
             legs = [
-                {'action': 'buy', 'type': 'put', 'strike': higher_put, 'premium': get_premium_from_chain(higher_put, 'put', option_chain), 'quantity': 1},
-                {'action': 'sell', 'type': 'put', 'strike': lower_put, 'premium': get_premium_from_chain(lower_put, 'put', option_chain), 'quantity': 1},
+                {'action': 'sell', 'type': 'put', 'strike': higher_put, 'premium': get_premium_from_chain(higher_put, 'put', option_chain), 'quantity': 1},
+                {'action': 'buy', 'type': 'put', 'strike': lower_put, 'premium': get_premium_from_chain(lower_put, 'put', option_chain), 'quantity': 1},
             ]
+        
+        elif strategy_type == 'bear-call-spread':
+            # Sell lower Call (ATM), Buy higher Call (OTM) - Credit spread
+            lower_call = atm  # ATM or slightly OTM
+            higher_call = find_strike_by_offset(atm, distance, step, strikes)
+            
+            legs = [
+                {'action': 'sell', 'type': 'call', 'strike': lower_call, 'premium': get_premium_from_chain(lower_call, 'call', option_chain), 'quantity': 1},
+                {'action': 'buy', 'type': 'call', 'strike': higher_call, 'premium': get_premium_from_chain(higher_call, 'call', option_chain), 'quantity': 1},
+            ]
+        
+        elif strategy_type == 'call-ratio-spread':
+            # Buy 1 ATM Call, Sell 2 OTM Calls
+            otm_call = find_strike_by_offset(atm, distance, step, strikes)
+            
+            legs = [
+                {'action': 'buy', 'type': 'call', 'strike': atm, 'premium': get_premium_from_chain(atm, 'call', option_chain), 'quantity': 1},
+                {'action': 'sell', 'type': 'call', 'strike': otm_call, 'premium': get_premium_from_chain(otm_call, 'call', option_chain), 'quantity': 2},
+            ]
+        
+        elif strategy_type == 'put-ratio-spread':
+            # Buy 1 ATM Put, Sell 2 OTM Puts
+            otm_put = find_strike_by_offset(atm, -distance, step, strikes)
+            
+            legs = [
+                {'action': 'buy', 'type': 'put', 'strike': atm, 'premium': get_premium_from_chain(atm, 'put', option_chain), 'quantity': 1},
+                {'action': 'sell', 'type': 'put', 'strike': otm_put, 'premium': get_premium_from_chain(otm_put, 'put', option_chain), 'quantity': 2},
+            ]
+        
+        elif strategy_type == 'long-call-butterfly':
+            # Buy 1 ITM Call, Sell 2 ATM Calls, Buy 1 OTM Call
+            itm_call = find_strike_by_offset(atm, -distance, step, strikes)
+            otm_call = find_strike_by_offset(atm, distance, step, strikes)
+            
+            legs = [
+                {'action': 'buy', 'type': 'call', 'strike': itm_call, 'premium': get_premium_from_chain(itm_call, 'call', option_chain), 'quantity': 1},
+                {'action': 'sell', 'type': 'call', 'strike': atm, 'premium': get_premium_from_chain(atm, 'call', option_chain), 'quantity': 2},
+                {'action': 'buy', 'type': 'call', 'strike': otm_call, 'premium': get_premium_from_chain(otm_call, 'call', option_chain), 'quantity': 1},
+            ]
+        
+        elif strategy_type == 'naked-call':
+            # Sell 1 OTM Call
+            otm_call = find_strike_by_offset(atm, distance, step, strikes)
+            
+            legs = [
+                {'action': 'sell', 'type': 'call', 'strike': otm_call, 'premium': get_premium_from_chain(otm_call, 'call', option_chain), 'quantity': 1},
+            ]
+        
+        elif strategy_type == 'naked-put':
+            # Sell 1 OTM Put
+            otm_put = find_strike_by_offset(atm, -distance, step, strikes)
+            
+            legs = [
+                {'action': 'sell', 'type': 'put', 'strike': otm_put, 'premium': get_premium_from_chain(otm_put, 'put', option_chain), 'quantity': 1},
+            ]
+        
+        elif strategy_type == 'calendar-spread':
+            # Calendar spread requires different expiries - currently not supported
+            # Returning placeholder with same expiry
+            logger.warning("Calendar spread requires different expiries. Using same expiry as placeholder.")
+            legs = [
+                {'action': 'sell', 'type': 'call', 'strike': atm, 'premium': get_premium_from_chain(atm, 'call', option_chain), 'quantity': 1},
+                {'action': 'buy', 'type': 'call', 'strike': atm, 'premium': get_premium_from_chain(atm, 'call', option_chain), 'quantity': 1},
+            ]
+        
+        elif strategy_type == 'custom':
+            # Custom strategy - return empty legs, user adds manually
+            legs = []
         
         else:
             raise ValueError(f"Unsupported strategy type: {strategy_type}")

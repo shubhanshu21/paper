@@ -15,6 +15,10 @@ interface PortfolioData {
 interface Position {
   id: string;
   symbol: string;
+  display_symbol?: string;
+  contract_symbol?: string;
+  position_type?: string;
+  product_type?: string;
   net_quantity: number;
   average_buy_price: number;
   current_price: number;
@@ -34,9 +38,9 @@ export default function Dashboard() {
           portfolioAPI.getSummary(),
           positionsAPI.getOpen(),
         ]);
-        
+
         console.log('Portfolio API response:', portfolioRes.data);
-        
+
         // Map backend response to frontend interface
         const portfolioData = portfolioRes.data;
         const mappedPortfolio = {
@@ -46,10 +50,10 @@ export default function Dashboard() {
           pnl_percentage: portfolioData.totalGainLossPercent || 0,
           cash: portfolioData.cash || 0,
         };
-        
+
         console.log('Mapped portfolio data:', mappedPortfolio);
         setPortfolio(mappedPortfolio);
-        
+
         setPositions(Array.isArray(positionsRes.data) ? positionsRes.data : (positionsRes.data?.positions || []));
       } catch (error) {
         console.error('Error fetching data:', error);
@@ -79,7 +83,7 @@ export default function Dashboard() {
         title="Paper Trading Dashboard | PaperTrading - Trading Dashboard"
         description="Paper trading dashboard with portfolio overview and positions"
       />
-      
+
       <div className="grid grid-cols-12 gap-4 md:gap-6">
         {/* Welcome Section */}
         <div className="col-span-12">
@@ -100,12 +104,12 @@ export default function Dashboard() {
               Portfolio Value
             </h3>
             <p className="mt-2 text-2xl font-semibold text-gray-900 dark:text-white">
-              {portfolio && portfolio.total_value !== null && portfolio.total_value !== undefined 
-                ? formatCurrency(portfolio.total_value) 
+              {portfolio && portfolio.total_value !== null && portfolio.total_value !== undefined
+                ? formatCurrency(portfolio.total_value)
                 : '₹0.00'}
             </p>
             <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
-              Total invested value
+              Current account value
             </p>
           </div>
         </div>
@@ -116,20 +120,18 @@ export default function Dashboard() {
               Total P&L
             </h3>
             <p
-              className={`mt-2 text-2xl font-semibold ${
-                portfolio && portfolio.total_pnl !== null && portfolio.total_pnl !== undefined && portfolio.total_pnl >= 0 
-                  ? 'text-green-600' 
-                  : 'text-red-600'
-              }`}
+              className={`mt-2 text-2xl font-semibold ${portfolio && portfolio.total_pnl !== null && portfolio.total_pnl !== undefined && portfolio.total_pnl >= 0
+                ? 'text-green-600'
+                : 'text-red-600'
+                }`}
             >
-              {portfolio && portfolio.total_pnl !== null && portfolio.total_pnl !== undefined 
-                ? formatCurrency(portfolio.total_pnl) 
+              {portfolio && portfolio.total_pnl !== null && portfolio.total_pnl !== undefined
+                ? formatCurrency(portfolio.total_pnl)
                 : '₹0.00'}
             </p>
             <p
-              className={`mt-1 text-xs ${
-                portfolio && (portfolio.pnl_percentage ?? 0) >= 0 ? 'text-green-600' : 'text-red-600'
-              }`}
+              className={`mt-1 text-xs ${portfolio && (portfolio.pnl_percentage ?? 0) >= 0 ? 'text-green-600' : 'text-red-600'
+                }`}
             >
               {portfolio ? formatPercent(portfolio.pnl_percentage) : '0.00%'}
             </p>
@@ -142,8 +144,8 @@ export default function Dashboard() {
               Cash Balance
             </h3>
             <p className="mt-2 text-2xl font-semibold text-gray-900 dark:text-white">
-              {portfolio && portfolio.cash !== null && portfolio.cash !== undefined 
-                ? formatCurrency(portfolio.cash) 
+              {portfolio && portfolio.cash !== null && portfolio.cash !== undefined
+                ? formatCurrency(portfolio.cash)
                 : '₹0.00'}
             </p>
             <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
@@ -158,8 +160,8 @@ export default function Dashboard() {
               Starting Balance
             </h3>
             <p className="mt-2 text-2xl font-semibold text-gray-900 dark:text-white">
-              {user && user.starting_balance !== null && user.starting_balance !== undefined 
-                ? formatCurrency(user.starting_balance) 
+              {portfolio && portfolio.total_invested !== null && portfolio.total_invested !== undefined
+                ? formatCurrency(portfolio.total_invested)
                 : '₹0.00'}
             </p>
             <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
@@ -213,11 +215,22 @@ export default function Dashboard() {
                       <tr key={position.id} className="hover:bg-gray-50 dark:hover:bg-gray-800">
                         <td className="px-6 py-4 whitespace-nowrap">
                           <span className="font-semibold text-gray-900 dark:text-white">
-                            {position.symbol}
+                            {position.display_symbol || position.contract_symbol || position.symbol}
                           </span>
+                          <div className="mt-1">
+                            <span className={`inline-flex px-2 py-1 text-xs font-medium rounded-full ${position.position_type === 'LONG'
+                              ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400'
+                              : 'bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-400'
+                              }`}>
+                              {position.position_type}
+                            </span>
+                            <span className="ml-2 text-xs text-gray-500 dark:text-gray-400">
+                              {position.product_type}
+                            </span>
+                          </div>
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap text-gray-600 dark:text-gray-400">
-                          {position.net_quantity}
+                          {Math.abs(position.net_quantity)}
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap text-gray-600 dark:text-gray-400">
                           {formatCurrency(position.average_buy_price)}
@@ -226,16 +239,14 @@ export default function Dashboard() {
                           {formatCurrency(position.current_price)}
                         </td>
                         <td
-                          className={`px-6 py-4 whitespace-nowrap font-semibold ${
-                            position.unrealized_pnl >= 0 ? 'text-green-600' : 'text-red-600'
-                          }`}
+                          className={`px-6 py-4 whitespace-nowrap font-semibold ${position.unrealized_pnl >= 0 ? 'text-green-600' : 'text-red-600'
+                            }`}
                         >
                           {formatCurrency(position.unrealized_pnl)}
                         </td>
                         <td
-                          className={`px-6 py-4 whitespace-nowrap font-semibold ${
-                            (position.unrealized_pnl_percent ?? 0) >= 0 ? 'text-green-600' : 'text-red-600'
-                          }`}
+                          className={`px-6 py-4 whitespace-nowrap font-semibold ${(position.unrealized_pnl_percent ?? 0) >= 0 ? 'text-green-600' : 'text-red-600'
+                            }`}
                         >
                           {formatPercent(position.unrealized_pnl_percent)}
                         </td>
@@ -247,7 +258,7 @@ export default function Dashboard() {
             )}
           </div>
         </div>
-      </div>
+      </div >
     </>
   );
 }
